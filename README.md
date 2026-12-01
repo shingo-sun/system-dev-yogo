@@ -5,6 +5,10 @@
 - 公開URL: https://system-dev-yogo.vercel.app
 - 収録語数: 844語（A–Z → 五十音順）／A5紙面 324ページ
 
+## 公開の仕組み
+
+GitHubの `main` にプッシュすると、Vercel（プロジェクト system-dev-yogo、Root Directory = `site`）が自動でデプロイする。
+
 ## フォルダ
 
 | 場所 | 中身 |
