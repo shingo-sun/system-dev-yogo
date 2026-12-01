@@ -1,0 +1,5745 @@
+{
+ "alpha": {
+  "A": [
+   [
+    "A/Bテスト",
+    "A/B testing",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ACID",
+    "Atomicity, Consistency, Isolation, Durability",
+    "データベース",
+    ""
+   ],
+   [
+    "ADR",
+    "Architecture Decision Record",
+    "PM・契約",
+    "2026-11-27"
+   ],
+   [
+    "AI",
+    "Artificial Intelligence",
+    "AI・データ",
+    ""
+   ],
+   [
+    "AIエージェント",
+    "AI agent",
+    "AI・データ",
+    ""
+   ],
+   [
+    "AIガバナンス",
+    "AI governance",
+    "AI・データ",
+    ""
+   ],
+   [
+    "AIコーディング支援",
+    "AI coding assistant",
+    "AI・データ",
+    ""
+   ],
+   [
+    "AIネイティブ",
+    "AI-native",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "API",
+    "Application Programming Interface",
+    "設計",
+    ""
+   ],
+   [
+    "APIキー",
+    "API key",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "APIゲートウェイ",
+    "API gateway",
+    "ネットワーク・Web",
+    "2026-11-27"
+   ],
+   [
+    "ARIA",
+    "WAI-ARIA",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "As-Is・To-Be",
+    "As-Is / To-Be",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "Auth0",
+    "Auth0 (Okta)",
+    "セキュリティ",
+    "2026-11-17"
+   ],
+   [
+    "AWS",
+    "Amazon Web Services",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "Azure",
+    "Microsoft Azure",
+    "クラウド・インフラ",
+    "2026-11-26"
+   ]
+  ],
+  "B": [
+   [
+    "Bash",
+    "Bash (Bourne Again SHell)",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "BCP",
+    "Business Continuity Plan",
+    "運用・保守",
+    "2026-11-18"
+   ],
+   [
+    "BI",
+    "Business Intelligence",
+    "AI・データ",
+    ""
+   ],
+   [
+    "BigQuery",
+    "BigQuery (Google Cloud)",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "BPO",
+    "Business Process Outsourcing",
+    "全体像",
+    "2026-11-18"
+   ],
+   [
+    "BPR",
+    "Business Process Reengineering",
+    "企画・要件定義",
+    "2026-11-18"
+   ],
+   [
+    "BYOD",
+    "Bring Your Own Device",
+    "セキュリティ",
+    "2026-11-18"
+   ]
+  ],
+  "C": [
+   [
+    "CAB",
+    "Change Advisory Board",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "CDC",
+    "Change Data Capture",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "CDN",
+    "Content Delivery Network",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "CI/CD",
+    "Continuous Integration / Delivery",
+    "運用・保守",
+    ""
+   ],
+   [
+    "CLI",
+    "Command Line Interface",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "Cloud Armor",
+    "Cloud Armor (Google Cloud)",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "Cloud Run",
+    "Cloud Run (Google Cloud)",
+    "クラウド・インフラ",
+    "2026-11-17"
+   ],
+   [
+    "Cloud SQL",
+    "Cloud SQL (Google Cloud)",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "Cloudflare",
+    "Cloudflare",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "Code Connect",
+    "Code Connect (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "CODEOWNERS",
+    "CODEOWNERS (GitHub)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "Cookie・セッション",
+    "Cookie / session",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "Core Web Vitals",
+    "Core Web Vitals (LCP / INP / CLS)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "CORS",
+    "Cross-Origin Resource Sharing",
+    "セキュリティ",
+    "2026-11-27"
+   ],
+   [
+    "CRM",
+    "Customer Relationship Management",
+    "AI・データ",
+    ""
+   ],
+   [
+    "CRUD",
+    "Create, Read, Update, Delete",
+    "データベース",
+    ""
+   ],
+   [
+    "CSIRT",
+    "Computer Security Incident Response Team",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "CSP",
+    "Content Security Policy",
+    "セキュリティ",
+    "2026-11-27"
+   ],
+   [
+    "CSR",
+    "Client-Side Rendering",
+    "ネットワーク・Web",
+    "2026-11-27"
+   ],
+   [
+    "CSS",
+    "Cascading Style Sheets",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "CSS変数",
+    "CSS custom properties (variables)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "CSV",
+    "Comma-Separated Values",
+    "データベース",
+    "2026-11-18"
+   ],
+   [
+    "CVE",
+    "Common Vulnerabilities and Exposures",
+    "セキュリティ",
+    "2026-11-27"
+   ],
+   [
+    "CVSS",
+    "Common Vulnerability Scoring System",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "Cypress",
+    "Cypress",
+    "テスト",
+    "2026-11-17"
+   ]
+  ],
+  "D": [
+   [
+    "Databricks",
+    "Databricks (Lakehouse)",
+    "AI・データ",
+    "2026-11-17"
+   ],
+   [
+    "DBMS",
+    "Database Management System",
+    "データベース",
+    ""
+   ],
+   [
+    "Dependabot",
+    "Dependabot",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "Dev Mode",
+    "Dev Mode (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "DevOps",
+    "DevOps",
+    "全体像",
+    ""
+   ],
+   [
+    "DFD",
+    "Data Flow Diagram",
+    "設計",
+    ""
+   ],
+   [
+    "DHCP",
+    "Dynamic Host Configuration Protocol",
+    "ネットワーク・Web",
+    "2026-11-18"
+   ],
+   [
+    "DNS",
+    "Domain Name System",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "Docker",
+    "Docker",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "DOM",
+    "Document Object Model",
+    "ネットワーク・Web",
+    "2026-11-17"
+   ],
+   [
+    "DORA指標",
+    "DORA metrics",
+    "PM・契約",
+    "2026-11-27"
+   ],
+   [
+    "DoS攻撃・DDoS攻撃",
+    "DoS / DDoS attack",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "draw.io",
+    "draw.io (diagrams.net)",
+    "設計",
+    "2026-11-26"
+   ],
+   [
+    "DX",
+    "Digital Transformation",
+    "AI・データ",
+    ""
+   ]
+  ],
+  "E": [
+   [
+    "E2Eテスト",
+    "End-to-End test",
+    "テスト",
+    "2026-11-17"
+   ],
+   [
+    "EDI",
+    "Electronic Data Interchange",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "EDR",
+    "Endpoint Detection and Response",
+    "セキュリティ",
+    "2026-11-27"
+   ],
+   [
+    "ELT",
+    "Extract, Load, Transform",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "ERP",
+    "Enterprise Resource Planning",
+    "AI・データ",
+    ""
+   ],
+   [
+    "ER図",
+    "Entity-Relationship diagram",
+    "設計",
+    ""
+   ],
+   [
+    "ETL",
+    "Extract, Transform, Load",
+    "データベース",
+    ""
+   ],
+   [
+    "EVM",
+    "Earned Value Management",
+    "PM・契約",
+    ""
+   ]
+  ],
+  "F": [
+   [
+    "FAB",
+    "Floating Action Button",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "Few-shot",
+    "Few-shot prompting",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "FigJam",
+    "FigJam",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "Figma",
+    "Figma",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "Firebase",
+    "Firebase (Google)",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "Fit & Gap",
+    "Fit-gap analysis",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "Flexbox・CSS Grid",
+    "Flexbox / CSS Grid",
+    "実装",
+    "2026-11-17"
+   ]
+  ],
+  "G": [
+   [
+    "GCP",
+    "Google Cloud Platform (Google Cloud)",
+    "クラウド・インフラ",
+    "2026-11-17"
+   ],
+   [
+    "Git",
+    "Git",
+    "実装",
+    ""
+   ],
+   [
+    "GitHub",
+    "GitHub",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "GitHub Actions",
+    "GitHub Actions",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "gitignore",
+    ".gitignore",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "GitOps",
+    "GitOps",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "GKE",
+    "Google Kubernetes Engine",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "GPU",
+    "Graphics Processing Unit",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "GraphQL",
+    "GraphQL",
+    "ネットワーク・Web",
+    "2026-11-27"
+   ],
+   [
+    "gRPC",
+    "gRPC",
+    "ネットワーク・Web",
+    "2026-11-27"
+   ],
+   [
+    "GUI",
+    "Graphical User Interface",
+    "UI・UXデザイン",
+    "2026-11-18"
+   ]
+  ],
+  "H": [
+   [
+    "HTML",
+    "HyperText Markup Language",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "HTTPステータスコード",
+    "HTTP status code",
+    "ネットワーク・Web",
+    "2026-11-26"
+   ],
+   [
+    "HTTP・HTTPS",
+    "HTTP / HTTPS",
+    "ネットワーク・Web",
+    ""
+   ]
+  ],
+  "I": [
+   [
+    "IaaS",
+    "Infrastructure as a Service",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "IaC",
+    "Infrastructure as Code",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "IAM",
+    "Identity and Access Management",
+    "セキュリティ",
+    "2026-11-27"
+   ],
+   [
+    "IAP",
+    "Identity-Aware Proxy",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "IDE",
+    "Integrated Development Environment",
+    "実装",
+    ""
+   ],
+   [
+    "IDS・IPS",
+    "Intrusion Detection / Prevention System",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "IoT",
+    "Internet of Things",
+    "AI・データ",
+    ""
+   ],
+   [
+    "IPv6",
+    "Internet Protocol version 6",
+    "ネットワーク・Web",
+    "2026-11-18"
+   ],
+   [
+    "IPアドレス",
+    "IP address",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "ISMS",
+    "Information Security Management System",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "ISO/IEC 27001",
+    "ISO/IEC 27001 (ISMS)",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "ISO/IEC 42001",
+    "ISO/IEC 42001 (AI management system)",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "Issue",
+    "Issue (GitHub)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "ITIL",
+    "IT Infrastructure Library",
+    "運用・保守",
+    ""
+   ],
+   [
+    "ITガバナンス",
+    "IT governance",
+    "全体像",
+    "2026-11-18"
+   ],
+   [
+    "ITベンダー",
+    "IT vendor",
+    "全体像",
+    ""
+   ]
+  ],
+  "J": [
+   [
+    "Java",
+    "Java",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "JavaScript",
+    "JavaScript",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "JSON",
+    "JavaScript Object Notation",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "JSX",
+    "JavaScript XML",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "Jupyter Notebook",
+    "Jupyter Notebook",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "JWT",
+    "JSON Web Token",
+    "セキュリティ",
+    "2026-11-27"
+   ]
+  ],
+  "K": [
+   [
+    "KMS",
+    "Key Management Service",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "KPI",
+    "Key Performance Indicator",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "Kubernetes",
+    "Kubernetes",
+    "クラウド・インフラ",
+    ""
+   ]
+  ],
+  "L": [
+   [
+    "LAN・WAN",
+    "Local / Wide Area Network",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "Linux",
+    "Linux",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "LLM",
+    "Large Language Model",
+    "AI・データ",
+    ""
+   ],
+   [
+    "LLM-as-a-Judge",
+    "LLM-as-a-Judge",
+    "AI・データ",
+    "2026-11-27"
+   ]
+  ],
+  "M": [
+   [
+    "MACアドレス",
+    "MAC address",
+    "ネットワーク・Web",
+    "2026-11-18"
+   ],
+   [
+    "MCP",
+    "Model Context Protocol",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "MDM",
+    "Mobile Device Management",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "MLOps",
+    "Machine Learning Operations",
+    "AI・データ",
+    ""
+   ],
+   [
+    "MTBF・MTTR",
+    "Mean Time Between Failures / To Repair",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "MVP",
+    "Minimum Viable Product",
+    "企画・要件定義",
+    ""
+   ]
+  ],
+  "N": [
+   [
+    "NAT",
+    "Network Address Translation",
+    "ネットワーク・Web",
+    "2026-11-18"
+   ],
+   [
+    "Next.js",
+    "Next.js",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "Node.js",
+    "Node.js",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "NoSQL",
+    "NoSQL",
+    "データベース",
+    ""
+   ],
+   [
+    "npm",
+    "npm (Node Package Manager)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "NPS",
+    "Net Promoter Score",
+    "UI・UXデザイン",
+    "2026-11-27"
+   ],
+   [
+    "NTP",
+    "Network Time Protocol",
+    "ネットワーク・Web",
+    "2026-11-26"
+   ]
+  ],
+  "O": [
+   [
+    "OAuth 2.0",
+    "OAuth 2.0",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "OKR",
+    "Objectives and Key Results",
+    "PM・契約",
+    "2026-11-27"
+   ],
+   [
+    "OLAP",
+    "Online Analytical Processing",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "OpenAPI",
+    "OpenAPI Specification",
+    "ネットワーク・Web",
+    "2026-11-27"
+   ],
+   [
+    "OpenID Connect",
+    "OpenID Connect (OIDC)",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "ORM",
+    "Object-Relational Mapping",
+    "データベース",
+    ""
+   ],
+   [
+    "OS",
+    "Operating System",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "OSI参照モデル",
+    "OSI reference model",
+    "ネットワーク・Web",
+    "2026-11-18"
+   ],
+   [
+    "OSS",
+    "Open Source Software",
+    "実装",
+    ""
+   ],
+   [
+    "OWASP",
+    "Open Worldwide Application Security Project",
+    "セキュリティ",
+    "2026-11-26"
+   ]
+  ],
+  "P": [
+   [
+    "P1・P2・P3",
+    "Priority levels (P1 / P2 / P3)",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "PaaS",
+    "Platform as a Service",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "PDCAサイクル",
+    "PDCA cycle",
+    "PM・契約",
+    "2026-11-18"
+   ],
+   [
+    "PITR",
+    "Point-In-Time Recovery",
+    "データベース",
+    "2026-11-26"
+   ],
+   [
+    "PKI",
+    "Public Key Infrastructure",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "Playwright",
+    "Playwright (Microsoft)",
+    "テスト",
+    "2026-11-17"
+   ],
+   [
+    "PMBOK",
+    "Project Management Body of Knowledge",
+    "PM・契約",
+    ""
+   ],
+   [
+    "PMO",
+    "Project Management Office",
+    "PM・契約",
+    ""
+   ],
+   [
+    "PoC",
+    "Proof of Concept",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "PostgreSQL",
+    "PostgreSQL",
+    "データベース",
+    "2026-11-26"
+   ],
+   [
+    "Props",
+    "Props (properties)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "PWA",
+    "Progressive Web App",
+    "ネットワーク・Web",
+    "2026-11-27"
+   ],
+   [
+    "Python",
+    "Python",
+    "AI・データ",
+    "2026-11-18"
+   ]
+  ],
+  "Q": [
+   [
+    "QCD",
+    "Quality, Cost, Delivery",
+    "PM・契約",
+    ""
+   ]
+  ],
+  "R": [
+   [
+    "RACI",
+    "RACI matrix",
+    "PM・契約",
+    "2026-11-26"
+   ],
+   [
+    "RAD",
+    "Rapid Application Development",
+    "全体像",
+    "2026-11-18"
+   ],
+   [
+    "RAG",
+    "Retrieval-Augmented Generation",
+    "AI・データ",
+    ""
+   ],
+   [
+    "RAID",
+    "Redundant Arrays of Independent Disks",
+    "クラウド・インフラ",
+    "2026-11-18"
+   ],
+   [
+    "RBAC",
+    "Role-Based Access Control",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "RCA",
+    "Root Cause Analysis",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "React",
+    "React",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "README",
+    "README",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "Renovate",
+    "Renovate (Mend)",
+    "実装",
+    "2026-11-26"
+   ],
+   [
+    "REST",
+    "Representational State Transfer",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "RFI",
+    "Request for Information",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "RFP",
+    "Request for Proposal",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "ROI",
+    "Return on Investment",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "RPA",
+    "Robotic Process Automation",
+    "AI・データ",
+    ""
+   ],
+   [
+    "RPS・TPS",
+    "Requests / Transactions Per Second",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "RTO・RPO",
+    "Recovery Time / Point Objective",
+    "運用・保守",
+    ""
+   ]
+  ],
+  "S": [
+   [
+    "SaaS",
+    "Software as a Service",
+    "全体像",
+    ""
+   ],
+   [
+    "SAML",
+    "Security Assertion Markup Language",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "SAST・DAST",
+    "Static / Dynamic Application Security Testing",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "SBOM",
+    "Software Bill of Materials",
+    "セキュリティ",
+    "2026-11-27"
+   ],
+   [
+    "SCM",
+    "Supply Chain Management",
+    "AI・データ",
+    ""
+   ],
+   [
+    "SDK",
+    "Software Development Kit",
+    "実装",
+    "2026-11-27"
+   ],
+   [
+    "Secret Manager",
+    "Secret Manager (Google Cloud)",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "SEO",
+    "Search Engine Optimization",
+    "ネットワーク・Web",
+    "2026-11-27"
+   ],
+   [
+    "SES",
+    "System Engineering Service",
+    "PM・契約",
+    ""
+   ],
+   [
+    "SIEM",
+    "Security Information and Event Management",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "SIer",
+    "System integrator",
+    "全体像",
+    ""
+   ],
+   [
+    "SLA",
+    "Service Level Agreement",
+    "運用・保守",
+    ""
+   ],
+   [
+    "SLI",
+    "Service Level Indicator",
+    "運用・保守",
+    "2026-11-27"
+   ],
+   [
+    "SLO",
+    "Service Level Objective",
+    "運用・保守",
+    ""
+   ],
+   [
+    "SMTP",
+    "Simple Mail Transfer Protocol",
+    "ネットワーク・Web",
+    "2026-11-26"
+   ],
+   [
+    "Snowflake",
+    "Snowflake",
+    "データベース",
+    "2026-11-17"
+   ],
+   [
+    "SOC",
+    "Security Operation Center",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "SOC 2",
+    "System and Organization Controls 2",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "Sorryページ",
+    "Sorry page",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "SOW",
+    "Statement of Work",
+    "PM・契約",
+    ""
+   ],
+   [
+    "SPA",
+    "Single Page Application",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "SPF・DKIM・DMARC",
+    "SPF / DKIM / DMARC",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "SPOF",
+    "Single Point of Failure",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "SQL",
+    "Structured Query Language",
+    "データベース",
+    ""
+   ],
+   [
+    "SQLインジェクション",
+    "SQL injection",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "SRE",
+    "Site Reliability Engineering",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "SSG",
+    "Static Site Generation",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "SSH",
+    "Secure Shell",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "SSL/TLS",
+    "SSL / TLS",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "SSR",
+    "Server-Side Rendering",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "Storybook",
+    "Storybook",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "SVG",
+    "Scalable Vector Graphics",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "SWOT分析",
+    "SWOT analysis",
+    "企画・要件定義",
+    "2026-11-18"
+   ]
+  ],
+  "T": [
+   [
+    "Tailwind CSS",
+    "Tailwind CSS",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "TCO",
+    "Total Cost of Ownership",
+    "企画・要件定義",
+    "2026-11-18"
+   ],
+   [
+    "TCP/IP",
+    "TCP/IP",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "TDD",
+    "Test-Driven Development",
+    "テスト",
+    ""
+   ],
+   [
+    "Terraform",
+    "Terraform (HashiCorp)",
+    "クラウド・インフラ",
+    "2026-11-17"
+   ],
+   [
+    "TODO",
+    "TODO",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "TOTP",
+    "Time-based One-Time Password",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "TPM・RPM",
+    "Tokens / Requests Per Minute",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "Transformer",
+    "Transformer",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "TTFT",
+    "Time To First Token",
+    "AI・データ",
+    "2026-11-26"
+   ],
+   [
+    "TypeScript",
+    "TypeScript",
+    "実装",
+    "2026-11-17"
+   ]
+  ],
+  "U": [
+   [
+    "UDP",
+    "User Datagram Protocol",
+    "ネットワーク・Web",
+    "2026-11-18"
+   ],
+   [
+    "UI",
+    "User Interface",
+    "UI・UXデザイン",
+    ""
+   ],
+   [
+    "UML",
+    "Unified Modeling Language",
+    "設計",
+    ""
+   ],
+   [
+    "URL",
+    "Uniform Resource Locator",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "UTM",
+    "Unified Threat Management",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "UX",
+    "User Experience",
+    "UI・UXデザイン",
+    ""
+   ],
+   [
+    "UXライティング",
+    "UX writing",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ]
+  ],
+  "V": [
+   [
+    "VDI",
+    "Virtual Desktop Infrastructure",
+    "クラウド・インフラ",
+    "2026-11-26"
+   ],
+   [
+    "Vercel",
+    "Vercel",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "VPC",
+    "Virtual Private Cloud",
+    "クラウド・インフラ",
+    "2026-11-26"
+   ],
+   [
+    "VPN",
+    "Virtual Private Network",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "V字モデル",
+    "V-model",
+    "全体像",
+    ""
+   ]
+  ],
+  "W": [
+   [
+    "WAF",
+    "Web Application Firewall",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "WBS",
+    "Work Breakdown Structure",
+    "PM・契約",
+    ""
+   ],
+   [
+    "WCAG",
+    "Web Content Accessibility Guidelines",
+    "UI・UXデザイン",
+    "2026-11-27"
+   ],
+   [
+    "Webhook",
+    "Webhook",
+    "ネットワーク・Web",
+    "2026-11-27"
+   ],
+   [
+    "WebSocket",
+    "WebSocket",
+    "ネットワーク・Web",
+    "2026-11-27"
+   ],
+   [
+    "Webサーバー",
+    "Web server",
+    "ネットワーク・Web",
+    ""
+   ]
+  ],
+  "X": [
+   [
+    "XML",
+    "Extensible Markup Language",
+    "ネットワーク・Web",
+    "2026-11-18"
+   ],
+   [
+    "XP",
+    "eXtreme Programming",
+    "全体像",
+    "2026-11-18"
+   ]
+  ]
+ },
+ "kana": {
+  "あ": [
+   [
+    "アーカイブ",
+    "あーかいぶ",
+    "Archive",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "アーキテクチャ",
+    "あーきてくちゃ",
+    "Architecture",
+    "設計",
+    ""
+   ],
+   [
+    "アイコン",
+    "あいこん",
+    "Icon",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "アウトラインパネル",
+    "あうとらいんぱねる",
+    "Outline panel",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "アクセシビリティ",
+    "あくせしびりてぃ",
+    "Accessibility (a11y)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "アコーディオン",
+    "あこーでぃおん",
+    "Accordion",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "アジャイル",
+    "あじゃいる",
+    "Agile",
+    "全体像",
+    ""
+   ],
+   [
+    "アスペクト比",
+    "あすぺくとひ",
+    "Aspect ratio",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "アタックサーフェス",
+    "あたっくさーふぇす",
+    "Attack surface",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "アドホック",
+    "あどほっく",
+    "Ad hoc",
+    "全体像",
+    "2026-11-26"
+   ],
+   [
+    "アドミン",
+    "あどみん",
+    "Admin (administrator)",
+    "運用・保守",
+    "2026-11-17"
+   ],
+   [
+    "アノテーション",
+    "あのてーしょん",
+    "Annotation",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "アバター",
+    "あばたー",
+    "Avatar",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "アフォーダンス",
+    "あふぉーだんす",
+    "Affordance",
+    "UI・UXデザイン",
+    "2026-11-27"
+   ],
+   [
+    "アプリケーションサーバー",
+    "あぷりけーしょんさーばー",
+    "Application server (AP server)",
+    "クラウド・インフラ",
+    "2026-11-26"
+   ],
+   [
+    "アプリバー",
+    "あぷりばー",
+    "App bar",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "アラート疲れ",
+    "あらーとづかれ",
+    "Alert fatigue",
+    "運用・保守",
+    "2026-11-27"
+   ],
+   [
+    "アルゴリズム",
+    "あるごりずむ",
+    "Algorithm",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "アローダイアグラム",
+    "あろーだいあぐらむ",
+    "Arrow diagram (PERT)",
+    "PM・契約",
+    "2026-11-18"
+   ],
+   [
+    "暗号化",
+    "あんごうか",
+    "Encryption",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "移行",
+    "いこう",
+    "Migration",
+    "運用・保守",
+    ""
+   ],
+   [
+    "移行リハーサル",
+    "いこうりはーさる",
+    "Migration rehearsal",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "イベント駆動アーキテクチャ",
+    "いべんとくどうあーきてくちゃ",
+    "Event-driven architecture",
+    "設計",
+    "2026-11-27"
+   ],
+   [
+    "イベントハンドラ",
+    "いべんとはんどら",
+    "Event handler",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "イングレス・エグレス",
+    "いんぐれす・えぐれす",
+    "Ingress / egress",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "インシデント",
+    "いんしでんと",
+    "Incident",
+    "運用・保守",
+    ""
+   ],
+   [
+    "インスタンス",
+    "いんすたんす",
+    "Instance",
+    "クラウド・インフラ",
+    "2026-11-17"
+   ],
+   [
+    "インスタンススワップ",
+    "いんすたんすすわっぷ",
+    "Instance swap (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "インスペクション",
+    "いんすぺくしょん",
+    "Inspection",
+    "テスト",
+    "2026-11-18"
+   ],
+   [
+    "インターネット",
+    "いんたーねっと",
+    "Internet",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "インターフェース設計",
+    "いんたーふぇーすせっけい",
+    "Interface design",
+    "設計",
+    ""
+   ],
+   [
+    "インタプリタ",
+    "いんたぷりた",
+    "Interpreter",
+    "実装",
+    ""
+   ],
+   [
+    "インタラクションステート",
+    "いんたらくしょんすてーと",
+    "Interaction states",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "インデックス",
+    "いんでっくす",
+    "Index",
+    "データベース",
+    ""
+   ],
+   [
+    "インフラ",
+    "いんふら",
+    "Infrastructure",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "引用元の表示",
+    "いんようもとのひょうじ",
+    "Citation",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "ウィザード",
+    "うぃざーど",
+    "Wizard",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "ウォークスルー",
+    "うぉーくするー",
+    "Walkthrough",
+    "テスト",
+    "2026-11-18"
+   ],
+   [
+    "ウォーターフォール",
+    "うぉーたーふぉーる",
+    "Waterfall",
+    "全体像",
+    ""
+   ],
+   [
+    "受入テスト",
+    "うけいれてすと",
+    "Acceptance test (UAT)",
+    "テスト",
+    ""
+   ],
+   [
+    "請負契約",
+    "うけおいけいやく",
+    "Contract for work (fixed-price)",
+    "PM・契約",
+    ""
+   ],
+   [
+    "埋め込み",
+    "うめこみ",
+    "Embedding",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "運用",
+    "うんよう",
+    "Operations",
+    "運用・保守",
+    ""
+   ],
+   [
+    "エイリアス",
+    "えいりあす",
+    "Alias (token alias)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "エスカレーション",
+    "えすかれーしょん",
+    "Escalation",
+    "PM・契約",
+    ""
+   ],
+   [
+    "エッジコンピューティング",
+    "えっじこんぴゅーてぃんぐ",
+    "Edge computing",
+    "AI・データ",
+    ""
+   ],
+   [
+    "エバル",
+    "えばる",
+    "Evals (evaluation harness)",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "エラーバジェット",
+    "えらーばじぇっと",
+    "Error budget",
+    "運用・保守",
+    "2026-11-27"
+   ],
+   [
+    "エンタープライズアーキテクチャ",
+    "えんたーぷらいずあーきてくちゃ",
+    "Enterprise Architecture (EA)",
+    "企画・要件定義",
+    "2026-11-18"
+   ],
+   [
+    "エンドポイント",
+    "えんどぽいんと",
+    "Endpoint",
+    "ネットワーク・Web",
+    "2026-11-26"
+   ],
+   [
+    "エンプティステート",
+    "えんぷてぃすてーと",
+    "Empty state",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "オートコンプリート",
+    "おーとこんぷりーと",
+    "Autocomplete",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "オートスケーリング",
+    "おーとすけーりんぐ",
+    "Auto scaling",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "オートレイアウト",
+    "おーとれいあうと",
+    "Auto layout (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "オーバーライド",
+    "おーばーらいど",
+    "Override (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "オーバーレイ",
+    "おーばーれい",
+    "Overlay (scrim)",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "オープンウェイトモデル",
+    "おーぷんうぇいともでる",
+    "Open-weight model",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "オブザーバビリティ",
+    "おぶざーばびりてぃ",
+    "Observability",
+    "運用・保守",
+    "2026-11-18"
+   ],
+   [
+    "オブジェクト指向",
+    "おぶじぇくとしこう",
+    "Object-oriented",
+    "実装",
+    ""
+   ],
+   [
+    "オブジェクトストレージ",
+    "おぶじぇくとすとれーじ",
+    "Object storage",
+    "クラウド・インフラ",
+    "2026-11-26"
+   ],
+   [
+    "オフショア開発",
+    "おふしょあかいはつ",
+    "Offshore development",
+    "全体像",
+    ""
+   ],
+   [
+    "オプトアウト",
+    "おぷとあうと",
+    "Opt-out",
+    "AI・データ",
+    "2026-11-26"
+   ],
+   [
+    "オンコール",
+    "おんこーる",
+    "On-call",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "温度パラメーター",
+    "おんどぱらめーたー",
+    "Temperature",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "オンプレミス",
+    "おんぷれみす",
+    "On-premises",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "オンボーディング",
+    "おんぼーでぃんぐ",
+    "Onboarding",
+    "UI・UXデザイン",
+    "2026-11-27"
+   ],
+   [
+    "オンライン処理",
+    "おんらいんしょり",
+    "Online (real-time) processing",
+    "設計",
+    ""
+   ]
+  ],
+  "か": [
+   [
+    "カードソーティング",
+    "かーどそーてぃんぐ",
+    "Card sorting",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ガードレール",
+    "がーどれーる",
+    "Guardrails",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "回帰テスト",
+    "かいきてすと",
+    "Regression test",
+    "テスト",
+    ""
+   ],
+   [
+    "外形監視",
+    "がいけいかんし",
+    "Synthetic monitoring (RUM)",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "開発工程",
+    "かいはつこうてい",
+    "Development phase",
+    "全体像",
+    ""
+   ],
+   [
+    "外部キー",
+    "がいぶきー",
+    "Foreign key",
+    "データベース",
+    ""
+   ],
+   [
+    "外部設計・内部設計",
+    "がいぶせっけい・ないぶせっけい",
+    "External / internal design",
+    "設計",
+    ""
+   ],
+   [
+    "カオスエンジニアリング",
+    "かおすえんじにありんぐ",
+    "Chaos engineering",
+    "運用・保守",
+    "2026-11-27"
+   ],
+   [
+    "過学習",
+    "かがくしゅう",
+    "Overfitting",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "書き出し",
+    "かきだし",
+    "Export",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "鍵ローテーション",
+    "かぎろーてーしょん",
+    "Key rotation",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "学習・推論",
+    "がくしゅう・すいろん",
+    "Training / inference",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "学習データ",
+    "がくしゅうでーた",
+    "Training data",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "拡張性",
+    "かくちょうせい",
+    "Scalability",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "角丸",
+    "かくまる",
+    "Corner radius",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "カスタマージャーニーマップ",
+    "かすたまーじゃーにーまっぷ",
+    "Customer journey map",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "仮想化",
+    "かそうか",
+    "Virtualization",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "仮想DOM",
+    "かそうどむ",
+    "Virtual DOM",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "仮想マシン",
+    "かそうましん",
+    "Virtual machine (VM)",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "課題管理",
+    "かだいかんり",
+    "Issue management",
+    "PM・契約",
+    ""
+   ],
+   [
+    "カットオーバー",
+    "かっとおーばー",
+    "Cutover",
+    "運用・保守",
+    ""
+   ],
+   [
+    "稼働率",
+    "かどうりつ",
+    "Availability ratio (MTBF / MTTR)",
+    "運用・保守",
+    "2026-11-18"
+   ],
+   [
+    "カナリアリリース",
+    "かなりありりーす",
+    "Canary release",
+    "運用・保守",
+    "2026-11-27"
+   ],
+   [
+    "カバレッジ",
+    "かばれっじ",
+    "Coverage",
+    "テスト",
+    ""
+   ],
+   [
+    "カプセル化",
+    "かぷせるか",
+    "Encapsulation",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "画面設計",
+    "がめんせっけい",
+    "Screen design",
+    "設計",
+    ""
+   ],
+   [
+    "画面遷移図",
+    "がめんせんいず",
+    "Screen transition diagram",
+    "設計",
+    ""
+   ],
+   [
+    "可用性",
+    "かようせい",
+    "Availability",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "カラースケール",
+    "からーすけーる",
+    "Color scale",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "カラム",
+    "からむ",
+    "Column",
+    "データベース",
+    "2026-11-26"
+   ],
+   [
+    "環境変数",
+    "かんきょうへんすう",
+    "Environment variable",
+    "実装",
+    "2026-11-27"
+   ],
+   [
+    "監査ログ",
+    "かんさろぐ",
+    "Audit log",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "監視",
+    "かんし",
+    "Monitoring",
+    "運用・保守",
+    ""
+   ],
+   [
+    "関数",
+    "かんすう",
+    "Function",
+    "実装",
+    ""
+   ],
+   [
+    "完成の定義",
+    "かんせいのていぎ",
+    "Definition of Done (DoD)",
+    "PM・契約",
+    "2026-11-27"
+   ],
+   [
+    "ガントチャート",
+    "がんとちゃーと",
+    "Gantt chart",
+    "PM・契約",
+    ""
+   ],
+   [
+    "キーバリューストア",
+    "きーばりゅーすとあ",
+    "Key-value store",
+    "データベース",
+    ""
+   ],
+   [
+    "機械学習",
+    "きかいがくしゅう",
+    "Machine learning",
+    "AI・データ",
+    ""
+   ],
+   [
+    "技術的負債",
+    "ぎじゅつてきふさい",
+    "Technical debt",
+    "実装",
+    ""
+   ],
+   [
+    "キックオフ",
+    "きっくおふ",
+    "Kickoff",
+    "PM・契約",
+    ""
+   ],
+   [
+    "機能要件",
+    "きのうようけん",
+    "Functional requirements",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "基盤モデル",
+    "きばんもでる",
+    "Foundation model",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "基本設計",
+    "きほんせっけい",
+    "Basic design",
+    "設計",
+    ""
+   ],
+   [
+    "機密性・完全性・可用性",
+    "きみつせい・かんぜんせい・かようせい",
+    "Confidentiality, Integrity, Availability (CIA)",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "キャッシュ",
+    "きゃっしゅ",
+    "Cache",
+    "クラウド・インフラ",
+    "2026-11-18"
+   ],
+   [
+    "キャパシティプランニング",
+    "きゃぱしてぃぷらんにんぐ",
+    "Capacity planning",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "キャンバス",
+    "きゃんばす",
+    "Canvas (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "脅威モデリング",
+    "きょういもでりんぐ",
+    "Threat modeling",
+    "セキュリティ",
+    "2026-11-27"
+   ],
+   [
+    "境界値分析",
+    "きょうかいちぶんせき",
+    "Boundary value analysis",
+    "テスト",
+    ""
+   ],
+   [
+    "強化学習",
+    "きょうかがくしゅう",
+    "Reinforcement learning",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "教師あり学習",
+    "きょうしありがくしゅう",
+    "Supervised learning",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "教師なし学習",
+    "きょうしなしがくしゅう",
+    "Unsupervised learning",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "凝集度・結合度",
+    "ぎょうしゅうど・けつごうど",
+    "Cohesion / coupling",
+    "設計",
+    "2026-11-18"
+   ],
+   [
+    "共通鍵暗号方式",
+    "きょうつうかぎあんごうほうしき",
+    "Symmetric-key cryptography",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "共通フレーム",
+    "きょうつうふれーむ",
+    "SLCP-JCF",
+    "全体像",
+    ""
+   ],
+   [
+    "業務フロー",
+    "ぎょうむふろー",
+    "Business process flow",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "切り戻し",
+    "きりもどし",
+    "Fallback (switch back)",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "クォータ",
+    "くぉーた",
+    "Quota",
+    "クラウド・インフラ",
+    "2026-11-26"
+   ],
+   [
+    "クライアント・サーバー",
+    "くらいあんと・さーばー",
+    "Client-server",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "クラウド",
+    "くらうど",
+    "Cloud computing",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "クラウドの費用管理",
+    "くらうどのひようかんり",
+    "FinOps",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "グラウンディング",
+    "ぐらうんでぃんぐ",
+    "Grounding",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "クラス",
+    "くらす",
+    "Class",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "クラス図",
+    "くらすず",
+    "Class diagram",
+    "設計",
+    ""
+   ],
+   [
+    "クリティカルパス",
+    "くりてぃかるぱす",
+    "Critical path",
+    "PM・契約",
+    ""
+   ],
+   [
+    "グループ",
+    "ぐるーぷ",
+    "Group (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "グローバルIPアドレス・プライベートIPアドレス",
+    "ぐろーばるIPあどれす・ぷらいべーとIPあどれす",
+    "Global / private IP address",
+    "ネットワーク・Web",
+    "2026-11-18"
+   ],
+   [
+    "グローバルヘッダー",
+    "ぐろーばるへっだー",
+    "Global header",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "クローン",
+    "くろーん",
+    "Clone",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "クロスサイトスクリプティング",
+    "くろすさいとすくりぷてぃんぐ",
+    "Cross-site scripting (XSS)",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "クロスサイトリクエストフォージェリ",
+    "くろすさいとりくえすとふぉーじぇり",
+    "Cross-site request forgery (CSRF)",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "計画停止",
+    "けいかくていし",
+    "Planned outage",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "継承",
+    "けいしょう",
+    "Inheritance",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "契約不適合責任",
+    "けいやくふてきごうせきにん",
+    "Liability for non-conformity (warranty)",
+    "PM・契約",
+    ""
+   ],
+   [
+    "結合テスト",
+    "けつごうてすと",
+    "Integration test",
+    "テスト",
+    ""
+   ],
+   [
+    "ケバブメニュー",
+    "けばぶめにゅー",
+    "Kebab menu",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "検収",
+    "けんしゅう",
+    "Acceptance inspection",
+    "PM・契約",
+    ""
+   ],
+   [
+    "公開鍵暗号",
+    "こうかいかぎあんごう",
+    "Public-key cryptography",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "工数・人月",
+    "こうすう・にんげつ",
+    "Effort / person-month",
+    "PM・契約",
+    ""
+   ],
+   [
+    "構成管理",
+    "こうせいかんり",
+    "Configuration management",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "構造化出力",
+    "こうぞうかしゅつりょく",
+    "Structured output",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "構造化データ・非構造化データ",
+    "こうぞうかでーた・ひこうぞうかでーた",
+    "Structured / unstructured data",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "ゴーストテキスト",
+    "ごーすとてきすと",
+    "Ghost text (inline suggestion)",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "コーディング規約",
+    "こーでぃんぐきやく",
+    "Coding standards",
+    "実装",
+    ""
+   ],
+   [
+    "コードレビュー",
+    "こーどれびゅー",
+    "Code review",
+    "実装",
+    ""
+   ],
+   [
+    "個人情報保護法",
+    "こじんじょうほうほごほう",
+    "Act on the Protection of Personal Information (APPI) / GDPR",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "コミット",
+    "こみっと",
+    "Commit",
+    "データベース",
+    ""
+   ],
+   [
+    "コミットメッセージ",
+    "こみっとめっせーじ",
+    "Commit message",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "コンテキストウィンドウ",
+    "こんてきすとうぃんどう",
+    "Context window",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "コンテキストエンジニアリング",
+    "こんてきすとえんじにありんぐ",
+    "Context engineering",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "コンテナ",
+    "こんてな",
+    "Container",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "コンテナイメージ",
+    "こんてないめーじ",
+    "Container image",
+    "クラウド・インフラ",
+    "2026-11-26"
+   ],
+   [
+    "コントラスト比",
+    "こんとらすとひ",
+    "Contrast ratio",
+    "UI・UXデザイン",
+    "2026-11-27"
+   ],
+   [
+    "コンパイル",
+    "こんぱいる",
+    "Compile",
+    "実装",
+    ""
+   ],
+   [
+    "コンフリクト",
+    "こんふりくと",
+    "Merge conflict",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "コンポーネント",
+    "こんぽーねんと",
+    "Component",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "コンポーネントプロパティ",
+    "こんぽーねんとぷろぱてぃ",
+    "Component properties (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "コンボボックス",
+    "こんぼぼっくす",
+    "Combo box",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ]
+  ],
+  "さ": [
+   [
+    "サーバー",
+    "さーばー",
+    "Server",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "サーバーレス",
+    "さーばーれす",
+    "Serverless",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "サービスアカウント",
+    "さーびすあかうんと",
+    "Service account",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "サービスメッシュ",
+    "さーびすめっしゅ",
+    "Service mesh",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "サーフェス",
+    "さーふぇす",
+    "Surface",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "サーベイ",
+    "さーべい",
+    "Survey",
+    "企画・要件定義",
+    "2026-11-26"
+   ],
+   [
+    "災害復旧",
+    "さいがいふっきゅう",
+    "Disaster recovery (DR)",
+    "運用・保守",
+    ""
+   ],
+   [
+    "再帰",
+    "さいき",
+    "Recursion",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "サイクルタイム",
+    "さいくるたいむ",
+    "Cycle time",
+    "PM・契約",
+    "2026-11-18"
+   ],
+   [
+    "最小権限",
+    "さいしょうけんげん",
+    "Least privilege",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "サブネット",
+    "さぶねっと",
+    "Subnet",
+    "ネットワーク・Web",
+    "2026-11-26"
+   ],
+   [
+    "サプライチェーン攻撃",
+    "さぷらいちぇーんこうげき",
+    "Supply chain attack",
+    "セキュリティ",
+    "2026-11-27"
+   ],
+   [
+    "差分",
+    "さぶん",
+    "Diff",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "サポート終了",
+    "さぽーとしゅうりょう",
+    "End of Life (EOL)",
+    "運用・保守",
+    ""
+   ],
+   [
+    "参照系・更新系",
+    "さんしょうけい・こうしんけい",
+    "Read / write processing",
+    "設計",
+    "2026-11-26"
+   ],
+   [
+    "参照整合性",
+    "さんしょうせいごうせい",
+    "Referential integrity",
+    "データベース",
+    "2026-11-18"
+   ],
+   [
+    "3層アーキテクチャ",
+    "さんそうあーきてくちゃ",
+    "Three-tier architecture",
+    "設計",
+    "2026-11-18"
+   ],
+   [
+    "散布図",
+    "さんぷず",
+    "Scatter plot",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "シークレット",
+    "しーくれっと",
+    "Secret",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "シーケンス図",
+    "しーけんすず",
+    "Sequence diagram",
+    "設計",
+    ""
+   ],
+   [
+    "シート",
+    "しーと",
+    "Seat (per-seat license)",
+    "PM・契約",
+    "2026-11-18"
+   ],
+   [
+    "シェアードボルト",
+    "しぇあーどぼると",
+    "Shared vault",
+    "セキュリティ",
+    "2026-12-01"
+   ],
+   [
+    "ジェイルブレイク",
+    "じぇいるぶれいく",
+    "Jailbreak",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "死活監視",
+    "しかつかんし",
+    "Liveness monitoring",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "字間",
+    "じかん",
+    "Letter spacing (tracking)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "閾値",
+    "しきいち",
+    "Threshold",
+    "運用・保守",
+    "2026-11-30"
+   ],
+   [
+    "システム開発",
+    "しすてむかいはつ",
+    "System development",
+    "全体像",
+    ""
+   ],
+   [
+    "システム化構想",
+    "しすてむかこうそう",
+    "System concept",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "システム監査",
+    "しすてむかんさ",
+    "System audit",
+    "運用・保守",
+    "2026-11-18"
+   ],
+   [
+    "システムテスト",
+    "しすてむてすと",
+    "System test",
+    "テスト",
+    ""
+   ],
+   [
+    "システムプロンプト",
+    "しすてむぷろんぷと",
+    "System prompt",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "システム連携",
+    "しすてむれんけい",
+    "System integration (EAI / iPaaS)",
+    "AI・データ",
+    ""
+   ],
+   [
+    "シフトレフト",
+    "しふとれふと",
+    "Shift left",
+    "テスト",
+    ""
+   ],
+   [
+    "シャドウ",
+    "しゃどう",
+    "Shadow (elevation)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "シャドーIT",
+    "しゃどーIT",
+    "Shadow IT",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "主キー",
+    "しゅきー",
+    "Primary key",
+    "データベース",
+    ""
+   ],
+   [
+    "縮退運転",
+    "しゅくたいうんてん",
+    "Degraded operation",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "主ボタン",
+    "しゅぼたん",
+    "Primary button",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "準委任契約",
+    "じゅんいにんけいやく",
+    "Quasi-mandate contract (time & materials)",
+    "PM・契約",
+    ""
+   ],
+   [
+    "障害",
+    "しょうがい",
+    "Failure / outage",
+    "運用・保守",
+    ""
+   ],
+   [
+    "詳細設計",
+    "しょうさいせっけい",
+    "Detailed design",
+    "設計",
+    ""
+   ],
+   [
+    "状態管理",
+    "じょうたいかんり",
+    "State management",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "状態遷移図",
+    "じょうたいせんいず",
+    "State transition diagram",
+    "設計",
+    "2026-11-18"
+   ],
+   [
+    "冗長化",
+    "じょうちょうか",
+    "Redundancy",
+    "運用・保守",
+    ""
+   ],
+   [
+    "承認",
+    "しょうにん",
+    "Sign-off",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "情報アーキテクチャ",
+    "じょうほうあーきてくちゃ",
+    "Information architecture (IA)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "情報システム",
+    "じょうほうしすてむ",
+    "Information system",
+    "全体像",
+    ""
+   ],
+   [
+    "情報セキュリティ",
+    "じょうほうせきゅりてぃ",
+    "Information security",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "蒸留",
+    "じょうりゅう",
+    "Distillation",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "上流工程・下流工程",
+    "じょうりゅうこうてい・かりゅうこうてい",
+    "Upstream / downstream phases",
+    "全体像",
+    ""
+   ],
+   [
+    "ジョブ管理",
+    "じょぶかんり",
+    "Job management (scheduler)",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "ジョブ理論",
+    "じょぶりろん",
+    "Jobs to be Done (JTBD)",
+    "UI・UXデザイン",
+    "2026-11-27"
+   ],
+   [
+    "シンクライアント",
+    "しんくらいあんと",
+    "Thin client",
+    "クラウド・インフラ",
+    "2026-11-18"
+   ],
+   [
+    "シングルサインオン",
+    "しんぐるさいんおん",
+    "Single sign-on (SSO)",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "シングルテナント",
+    "しんぐるてなんと",
+    "Single-tenant",
+    "クラウド・インフラ",
+    "2026-11-17"
+   ],
+   [
+    "進捗管理",
+    "しんちょくかんり",
+    "Progress management",
+    "PM・契約",
+    ""
+   ],
+   [
+    "信頼度成長曲線",
+    "しんらいどせいちょうきょくせん",
+    "Reliability growth curve",
+    "テスト",
+    ""
+   ],
+   [
+    "推論モデル",
+    "すいろんもでる",
+    "Reasoning model",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "スカッシュ",
+    "すかっしゅ",
+    "Squash",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "スキル",
+    "すきる",
+    "Skills (agent skills)",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "スクラッチ開発",
+    "すくらっちかいはつ",
+    "Custom development",
+    "全体像",
+    ""
+   ],
+   [
+    "スクラム",
+    "すくらむ",
+    "Scrum",
+    "全体像",
+    ""
+   ],
+   [
+    "スクリプト言語",
+    "すくりぷとげんご",
+    "Scripting language",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "スケールアップ・スケールアウト",
+    "すけーるあっぷ・すけーるあうと",
+    "Scale up / scale out",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "スケルトン",
+    "すけるとん",
+    "Skeleton",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "スコープ",
+    "すこーぷ",
+    "Scope",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "スタイル",
+    "すたいる",
+    "Styles (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "スタック・キュー",
+    "すたっく・きゅー",
+    "Stack / queue (LIFO / FIFO)",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "スタッフエンジニア",
+    "すたっふえんじにあ",
+    "Staff engineer (Staff+)",
+    "全体像",
+    "2026-11-18"
+   ],
+   [
+    "ステークホルダー",
+    "すてーくほるだー",
+    "Stakeholder",
+    "全体像",
+    ""
+   ],
+   [
+    "ステージングエリア",
+    "すてーじんぐえりあ",
+    "Staging area (index)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "ステージング環境",
+    "すてーじんぐかんきょう",
+    "Staging environment",
+    "運用・保守",
+    ""
+   ],
+   [
+    "ステータスページ",
+    "すてーたすぺーじ",
+    "Status page",
+    "運用・保守",
+    "2026-11-18"
+   ],
+   [
+    "ステート",
+    "すてーと",
+    "State",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "ステップナビ",
+    "すてっぷなび",
+    "Stepper (step navigation)",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "ストアドプロシージャ",
+    "すとあどぷろしーじゃ",
+    "Stored procedure",
+    "データベース",
+    ""
+   ],
+   [
+    "ストーリーポイント",
+    "すとーりーぽいんと",
+    "Story point",
+    "PM・契約",
+    "2026-11-27"
+   ],
+   [
+    "ストリーミング応答",
+    "すとりーみんぐおうとう",
+    "Streaming response",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "ストリーム処理",
+    "すとりーむしょり",
+    "Stream processing",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "ストレージ",
+    "すとれーじ",
+    "Storage",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "ストレージクラス",
+    "すとれーじくらす",
+    "Storage class",
+    "クラウド・インフラ",
+    "2026-11-26"
+   ],
+   [
+    "スナックバー",
+    "すなっくばー",
+    "Snackbar",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "スナップショット",
+    "すなっぷしょっと",
+    "Snapshot",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "スパイク",
+    "すぱいく",
+    "Spike",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "スパイラルモデル",
+    "すぱいらるもでる",
+    "Spiral model",
+    "全体像",
+    "2026-11-18"
+   ],
+   [
+    "スピナー",
+    "すぴなー",
+    "Spinner",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "スプリント",
+    "すぷりんと",
+    "Sprint",
+    "全体像",
+    ""
+   ],
+   [
+    "スマートアニメート",
+    "すまーとあにめーと",
+    "Smart animate (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "スモークテスト",
+    "すもーくてすと",
+    "Smoke test",
+    "テスト",
+    "2026-11-27"
+   ],
+   [
+    "スループット",
+    "するーぷっと",
+    "Throughput",
+    "運用・保守",
+    "2026-11-18"
+   ],
+   [
+    "スレッド",
+    "すれっど",
+    "Thread",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "正規化",
+    "せいきか",
+    "Normalization",
+    "データベース",
+    ""
+   ],
+   [
+    "正規表現",
+    "せいきひょうげん",
+    "Regular expression",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "脆弱性",
+    "ぜいじゃくせい",
+    "Vulnerability",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "脆弱性診断",
+    "ぜいじゃくせいしんだん",
+    "Vulnerability assessment",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "生成AI",
+    "せいせいえーあい",
+    "Generative AI",
+    "AI・データ",
+    ""
+   ],
+   [
+    "生体認証",
+    "せいたいにんしょう",
+    "Biometric authentication",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "性能",
+    "せいのう",
+    "Performance",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "制約",
+    "せいやく",
+    "Constraints (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "責任共有モデル",
+    "せきにんきょうゆうもでる",
+    "Shared responsibility model",
+    "クラウド・インフラ",
+    "2026-11-26"
+   ],
+   [
+    "責任分界点",
+    "せきにんぶんかいてん",
+    "Demarcation of responsibility",
+    "PM・契約",
+    "2026-11-26"
+   ],
+   [
+    "セキュアコーディング",
+    "せきゅあこーでぃんぐ",
+    "Secure coding",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "セキュリティグループ",
+    "せきゅりてぃぐるーぷ",
+    "Security group",
+    "クラウド・インフラ",
+    "2026-11-26"
+   ],
+   [
+    "セキュリティテスト",
+    "せきゅりてぃてすと",
+    "Security test",
+    "テスト",
+    ""
+   ],
+   [
+    "セクション",
+    "せくしょん",
+    "Section (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "セグメントコントロール",
+    "せぐめんとこんとろーる",
+    "Segmented control",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "世代管理",
+    "せだいかんり",
+    "Backup generation management",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "設計書",
+    "せっけいしょ",
+    "Design document",
+    "設計",
+    ""
+   ],
+   [
+    "セッションハイジャック",
+    "せっしょんはいじゃっく",
+    "Session hijacking",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "セマンティックトークン",
+    "せまんてぃっくとーくん",
+    "Semantic token",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "セマンティックバージョニング",
+    "せまんてぃっくばーじょにんぐ",
+    "Semantic Versioning (SemVer)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "セレクトボックス",
+    "せれくとぼっくす",
+    "Select box",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "ゼロデイ攻撃",
+    "ぜろでいこうげき",
+    "Zero-day attack",
+    "セキュリティ",
+    "2026-11-27"
+   ],
+   [
+    "ゼロトラスト",
+    "ぜろとらすと",
+    "Zero trust",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "前方展開エンジニア",
+    "ぜんぽうてんかいえんじにあ",
+    "Forward Deployed Engineer (FDE)",
+    "全体像",
+    "2026-11-18"
+   ],
+   [
+    "専用線",
+    "せんようせん",
+    "Dedicated line",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "相関と因果",
+    "そうかんといんが",
+    "Correlation / causation",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "ソーシャルエンジニアリング",
+    "そーしゃるえんじにありんぐ",
+    "Social engineering",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "ソースコード",
+    "そーすこーど",
+    "Source code",
+    "実装",
+    ""
+   ],
+   [
+    "ソート",
+    "そーと",
+    "Sort",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "疎結合",
+    "そけつごう",
+    "Loose coupling",
+    "設計",
+    ""
+   ],
+   [
+    "ソフトウェア",
+    "そふとうぇあ",
+    "Software",
+    "全体像",
+    ""
+   ],
+   [
+    "ソフトウェアライフサイクル",
+    "そふとうぇあらいふさいくる",
+    "Software life cycle (SDLC)",
+    "全体像",
+    ""
+   ]
+  ],
+  "た": [
+   [
+    "ダークパターン",
+    "だーくぱたーん",
+    "Dark pattern",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ダークモード",
+    "だーくもーど",
+    "Dark mode",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ダイアログ",
+    "だいあろぐ",
+    "Dialog (modal)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "帯域・レイテンシ",
+    "たいいき・れいてんし",
+    "Bandwidth / latency",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "タイポグラフィ",
+    "たいぽぐらふぃ",
+    "Typography",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "タイムアウト",
+    "たいむあうと",
+    "Timeout",
+    "ネットワーク・Web",
+    "2026-11-26"
+   ],
+   [
+    "ダウンタイム",
+    "だうんたいむ",
+    "Downtime",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "タグ",
+    "たぐ",
+    "Tag",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "多層防御",
+    "たそうぼうぎょ",
+    "Defense in depth",
+    "セキュリティ",
+    "2026-11-27"
+   ],
+   [
+    "ダッシュボード",
+    "だっしゅぼーど",
+    "Dashboard",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "タブ",
+    "たぶ",
+    "Tabs",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "タブバー",
+    "たぶばー",
+    "Tab bar",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "多要素認証",
+    "たようそにんしょう",
+    "Multi-factor authentication (MFA)",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "探索",
+    "たんさく",
+    "Search (linear / binary)",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "単体テスト",
+    "たんたいてすと",
+    "Unit test",
+    "テスト",
+    ""
+   ],
+   [
+    "チェックサム",
+    "ちぇっくさむ",
+    "Checksum",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "チェックボックス",
+    "ちぇっくぼっくす",
+    "Checkbox",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "チェリーピック",
+    "ちぇりーぴっく",
+    "Cherry-pick",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "チェンジログ",
+    "ちぇんじろぐ",
+    "Changelog / release notes",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "遅延読み込み",
+    "ちえんよみこみ",
+    "Lazy loading",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "チップ",
+    "ちっぷ",
+    "Chip",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "チャンク",
+    "ちゃんく",
+    "Chunk",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "中間者攻撃",
+    "ちゅうかんしゃこうげき",
+    "Man-in-the-middle attack",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "帳票",
+    "ちょうひょう",
+    "Report / form",
+    "設計",
+    ""
+   ],
+   [
+    "著作権",
+    "ちょさくけん",
+    "Copyright",
+    "PM・契約",
+    "2026-11-18"
+   ],
+   [
+    "ツールチップ",
+    "つーるちっぷ",
+    "Tooltip",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "ツール呼び出し",
+    "つーるよびだし",
+    "Tool use / function calling",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "提案書",
+    "ていあんしょ",
+    "Proposal",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "ディープラーニング",
+    "でぃーぷらーにんぐ",
+    "Deep learning",
+    "AI・データ",
+    ""
+   ],
+   [
+    "定型文の呼び出し",
+    "ていけいぶんのよびだし",
+    "Saved prompts / slash commands",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "デイリースクラム",
+    "でいりーすくらむ",
+    "Daily scrum",
+    "PM・契約",
+    "2026-11-27"
+   ],
+   [
+    "定例会議",
+    "ていれいかいぎ",
+    "Regular meeting",
+    "PM・契約",
+    ""
+   ],
+   [
+    "ディレクトリトラバーサル",
+    "でぃれくとりとらばーさる",
+    "Directory traversal",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "データ移行",
+    "でーたいこう",
+    "Data migration",
+    "運用・保守",
+    ""
+   ],
+   [
+    "データウェアハウス",
+    "でーたうぇあはうす",
+    "Data warehouse (DWH)",
+    "データベース",
+    ""
+   ],
+   [
+    "データカタログ",
+    "でーたかたろぐ",
+    "Data catalog",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "データガバナンス",
+    "でーたがばなんす",
+    "Data governance",
+    "AI・データ",
+    ""
+   ],
+   [
+    "データクレンジング",
+    "でーたくれんじんぐ",
+    "Data cleansing",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "データセンター",
+    "でーたせんたー",
+    "Data center",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "データパイプライン",
+    "でーたぱいぷらいん",
+    "Data pipeline",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "データ分析",
+    "でーたぶんせき",
+    "Data analytics",
+    "AI・データ",
+    ""
+   ],
+   [
+    "データベース",
+    "でーたべーす",
+    "Database",
+    "データベース",
+    ""
+   ],
+   [
+    "データ保持期間",
+    "でーたほじきかん",
+    "Data retention period",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "データマート",
+    "でーたまーと",
+    "Data mart",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "データマイニング",
+    "でーたまいにんぐ",
+    "Data mining",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "データマスキング",
+    "でーたますきんぐ",
+    "Data masking",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "データレイク",
+    "でーたれいく",
+    "Data lake",
+    "データベース",
+    ""
+   ],
+   [
+    "テーブル",
+    "てーぶる",
+    "Table",
+    "データベース",
+    ""
+   ],
+   [
+    "テーマ",
+    "てーま",
+    "Theme",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "デグレ",
+    "でぐれ",
+    "Degradation / Regression",
+    "テスト",
+    "2026-12-01"
+   ],
+   [
+    "デザインガイドライン",
+    "でざいんがいどらいん",
+    "Design guidelines",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "デザイン思考",
+    "でざいんしこう",
+    "Design thinking",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "デザインシステム",
+    "でざいんしすてむ",
+    "Design system",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "デザイントークン",
+    "でざいんとーくん",
+    "Design tokens",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "デザインレビュー",
+    "でざいんれびゅー",
+    "Design review",
+    "UI・UXデザイン",
+    "2026-11-27"
+   ],
+   [
+    "デジタル署名",
+    "でじたるしょめい",
+    "Digital signature",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "デジタルツイン",
+    "でじたるついん",
+    "Digital twin",
+    "AI・データ",
+    ""
+   ],
+   [
+    "テスト環境",
+    "てすとかんきょう",
+    "Test environment",
+    "テスト",
+    ""
+   ],
+   [
+    "テスト計画",
+    "てすとけいかく",
+    "Test plan",
+    "テスト",
+    ""
+   ],
+   [
+    "テストケース",
+    "てすとけーす",
+    "Test case",
+    "テスト",
+    ""
+   ],
+   [
+    "テスト自動化",
+    "てすとじどうか",
+    "Test automation",
+    "テスト",
+    ""
+   ],
+   [
+    "テスト仕様書",
+    "てすとしようしょ",
+    "Test specification",
+    "テスト",
+    ""
+   ],
+   [
+    "テストデータ",
+    "てすとでーた",
+    "Test data",
+    "テスト",
+    ""
+   ],
+   [
+    "デタッチ",
+    "でたっち",
+    "Detach instance (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "デッドロック",
+    "でっどろっく",
+    "Deadlock",
+    "データベース",
+    ""
+   ],
+   [
+    "デバッグ",
+    "でばっぐ",
+    "Debugging",
+    "実装",
+    ""
+   ],
+   [
+    "デフォルト値",
+    "でふぉるとあたい",
+    "Default value",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "デプロイ",
+    "でぷろい",
+    "Deploy",
+    "運用・保守",
+    ""
+   ],
+   [
+    "電子証明書",
+    "でんししょうめいしょ",
+    "Digital certificate",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "同時接続数",
+    "どうじせつぞくかず",
+    "Concurrent connections",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "同値分割",
+    "どうちぶんかつ",
+    "Equivalence partitioning",
+    "テスト",
+    ""
+   ],
+   [
+    "動的IPアドレス・固定IPアドレス",
+    "どうてきあいぴーあどれす・こていあいぴーあどれす",
+    "Dynamic / static IP address",
+    "ネットワーク・Web",
+    "2026-11-26"
+   ],
+   [
+    "トークン",
+    "とーくん",
+    "Token",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "トースト",
+    "とーすと",
+    "Toast",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "特徴量",
+    "とくちょうりょう",
+    "Feature",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "匿名化・仮名化",
+    "とくめいか・かめいか",
+    "Anonymization / pseudonymization",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "トグルスイッチ",
+    "とぐるすいっち",
+    "Toggle / Switch",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "特権ID",
+    "とっけんあいでぃー",
+    "Privileged account",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "トップダウンテスト・ボトムアップテスト",
+    "とっぷだうんてすと・ぼとむあっぷてすと",
+    "Top-down / bottom-up testing",
+    "テスト",
+    "2026-11-18"
+   ],
+   [
+    "ドメイン",
+    "どめいん",
+    "Domain",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "ドメイン駆動設計",
+    "どめいんくどうせっけい",
+    "Domain-Driven Design (DDD)",
+    "設計",
+    "2026-11-27"
+   ],
+   [
+    "ドラフトプルリクエスト",
+    "どらふとぷるりくえすと",
+    "Draft pull request",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "トランザクション",
+    "とらんざくしょん",
+    "Transaction",
+    "データベース",
+    ""
+   ],
+   [
+    "トランスパイル",
+    "とらんすぱいる",
+    "Transpile",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "トリアージ",
+    "とりあーじ",
+    "Triage",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "トレース",
+    "とれーす",
+    "Trace (distributed tracing)",
+    "運用・保守",
+    "2026-11-18"
+   ],
+   [
+    "トレードオフ",
+    "とれーどおふ",
+    "Trade-off",
+    "設計",
+    "2026-11-18"
+   ],
+   [
+    "トロイの木馬",
+    "とろいのもくば",
+    "Trojan horse",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "ドロップダウンメニュー",
+    "どろっぷだうんめにゅー",
+    "Dropdown menu",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "ドロワー",
+    "どろわー",
+    "Drawer",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "トンネル",
+    "とんねる",
+    "Tunnel (tunneling)",
+    "ネットワーク・Web",
+    "2026-11-26"
+   ]
+  ],
+  "な": [
+   [
+    "内製・外注",
+    "ないせい・がいちゅう",
+    "In-house / outsourcing",
+    "全体像",
+    ""
+   ],
+   [
+    "内部統制",
+    "ないぶとうせい",
+    "Internal control",
+    "PM・契約",
+    "2026-11-18"
+   ],
+   [
+    "2進数",
+    "にしんすう",
+    "Binary number",
+    "全体像",
+    "2026-11-18"
+   ],
+   [
+    "ニューラルネットワーク",
+    "にゅーらるねっとわーく",
+    "Neural network",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "入力欄・テキストフィールド",
+    "にゅうりょくらん・てきすとふぃーるど",
+    "Input / Text field",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "認可",
+    "にんか",
+    "Authorization",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "認証",
+    "にんしょう",
+    "Authentication",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "ネスト",
+    "ねすと",
+    "Nesting",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ネットワーク",
+    "ねっとわーく",
+    "Network",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "ネットワークセグメンテーション",
+    "ねっとわーくせぐめんてーしょん",
+    "Network segmentation (zoning)",
+    "セキュリティ",
+    "2026-11-26"
+   ]
+  ],
+  "は": [
+   [
+    "バージョン管理",
+    "ばーじょんかんり",
+    "Version control",
+    "実装",
+    ""
+   ],
+   [
+    "バージョン履歴",
+    "ばーじょんりれき",
+    "Version history",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "パーセンタイル",
+    "ぱーせんたいる",
+    "Percentile (P95 / P99)",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "ハードウェア",
+    "はーどうぇあ",
+    "Hardware",
+    "全体像",
+    ""
+   ],
+   [
+    "バイアス",
+    "ばいあす",
+    "Bias",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "排他制御",
+    "はいたせいぎょ",
+    "Concurrency control / locking",
+    "データベース",
+    ""
+   ],
+   [
+    "ハイドレーション",
+    "はいどれーしょん",
+    "Hydration",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "ハイパーケア",
+    "はいぱーけあ",
+    "Hypercare",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "ハイブリッド検索",
+    "はいぶりっどけんさく",
+    "Hybrid search",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "バインド",
+    "ばいんど",
+    "Bind (variable binding)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "破壊的変更",
+    "はかいてきへんこう",
+    "Breaking change",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "破壊ボタン",
+    "はかいぼたん",
+    "Destructive button",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "バグ",
+    "ばぐ",
+    "Bug",
+    "実装",
+    ""
+   ],
+   [
+    "バグバウンティ",
+    "ばぐばうんてぃ",
+    "Bug bounty",
+    "セキュリティ",
+    "2026-11-27"
+   ],
+   [
+    "ハグ・フィル",
+    "はぐ・ふぃる",
+    "Hug contents / Fill container",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "パスキー",
+    "ぱすきー",
+    "Passkey",
+    "セキュリティ",
+    "2026-11-27"
+   ],
+   [
+    "バックアップ",
+    "ばっくあっぷ",
+    "Backup",
+    "運用・保守",
+    ""
+   ],
+   [
+    "バックエンド",
+    "ばっくえんど",
+    "Back end",
+    "実装",
+    ""
+   ],
+   [
+    "パッケージ",
+    "ぱっけーじ",
+    "Packaged software",
+    "全体像",
+    ""
+   ],
+   [
+    "バッジ",
+    "ばっじ",
+    "Badge",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ハッシュ関数",
+    "はっしゅかんすう",
+    "Hash function",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "パッチ",
+    "ぱっち",
+    "Patch",
+    "運用・保守",
+    ""
+   ],
+   [
+    "バッチ処理",
+    "ばっちしょり",
+    "Batch processing",
+    "設計",
+    ""
+   ],
+   [
+    "パディング・マージン",
+    "ぱでぃんぐ・まーじん",
+    "Padding / margin / gap",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ハブアンドスポーク",
+    "はぶあんどすぽーく",
+    "Hub-and-spoke",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "パブリックIPv4アドレス",
+    "ぱぶりっくあいぴーぶいふぉーあどれす",
+    "Public IPv4 address",
+    "ネットワーク・Web",
+    "2026-11-26"
+   ],
+   [
+    "パブリック・プライベートクラウド",
+    "ぱぶりっく・ぷらいべーとくらうど",
+    "Public / private cloud",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "バリアブル",
+    "ばりあぶる",
+    "Variables (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "バリアント",
+    "ばりあんと",
+    "Variants (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ハルシネーション",
+    "はるしねーしょん",
+    "Hallucination",
+    "AI・データ",
+    ""
+   ],
+   [
+    "パレート図",
+    "ぱれーとず",
+    "Pareto chart",
+    "テスト",
+    "2026-11-18"
+   ],
+   [
+    "パンくずリスト",
+    "ぱんくずりすと",
+    "Breadcrumbs",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "ハンドオフ",
+    "はんどおふ",
+    "Design handoff",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "バンドラー",
+    "ばんどらー",
+    "Bundler",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "ハンバーガーメニュー",
+    "はんばーがーめにゅー",
+    "Hamburger menu",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "凡例",
+    "はんれい",
+    "Legend",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "ヒアリング",
+    "ひありんぐ",
+    "Interview",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "控えめボタン",
+    "ひかえめぼたん",
+    "Ghost button",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "非機能要件",
+    "ひきのうようけん",
+    "Non-functional requirements",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "ビッグデータ",
+    "びっぐでーた",
+    "Big data",
+    "AI・データ",
+    ""
+   ],
+   [
+    "日付ピッカー",
+    "ひづけぴっかー",
+    "Date picker",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "非同期処理",
+    "ひどうきしょり",
+    "Asynchronous processing (async / await)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "ビュー",
+    "びゅー",
+    "View",
+    "データベース",
+    ""
+   ],
+   [
+    "ヒューマンインザループ",
+    "ひゅーまんいんざるーぷ",
+    "Human-in-the-loop",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "ヒューリスティック評価",
+    "ひゅーりすてぃっくひょうか",
+    "Heuristic evaluation",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "評価指標",
+    "ひょうかしひょう",
+    "Evaluation metrics (precision / recall)",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "表記揺れ",
+    "ひょうきゆれ",
+    "Inconsistent wording",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ビルド",
+    "びるど",
+    "Build",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "品質",
+    "ひんしつ",
+    "Quality",
+    "テスト",
+    ""
+   ],
+   [
+    "品質ゲート",
+    "ひんしつげーと",
+    "Quality gate",
+    "テスト",
+    "2026-11-18"
+   ],
+   [
+    "ファーストビュー",
+    "ふぁーすとびゅー",
+    "First view (above the fold)",
+    "UI・UXデザイン",
+    "2026-11-27"
+   ],
+   [
+    "ファイアウォール",
+    "ふぁいあうぉーる",
+    "Firewall",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "ファインチューニング",
+    "ふぁいんちゅーにんぐ",
+    "Fine-tuning",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "ファンクションポイント",
+    "ふぁんくしょんぽいんと",
+    "Function point",
+    "PM・契約",
+    ""
+   ],
+   [
+    "フィーチャーフラグ",
+    "ふぃーちゃーふらぐ",
+    "Feature flag",
+    "運用・保守",
+    "2026-11-27"
+   ],
+   [
+    "フィードバックループ",
+    "ふぃーどばっくるーぷ",
+    "Feedback loop",
+    "全体像",
+    "2026-11-18"
+   ],
+   [
+    "フィッシング",
+    "ふぃっしんぐ",
+    "Phishing",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "ブーリアン演算",
+    "ぶーりあんえんざん",
+    "Boolean operations",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "フールプルーフ",
+    "ふーるぷるーふ",
+    "Foolproof",
+    "運用・保守",
+    "2026-11-18"
+   ],
+   [
+    "フェイルオーバー",
+    "ふぇいるおーばー",
+    "Failover",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "フェールセーフ・フェールソフト",
+    "ふぇーるせーふ・ふぇーるそふと",
+    "Fail-safe / fail-soft",
+    "運用・保守",
+    "2026-11-18"
+   ],
+   [
+    "フォーカスリング",
+    "ふぉーかすりんぐ",
+    "Focus ring",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "フォーク",
+    "ふぉーく",
+    "Fork",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "フォールトトレランス",
+    "ふぉーるととれらんす",
+    "Fault tolerance",
+    "運用・保守",
+    "2026-11-18"
+   ],
+   [
+    "フォレンジック",
+    "ふぉれんじっく",
+    "Forensics",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "負荷テスト",
+    "ふかてすと",
+    "Load test",
+    "テスト",
+    ""
+   ],
+   [
+    "不具合管理",
+    "ふぐあいかんり",
+    "Defect management",
+    "テスト",
+    ""
+   ],
+   [
+    "副ボタン",
+    "ふくぼたん",
+    "Secondary button",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "フック",
+    "ふっく",
+    "Hooks",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "プッシュ",
+    "ぷっしゅ",
+    "Push (git push)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "不透明度",
+    "ふとうめいど",
+    "Opacity",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "不変ストレージ",
+    "ふへんすとれーじ",
+    "Immutable storage (WORM)",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "踏み台サーバー",
+    "ふみだいさーばー",
+    "Bastion host (jump server)",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "プライバシーポリシー",
+    "ぷらいばしーぽりしー",
+    "Privacy policy",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "プライベートエンドポイント",
+    "ぷらいべーとえんどぽいんと",
+    "Private endpoint (Private Link)",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "フライホイール",
+    "ふらいほいーる",
+    "Flywheel",
+    "全体像",
+    "2026-11-18"
+   ],
+   [
+    "ブラウザ",
+    "ぶらうざ",
+    "Web browser",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "プラグイン",
+    "ぷらぐいん",
+    "Plugin",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ブラックボックステスト",
+    "ぶらっくぼっくすてすと",
+    "Black-box testing",
+    "テスト",
+    ""
+   ],
+   [
+    "プラットフォームエンジニアリング",
+    "ぷらっとふぉーむえんじにありんぐ",
+    "Platform engineering",
+    "クラウド・インフラ",
+    "2026-11-18"
+   ],
+   [
+    "ブランチ保護",
+    "ぶらんちほご",
+    "Branch protection",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "ブランチ・マージ",
+    "ぶらんち・まーじ",
+    "Branch / merge",
+    "実装",
+    ""
+   ],
+   [
+    "プリミティブトークン",
+    "ぷりみてぃぶとーくん",
+    "Primitive token",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "プル",
+    "ぷる",
+    "Pull (git pull)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "ブルーグリーンデプロイ",
+    "ぶるーぐりーんでぷろい",
+    "Blue-green deployment",
+    "運用・保守",
+    "2026-11-27"
+   ],
+   [
+    "ブルートフォース攻撃",
+    "ぶるーとふぉーすこうげき",
+    "Brute-force attack",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "プルリクエスト",
+    "ぷるりくえすと",
+    "Pull request",
+    "実装",
+    ""
+   ],
+   [
+    "フレーキーテスト",
+    "ふれーきーてすと",
+    "Flaky test",
+    "テスト",
+    "2026-11-27"
+   ],
+   [
+    "プレースホルダー",
+    "ぷれーすほるだー",
+    "Placeholder",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "フレーム",
+    "ふれーむ",
+    "Frame (Figma)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "フレームワーク",
+    "ふれーむわーく",
+    "Framework",
+    "実装",
+    ""
+   ],
+   [
+    "プロキシ",
+    "ぷろきし",
+    "Proxy",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "プログラミング言語",
+    "ぷろぐらみんぐげんご",
+    "Programming language",
+    "実装",
+    ""
+   ],
+   [
+    "プログレッシブディスクロージャー",
+    "ぷろぐれっしぶでぃすくろーじゃー",
+    "Progressive disclosure",
+    "UI・UXデザイン",
+    "2026-11-27"
+   ],
+   [
+    "プロジェクト",
+    "ぷろじぇくと",
+    "Project",
+    "PM・契約",
+    ""
+   ],
+   [
+    "プロジェクトマネージャー",
+    "ぷろじぇくとまねーじゃー",
+    "Project manager (PM)",
+    "PM・契約",
+    ""
+   ],
+   [
+    "プロダクトバックログ",
+    "ぷろだくとばっくろぐ",
+    "Product backlog",
+    "全体像",
+    ""
+   ],
+   [
+    "プロダクトマネージャー",
+    "ぷろだくとまねーじゃー",
+    "Product manager",
+    "PM・契約",
+    "2026-11-27"
+   ],
+   [
+    "プロトコル",
+    "ぷろとこる",
+    "Protocol",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "プロトタイプ",
+    "ぷろとたいぷ",
+    "Prototype",
+    "UI・UXデザイン",
+    ""
+   ],
+   [
+    "フロントエンド",
+    "ふろんとえんど",
+    "Front end",
+    "実装",
+    ""
+   ],
+   [
+    "プロンプト",
+    "ぷろんぷと",
+    "Prompt",
+    "AI・データ",
+    ""
+   ],
+   [
+    "プロンプトインジェクション",
+    "ぷろんぷといんじぇくしょん",
+    "Prompt injection",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "ペアプログラミング",
+    "ぺあぷろぐらみんぐ",
+    "Pair programming",
+    "実装",
+    ""
+   ],
+   [
+    "並行稼働",
+    "へいこうかどう",
+    "Parallel run",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "ページネーション",
+    "ぺーじねーしょん",
+    "Pagination",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ページヘッダー",
+    "ぺーじへっだー",
+    "Page header",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "ベースライン",
+    "べーすらいん",
+    "Baseline",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "冪等性",
+    "べきとうせい",
+    "Idempotency",
+    "設計",
+    "2026-11-27"
+   ],
+   [
+    "ベクトルデータベース",
+    "べくとるでーたべーす",
+    "Vector database",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "ベストエフォート",
+    "べすとえふぉーと",
+    "Best effort",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "ペネトレーションテスト",
+    "ぺねとれーしょんてすと",
+    "Penetration test",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "ヘルスチェック",
+    "へるすちぇっく",
+    "Health check",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "ペルソナ",
+    "ぺるそな",
+    "Persona",
+    "UI・UXデザイン",
+    ""
+   ],
+   [
+    "ヘルプデスク",
+    "へるぷですく",
+    "Help desk",
+    "運用・保守",
+    ""
+   ],
+   [
+    "ベロシティ",
+    "べろしてぃ",
+    "Velocity",
+    "PM・契約",
+    "2026-11-27"
+   ],
+   [
+    "変更管理",
+    "へんこうかんり",
+    "Change management",
+    "PM・契約",
+    ""
+   ],
+   [
+    "変数",
+    "へんすう",
+    "Variable",
+    "実装",
+    ""
+   ],
+   [
+    "ベンチマーク",
+    "べんちまーく",
+    "Benchmark",
+    "テスト",
+    "2026-11-18"
+   ],
+   [
+    "ペンツール",
+    "ぺんつーる",
+    "Pen tool (vector networks)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ポート",
+    "ぽーと",
+    "Port",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "保守",
+    "ほしゅ",
+    "Maintenance",
+    "運用・保守",
+    ""
+   ],
+   [
+    "ポストモーテム",
+    "ぽすともーてむ",
+    "Postmortem",
+    "運用・保守",
+    "2026-11-27"
+   ],
+   [
+    "ボタンスタイル",
+    "ぼたんすたいる",
+    "Button styles (solid / outline / ghost)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ホットスタンバイ・コールドスタンバイ",
+    "ほっとすたんばい・こーるどすたんばい",
+    "Hot / cold standby",
+    "運用・保守",
+    "2026-11-18"
+   ],
+   [
+    "ボットネット",
+    "ぼっとねっと",
+    "Botnet",
+    "セキュリティ",
+    "2026-11-18"
+   ],
+   [
+    "ポップオーバー",
+    "ぽっぷおーばー",
+    "Popover",
+    "UI・UXデザイン",
+    "2026-11-26"
+   ],
+   [
+    "ボトムシート",
+    "ぼとむしーと",
+    "Bottom sheet",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ボトルネック",
+    "ぼとるねっく",
+    "Bottleneck",
+    "運用・保守",
+    "2026-11-18"
+   ],
+   [
+    "ポリモーフィズム",
+    "ぽりもーふぃずむ",
+    "Polymorphism",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "ホワイトボックステスト",
+    "ほわいとぼっくすてすと",
+    "White-box testing",
+    "テスト",
+    ""
+   ],
+   [
+    "ホワイトリスト",
+    "ほわいとりすと",
+    "Whitelist (allowlist)",
+    "セキュリティ",
+    "2026-11-26"
+   ],
+   [
+    "本番環境",
+    "ほんばんかんきょう",
+    "Production environment",
+    "運用・保守",
+    ""
+   ]
+  ],
+  "ま": [
+   [
+    "マイグレーション",
+    "まいぐれーしょん",
+    "Migration (schema migration)",
+    "データベース",
+    "2026-11-17"
+   ],
+   [
+    "マイクロインタラクション",
+    "まいくろいんたらくしょん",
+    "Microinteraction",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "マイクロサービス",
+    "まいくろさーびす",
+    "Microservices",
+    "設計",
+    ""
+   ],
+   [
+    "マイルストーン",
+    "まいるすとーん",
+    "Milestone",
+    "PM・契約",
+    ""
+   ],
+   [
+    "マスク",
+    "ますく",
+    "Mask",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "マスターデータ",
+    "ますたーでーた",
+    "Master data",
+    "データベース",
+    ""
+   ],
+   [
+    "マネージドサービス",
+    "まねーじどさーびす",
+    "Managed service",
+    "クラウド・インフラ",
+    "2026-11-26"
+   ],
+   [
+    "マルウェア",
+    "まるうぇあ",
+    "Malware",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "マルチエージェント",
+    "まるちえーじぇんと",
+    "Multi-agent",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "マルチクラウド",
+    "まるちくらうど",
+    "Multi-cloud",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "マルチモーダル",
+    "まるちもーだる",
+    "Multimodal",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "見積もり",
+    "みつもり",
+    "Estimate",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "ミドルウェア",
+    "みどるうぇあ",
+    "Middleware",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "メインコンポーネント",
+    "めいんこんぽーねんと",
+    "Main component (旧 Master component)",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "メインブランチ",
+    "めいんぶらんち",
+    "Main branch (main)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "メタデータ",
+    "めたでーた",
+    "Metadata",
+    "AI・データ",
+    "2026-11-18"
+   ],
+   [
+    "メダリオンアーキテクチャ",
+    "めだりおんあーきてくちゃ",
+    "Medallion architecture",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "メッセージキュー",
+    "めっせーじきゅー",
+    "Message queue",
+    "設計",
+    "2026-11-27"
+   ],
+   [
+    "メディアクエリ",
+    "めでぃあくえり",
+    "Media query",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "メトリクス",
+    "めとりくす",
+    "Metrics",
+    "運用・保守",
+    "2026-11-27"
+   ],
+   [
+    "メモリ",
+    "めもり",
+    "Memory (RAM / ROM)",
+    "クラウド・インフラ",
+    "2026-11-18"
+   ],
+   [
+    "文字コード",
+    "もじこーど",
+    "Character encoding (Unicode / UTF-8)",
+    "実装",
+    "2026-11-18"
+   ],
+   [
+    "モジュール",
+    "もじゅーる",
+    "Module",
+    "設計",
+    ""
+   ],
+   [
+    "モックアップ",
+    "もっくあっぷ",
+    "Mockup",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "モック・スタブ",
+    "もっく・すたぶ",
+    "Mock / stub",
+    "テスト",
+    ""
+   ],
+   [
+    "モノリス",
+    "ものりす",
+    "Monolith",
+    "設計",
+    ""
+   ],
+   [
+    "モノレポ",
+    "ものれぽ",
+    "Monorepo",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "問題管理",
+    "もんだいかんり",
+    "Problem management",
+    "運用・保守",
+    "2026-11-18"
+   ]
+  ],
+  "や": [
+   [
+    "ユーザー企業",
+    "ゆーざーきぎょう",
+    "User company / client",
+    "全体像",
+    ""
+   ],
+   [
+    "ユーザーストーリー",
+    "ゆーざーすとーりー",
+    "User story",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "ユーザーフロー",
+    "ゆーざーふろー",
+    "User flow",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ユーザーリサーチ",
+    "ゆーざーりさーち",
+    "User research",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ユーザビリティ",
+    "ゆーざびりてぃ",
+    "Usability",
+    "UI・UXデザイン",
+    "2026-11-27"
+   ],
+   [
+    "ユーザビリティテスト",
+    "ゆーざびりてぃてすと",
+    "Usability test",
+    "UI・UXデザイン",
+    ""
+   ],
+   [
+    "ユースケース",
+    "ゆーすけーす",
+    "Use case",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "ユニバーサルデザイン",
+    "ゆにばーさるでざいん",
+    "Universal design",
+    "UI・UXデザイン",
+    "2026-11-18"
+   ],
+   [
+    "要求と要件",
+    "ようきゅうとようけん",
+    "Needs / requirements",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "要件定義",
+    "ようけんていぎ",
+    "Requirements definition",
+    "企画・要件定義",
+    ""
+   ],
+   [
+    "要件定義書",
+    "ようけんていぎしょ",
+    "Requirements specification",
+    "企画・要件定義",
+    ""
+   ]
+  ],
+  "ら": [
+   [
+    "ライセンス",
+    "らいせんす",
+    "License",
+    "PM・契約",
+    "2026-11-18"
+   ],
+   [
+    "ライブラリ",
+    "らいぶらり",
+    "Library",
+    "実装",
+    ""
+   ],
+   [
+    "ラジオボタン",
+    "らじおぼたん",
+    "Radio button",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ラベル",
+    "らべる",
+    "Label",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "ランサムウェア",
+    "らんさむうぇあ",
+    "Ransomware",
+    "セキュリティ",
+    ""
+   ],
+   [
+    "ランディングゾーン",
+    "らんでぃんぐぞーん",
+    "Landing zone",
+    "クラウド・インフラ",
+    "2026-11-27"
+   ],
+   [
+    "ランブック",
+    "らんぶっく",
+    "Runbook",
+    "運用・保守",
+    "2026-11-27"
+   ],
+   [
+    "リージョン・アベイラビリティゾーン",
+    "りーじょん・あべいらびりてぃぞーん",
+    "Region / availability zone",
+    "クラウド・インフラ",
+    ""
+   ],
+   [
+    "リスク管理",
+    "りすくかんり",
+    "Risk management",
+    "PM・契約",
+    ""
+   ],
+   [
+    "リスク対応",
+    "りすくたいおう",
+    "Risk response",
+    "PM・契約",
+    "2026-11-18"
+   ],
+   [
+    "リトライ",
+    "りとらい",
+    "Retry",
+    "設計",
+    "2026-11-27"
+   ],
+   [
+    "リバート",
+    "りばーと",
+    "Revert",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "リファクタリング",
+    "りふぁくたりんぐ",
+    "Refactoring",
+    "実装",
+    ""
+   ],
+   [
+    "リベース",
+    "りべーす",
+    "Rebase",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "リポジトリ",
+    "りぽじとり",
+    "Repository",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "リモートリポジトリ",
+    "りもーとりぽじとり",
+    "Remote repository",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "量子化",
+    "りょうしか",
+    "Quantization",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "リランキング",
+    "りらんきんぐ",
+    "Reranking",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "リリース",
+    "りりーす",
+    "Release",
+    "運用・保守",
+    ""
+   ],
+   [
+    "リレーショナルデータベース",
+    "りれーしょなるでーたべーす",
+    "Relational database (RDB)",
+    "データベース",
+    ""
+   ],
+   [
+    "リンター・フォーマッター",
+    "りんたー・ふぉーまったー",
+    "Linter / formatter",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "ルーター",
+    "るーたー",
+    "Router",
+    "ネットワーク・Web",
+    "2026-11-18"
+   ],
+   [
+    "ルーティング",
+    "るーてぃんぐ",
+    "Routing",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "レイアウトグリッド",
+    "れいあうとぐりっど",
+    "Layout grid",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "例外処理",
+    "れいがいしょり",
+    "Exception handling",
+    "実装",
+    ""
+   ],
+   [
+    "レイクハウス",
+    "れいくはうす",
+    "Lakehouse",
+    "AI・データ",
+    "2026-11-27"
+   ],
+   [
+    "レイヤー",
+    "れいやー",
+    "Layer",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "レート制限",
+    "れーとせいげん",
+    "Rate limiting",
+    "ネットワーク・Web",
+    "2026-11-26"
+   ],
+   [
+    "レコード・カラム",
+    "れこーど・からむ",
+    "Record / column",
+    "データベース",
+    ""
+   ],
+   [
+    "レジストリ",
+    "れじすとり",
+    "Container registry",
+    "クラウド・インフラ",
+    "2026-11-26"
+   ],
+   [
+    "レスポンシブデザイン",
+    "れすぽんしぶでざいん",
+    "Responsive design",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "レトロスペクティブ",
+    "れとろすぺくてぃぶ",
+    "Retrospective",
+    "PM・契約",
+    "2026-11-27"
+   ],
+   [
+    "レビュー承認",
+    "れびゅーしょうにん",
+    "Review approval (Approve / Request changes)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "レンダリング",
+    "れんだりんぐ",
+    "Rendering (CSR / SSR / SSG)",
+    "実装",
+    "2026-11-17"
+   ],
+   [
+    "ローカルアプリケーション",
+    "ろーかるあぷりけーしょん",
+    "Local application (native / desktop app)",
+    "全体像",
+    "2026-11-26"
+   ],
+   [
+    "ローコード・ノーコード",
+    "ろーこーど・のーこーど",
+    "Low-code / no-code",
+    "全体像",
+    ""
+   ],
+   [
+    "ローディング表示",
+    "ろーでぃんぐひょうじ",
+    "Loading indicator",
+    "UI・UXデザイン",
+    "2026-11-17"
+   ],
+   [
+    "ロードバランサー",
+    "ろーどばらんさー",
+    "Load balancer",
+    "ネットワーク・Web",
+    ""
+   ],
+   [
+    "ロードマップ",
+    "ろーどまっぷ",
+    "Roadmap",
+    "PM・契約",
+    "2026-11-27"
+   ],
+   [
+    "ローリングデプロイ",
+    "ろーりんぐでぷろい",
+    "Rolling deployment",
+    "運用・保守",
+    "2026-11-26"
+   ],
+   [
+    "ロールアウト",
+    "ろーるあうと",
+    "Rollout (canary release)",
+    "運用・保守",
+    "2026-11-18"
+   ],
+   [
+    "ロールバック",
+    "ろーるばっく",
+    "Rollback",
+    "運用・保守",
+    ""
+   ],
+   [
+    "ロールフォワード",
+    "ろーるふぉわーど",
+    "Roll forward",
+    "データベース",
+    "2026-11-18"
+   ],
+   [
+    "ログ",
+    "ろぐ",
+    "Log",
+    "運用・保守",
+    ""
+   ],
+   [
+    "ロングラン試験",
+    "ろんぐらんしけん",
+    "Long-run test",
+    "テスト",
+    "2026-11-26"
+   ]
+  ],
+  "わ": [
+   [
+    "ワイヤーフレーム",
+    "わいやーふれーむ",
+    "Wireframe",
+    "UI・UXデザイン",
+    ""
+   ]
+  ]
+ }
+}
