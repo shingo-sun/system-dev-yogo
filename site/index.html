@@ -633,11 +633,11 @@ document.querySelectorAll('#ix a').forEach(a => a.onclick = ev => { ev.preventDe
 
 // 進み具合
 function updateProgress() {
-  let n1 = 0, n2 = 0; for (const t in LV) { if (LV[t] === 2) n2++; else if (LV[t] === 1) n1++; }
+  let n1 = 0, n2 = 0; for (const t in LV) { if (!(t in ID_OF)) continue; if (LV[t] === 2) n2++; else if (LV[t] === 1) n1++; }   // 今の本にない語（削除した語）は数えない
   const all = IDS.length;
   document.getElementById('pbar2').style.width = (n2 / all * 100) + '%';
   document.getElementById('pbar').style.width = (n1 / all * 100) + '%';
-  document.getElementById('ptx').innerHTML = `<b>確認 ${n2}</b>・読んだ ${n1}／${all}`;
+  document.getElementById('ptx').innerHTML = `読んだ ${n1 + n2}／${all}・<b>うち確認 ${n2}</b>`;
   if (typeof filter !== 'undefined' && String(filter).startsWith('lv')) apply();
 }
 // 検索と絞り込み
