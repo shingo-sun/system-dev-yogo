@@ -403,6 +403,8 @@ const READ = { has: t => lv(t) > 0, add: t => { if (!(lv(t) > 0)) LV[t] = 1; }, 
   get size() { return Object.keys(LV).length; }, [Symbol.iterator]: function* () { yield* Object.keys(LV); } };
 const saveRead = () => { try { localStorage.setItem(KEYL, JSON.stringify(LV)); localStorage.setItem(KEY, JSON.stringify(Object.keys(LV))); } catch (e) {} touchLocal(); };
 const LVL = ['まだ', '✓ 読んだ', '✓✓ 確認した'];
+// 読み上げたら1段上げる：まだ→読んだ、読んだ→確認した（2回目の読み上げで確認済みにする）
+function markSpoken(t) { const v = lv(t); if (v < 2) setLv(t, v + 1); }
 function setLv(t, v) { if (v > 0) LV[t] = v; else delete LV[t]; saveRead(); applyRead(document); updateProgress(); }
 function toggleRead(t) { READ.has(t) ? READ.delete(t) : READ.add(t); saveRead(); applyRead(document); updateProgress(); }
 function applyRead(root) {
@@ -814,11 +816,11 @@ let autoOpening = false;
     const jump = AUTO && !autoOpening && id !== sheetId;
     if (jump) stopSpeak();
     _open(id); addChip();
-    if (jump) { lastAuto = id; if (curSpeak && lv(curSpeak.t) === 0) setLv(curSpeak.t, 1); startSpeak(); }
+    if (jump) { lastAuto = id; if (curSpeak) markSpoken(curSpeak.t); startSpeak(); }
   }; }
 function autoSpeak(id) {
   autoOpening = true; try { openSheet(id); } finally { autoOpening = false; } lastAuto = id; addChip();
-  if (curSpeak && lv(curSpeak.t) === 0) setLv(curSpeak.t, 1);
+  if (curSpeak) markSpoken(curSpeak.t);
   startSpeak();
 }
 function pauseAuto() { if (!AUTO) return; AUTO = false; PAUSED = true; lastAuto = sheetId || lastAuto; stopSpeak(); paintAuto(); }
@@ -845,7 +847,7 @@ sc.addEventListener('click', ev => {
   if (ev.target.closest('.sp')) {
     if (speaking) { if (AUTO) pauseAuto(); else stopSpeak(); return; }
     // 読み上げたら「読んだ」にする（まだのときだけ。確認したは下げない）
-    if (curSpeak && lv(curSpeak.t) === 0) setLv(curSpeak.t, 1);
+    if (curSpeak) markSpoken(curSpeak.t);
     startSpeak(); return;
   }
   const o = ev.target.closest('[data-open]'); if (o) { openSheet(o.dataset.open); return; }
