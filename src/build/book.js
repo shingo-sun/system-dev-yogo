@@ -286,6 +286,14 @@ const CAN_SPEAK = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in w
 let curSpeak = null, speaking = false, jaVoice = null;
 function pickVoice() { if (!CAN_SPEAK) return; const vs = speechSynthesis.getVoices(); jaVoice = vs.find(v => /^ja/i.test(v.lang)) || null; }
 if (CAN_SPEAK) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+// ホーム画面に置いたアプリ（iPhone）では、最初の操作のときに一度声の機能を起こしておかないと音が出ないことがある
+let speechUnlocked = false;
+function unlockSpeech() {
+  if (speechUnlocked || !CAN_SPEAK) return; speechUnlocked = true;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'ja-JP'; speechSynthesis.speak(u); } catch (e) {}
+  if (!jaVoice) pickVoice();
+}
+['touchend', 'pointerup', 'click'].forEach(ev => document.addEventListener(ev, unlockSpeech, { once: true, capture: true, passive: true }));
 const forSpeech = s => s.replace(/<[^>]*>/g, '').replace(/[{}]/g, '').replace(/／/g, '、').replace(/\s+/g, ' ');
 function setSpeakBtn(on) { speaking = on; const b = sc.querySelector('.sp'); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-label', on ? '読み上げを止める' : '読み上げ'); } }
 // iPhone・iPadでは、前もって作った音声（MP3）を鳴らす。ファイルのプレビュー表示では端末の声が出ないため
@@ -350,6 +358,8 @@ function speakWithVoice(my) {
     // 終わりの合図（onend）はiPhoneで早まることがあるので使わず、本当に声が止まったかを見て判断する
     u.onerror = ev => { if (my !== speakSeq) return; if (ev.error !== 'interrupted' && ev.error !== 'canceled') { finished = true; clearInterval(iv); setSpeakBtn(false); showSpeakHelp(); } };
     ss.speak(u);
+    // 話し始めないまま止まったら（ホーム画面のアプリで起きやすい）、一度だけ言い直す
+    setTimeout(() => { if (my !== speakSeq || started || finished || ss.speaking) return; try { ss.cancel(); if (ss.paused) ss.resume(); if (!jaVoice) pickVoice(); if (jaVoice) u.voice = jaVoice; ss.speak(u); } catch (e) {} }, 1200);
     let seen = false, idle = 0;
     const iv = setInterval(() => {
       if (my !== speakSeq) { clearInterval(iv); return; }
