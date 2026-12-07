@@ -32,8 +32,6 @@ function applyRead(root) {
   root.querySelectorAll('[data-lvb]').forEach(b => { const l = lv(b.dataset.lvb); b.className = 'rd lvb l' + l; b.textContent = LVB[l]; });
 }
 
-// ===== 紙面のページ割り =====
-const flow = document.getElementById('flow');
 // ===== 簡易図：data-dg の指定から、その場でSVGを描く（ファイルを軽くするため） =====
 const DGW = 400, DGINK = '#2b2f36';
 const dgLines = s => s.split('/');
@@ -92,154 +90,13 @@ function dgSvg(spec, k, name) {
   const [H, inner] = DGT[t](a, k);
   return `<svg class="dgs" viewBox="-2 -2 ${DGW + 4} ${H + 4}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${dgEsc(name)}の図">${inner}</svg>`;
 }
-flow.querySelectorAll('.dg[data-dg]').forEach(el => { const en = el.closest('.ent'); el.innerHTML = dgSvg(el.dataset.dg, 'p' + (en ? en.id : ''), en ? en.dataset.t : ''); });
-const blocks = [...flow.children];
-flow.querySelectorAll('.ent[data-ad]').forEach(en => { if (isNew(en.dataset.ad)) en.classList.add('new'); });
-const pages = [];
-function newPage(cls) {
-  const no = pages.length + 1;
-  const p = document.createElement('div');
-  p.className = 'page ' + (no % 2 ? 'odd' : 'even') + (cls ? ' ' + cls : '');
-  p.innerHTML = '<div class="inner"></div>';
-  p.style.position = 'absolute'; p.style.left = '-9999px';
-  document.body.appendChild(p); pages.push(p);
-  return p.firstChild;
-}
-const fits = inner => inner.scrollHeight <= inner.clientHeight + 0.5;
-const cell = id => { const x = TERMS[id], n = isNew(x[4]);
-  return `<span class="w${n ? ' new' : ''}" data-go="${id}"><button class="ck" data-ck="${esc(x[0])}" aria-label="読んだ"></button><span class="tt">${esc(x[0])}</span>${n ? '<span class="nw">NEW</span>' : ''}<span class="ld"></span><span class="pg" data-ref="${id}"></span></span>`; };
-const mkRow = (a, b) => { const d = document.createElement('div'); d.className = 'rw'; d.innerHTML = cell(a) + (b ? cell(b) : '<span class="w"></span>'); return d; };
-const probe = () => { const d = document.createElement('div'); d.className = 'rw'; d.innerHTML = '<span class="w"><button class="ck"></button><span class="tt">あ</span><span class="pg">00</span></span>'; return d; };
-
-// ページ番号はあとで入るので、測るときも3けた分の幅を取っておく（番号が入って行が折り返し、はみ出すのを防ぐ）
-flow.querySelectorAll('.pg[data-ref]').forEach(x => x.textContent = '000');
-let inner = null, kind = null;
-const NEW_COUNT = IDS.filter(id => isNew(TERMS[id][4])).length;
-for (let i = 0; i < blocks.length; i++) {
-  const el = blocks[i];
-  const k = el.dataset.kind;
-  if (el.id === 's-oku' && (pages.length + 1) % 2 === 1) {   // 総ページを偶数にそろえる。白紙にせず、奥付の前にメモのページを入れる
-    const mi = newPage('memo'); pages[pages.length - 1].dataset.kind = 'back';
-    mi.innerHTML = '<div class="sec-h"><p class="en">NOTES</p><h2>メモ</h2></div><div class="memo-lines"></div>';
-  }
-  if (el.classList.contains('fixed')) {               // 1ページを1つで使う（扉・奥付）
-    inner = newPage(k === 'title' ? 'title' : 'oku'); inner.appendChild(el); pages[pages.length - 1].dataset.kind = k; inner = null; continue;
-  }
-  if (!inner || el.classList.contains('brk') || k !== kind) {
-    inner = newPage(); pages[pages.length - 1].dataset.kind = k;
-    if (k === 'toc' && el.id !== 's-toc') inner.insertAdjacentHTML('beforeend', '<div class="cont">目次（つづき）</div>');
-  }
-  kind = k;
-  if (el.classList.contains('terms')) {                 // 語の一覧：ページごとに左の列→右の列
-    const ch = el.style.getPropertyValue('--ch'); let ids = el.dataset.ids.split(' ');
-    while (ids.length) {
-      let cap = 0; const pr = [];
-      while (true) { const r = probe(); inner.appendChild(r); pr.push(r); if (!fits(inner)) break; cap++; if (cap * 2 >= ids.length) break; }
-      pr.forEach(r => r.remove());
-      if (cap === 0) { inner = newPage(); pages[pages.length - 1].dataset.kind = k; inner.insertAdjacentHTML('beforeend', `<div class="cont">${k === 'toc' ? '目次' : '分野別索引'}（つづき）</div>`); continue; }
-      const n = Math.min(ids.length, cap * 2), rows = Math.ceil(n / 2), chunk = ids.slice(0, n);
-      for (let j = 0; j < rows; j++) { const r = mkRow(chunk[j], chunk[j + rows]); r.style.setProperty('--ch', ch); inner.appendChild(r); }
-      ids = ids.slice(n);
-      if (ids.length) { inner = newPage(); pages[pages.length - 1].dataset.kind = k; inner.insertAdjacentHTML('beforeend', `<div class="cont">${k === 'toc' ? '目次' : '分野別索引'}（つづき）</div>`); }
-    }
-    continue;
-  }
-  // 見出しは、次のブロックと同じページに置く
-  const keep = (el.classList.contains('ch') || el.classList.contains('gh') || el.classList.contains('sec-h') || el.classList.contains('ih')) && blocks[i + 1];
-  const tmp = keep ? (blocks[i + 1].classList.contains('terms') ? probe() : blocks[i + 1].cloneNode(true)) : null;
-  inner.appendChild(el); if (tmp) inner.appendChild(tmp);
-  const ok = fits(inner); if (tmp) tmp.remove();
-  if (!ok) {
-    el.remove(); inner = newPage(); pages[pages.length - 1].dataset.kind = k;
-    if (k === 'toc') inner.insertAdjacentHTML('beforeend', '<div class="cont">目次（つづき）</div>');
-    inner.appendChild(el);
-  }
-  if (el.id === 's-toc' && NEW_COUNT) el.querySelector('.lg-slot').innerHTML =
-    `<div class="lg"><span class="newmk">赤字</span><span class="nw">NEW</span>＝この1週間に追加した語（${NEW_COUNT}語）</div>`;
-}
-
-// ページの飾り（ノンブル・柱・つまみ）とページ番号
-const PAGE_OF = {};
-pages.forEach((p, i) => {
-  const no = i + 1;
-  p.querySelectorAll('[id]').forEach(el => PAGE_OF[el.id] = no);
-  if (p.dataset.kind !== 'title') p.insertAdjacentHTML('beforeend', `<div class="folio">${no}</div>`);
-  const ents = [...p.querySelectorAll('.ent[data-g]')];
-  const gEl = p.querySelector('.ent[data-g], .gh');
-  if (gEl) {
-    const gi = +gEl.dataset.g, [tab, , c] = GROUPS[gi];
-    p.style.setProperty('--ch', c);
-    p.insertAdjacentHTML('beforeend', `<div class="tab${gi === 0 ? ' az' : ''}" style="top:${18 + gi * 15.2}mm">${esc(tab)}</div>`);
-    if (ents.length) p.insertAdjacentHTML('beforeend', `<div class="rh"><b>${esc(ents[0].dataset.t)}</b>${ents.length > 1 ? ' － <b>' + esc(ents[ents.length - 1].dataset.t) + '</b>' : ''}</div>`);
-  }
-  p.querySelectorAll('.ent').forEach(en => { if (isNew(en.dataset.ad)) en.classList.add('new'); });
-});
-// 分野別索引の分野（f0…）も索引の見出しのidで登録済み。ページ番号を埋める
-pages.forEach(p => p.querySelectorAll('.pg[data-ref]').forEach(s => { s.textContent = PAGE_OF[s.dataset.ref] || ''; }));
-// 余白は文字サイズで調整する（2026-11-26 のルール）。説明文は150文字以内にそろえ、
-// 本文のページごとに、はみ出さない範囲で説明文の文字を大きくして、ページの下の余白を埋める
-const FZ_MIN = 8.2, FZ_MAX = 10.4, FZ_STEP = 0.2;
-pages.forEach(p => {
-  if (p.dataset.kind !== 'body' || !p.querySelector('.ent[data-g]')) return;
-  const box = p.firstChild; let best = FZ_MIN;
-  for (let f = FZ_MIN + FZ_STEP; f <= FZ_MAX + 1e-6; f += FZ_STEP) {
-    p.style.setProperty('--fz', f.toFixed(1) + 'pt');
-    if (fits(box)) best = f; else break;
-  }
-  p.style.setProperty('--fz', best.toFixed(1) + 'pt');
-});
-pages.forEach(p => { p.style.position = ''; p.style.left = ''; p.remove(); });
-window.__book = { pages: pages.length, unresolved: [...new Set(pages.flatMap(p => [...p.querySelectorAll('.pg[data-ref]')].filter(s => !s.textContent).map(s => s.dataset.ref)))],
-  overflow: pages.map((p, i) => [i + 1, p]).filter(([, p]) => { document.body.appendChild(p); const r = p.firstChild.scrollHeight > p.firstChild.clientHeight + 1; p.remove(); return r; }).map(([n]) => n),
-  bodyPages: pages.filter(p => p.dataset.kind === 'body').length };
-
-const printBox = document.getElementById('print');
-pages.forEach(p => printBox.appendChild(p.cloneNode(true)));
-
-// ===== ビューア =====
-const stage = document.getElementById('stage'), info = document.getElementById('info');
-let single = matchMedia('(orientation: portrait)').matches, si = 0;
-function spreads() {
-  if (single) return pages.map((_, i) => [i]);
-  const s = [[0]]; for (let i = 1; i < pages.length; i += 2) s.push(pages.slice(i, i + 2).map((_, k) => i + k)); return s;
-}
-function render() {
-  const sp = spreads(); si = Math.max(0, Math.min(si, sp.length - 1)); stage.innerHTML = '';
-  const W = innerWidth, H = stage.clientHeight - 24, n = single ? 1 : 2;
-  const scale = Math.min(W / (n * 148 * 3.7795 + 24), H / (210 * 3.7795));
-  sp[si].forEach(k => { const c = pages[k].cloneNode(true); c.style.transform = `scale(${scale})`;
-    c.style.margin = `${(210 * 3.7795 * (scale - 1)) / 2}px ${(148 * 3.7795 * (scale - 1)) / 2}px`; stage.appendChild(c); });
-  applyRead(stage);
-  info.innerHTML = sp[si].map(k => k + 1).join('–') + ` ／ 全${pages.length}ページ　<b>読んだ語 ${READ.size}／${IDS.length}</b>`;
-}
-function goPage(no) { const sp = spreads(); const k = sp.findIndex(s => s.includes(no - 1)); if (k >= 0) { si = k; render(); } }
-document.getElementById('prev').onclick = () => { si--; render(); };
-document.getElementById('next').onclick = () => { si++; render(); };
-document.getElementById('mode').onclick = () => { const cur = spreads()[si][0]; single = !single; goPage(cur + 1); };
-addEventListener('keydown', ev => { if (B.classList.contains('mobile')) { if (ev.key === 'Escape') closeSheet(); return; }
-  if (ev.key === 'ArrowRight' || ev.key === ' ') { si++; render(); } if (ev.key === 'ArrowLeft') { si--; render(); } });
-stage.addEventListener('click', ev => {
-  const ck = ev.target.closest('[data-ck]'); if (ck) { toggleRead(ck.dataset.ck); render(); return; }
-  const go = ev.target.closest('[data-go]'); if (go) { const no = PAGE_OF[go.dataset.go]; if (no) goPage(no); return; }
-  if (ev.clientX > innerWidth * .67) { si++; render(); } else if (ev.clientX < innerWidth * .33) { si--; render(); }
-});
-let sx = null; stage.addEventListener('touchstart', ev => sx = ev.touches[0].clientX, { passive: true });
-stage.addEventListener('touchend', ev => { if (sx === null) return; const dx = ev.changedTouches[0].clientX - sx; sx = null; if (dx < -40) { si++; render(); } else if (dx > 40) { si--; render(); } });
-const jump = document.getElementById('jump');
-[['目次', 's-toc'], ...GROUPS.map((g, i) => [g[0], 'g' + i]), ['索引', 's-index']].forEach(([lb, id]) => {
-  const b = document.createElement('button'); b.textContent = lb; b.onclick = () => goPage(PAGE_OF[id]); jump.appendChild(b); });
 
 // ===== スマホ表示 =====
 const B = document.body, mh = document.getElementById('mh');
-const narrow = () => matchMedia('(max-width: 700px)').matches;
-let pref = null; try { pref = localStorage.getItem('sdg-view'); } catch (e) {}
 function fixH() { document.documentElement.style.setProperty('--hh', (mh.offsetHeight + 8) + 'px'); }
-function setView(mobile, save) { B.classList.toggle('mobile', mobile); if (save) { try { localStorage.setItem('sdg-view', mobile ? 'm' : 'p'); } catch (e) {} }
-  if (!mobile) render(); fixH(); }
-B.classList.add('canMobile');
-document.getElementById('toPaper').onclick = () => setView(false, true);
-document.getElementById('toMobile').onclick = () => setView(true, true);
-addEventListener('resize', () => { fixH(); if (!B.classList.contains('mobile')) render(); });
+B.classList.add('mobile', 'canMobile');   // スマホ表示だけ（紙面の表示はなし）
+addEventListener('resize', fixH);
+addEventListener('keydown', ev => { if (ev.key === 'Escape') closeSheet(); });
 addEventListener('scroll', () => {   // たたむ位置と戻す位置をずらし、境目で揺れ続けないようにする
   const cur = mh.classList.contains('sc'); const on = cur ? scrollY > 10 : scrollY > 120;
   if (on !== cur) { mh.classList.toggle('sc', on); fixH(); } }, { passive: true });
@@ -404,7 +261,7 @@ function stopSpeak() { speakSeq++; if (TTS && speaking) { try { TTS.stop(); } ca
 
 // 語の札（下から出るシート）
 const sheet = document.getElementById('sheet'), sc = document.getElementById('sc'), pn = sheet.querySelector('.pn');
-function dgOf(id) { const sv = document.querySelector('#print [id="' + id + '"] .dg svg') || (pages.find(p => p.querySelector('[id="' + id + '"]')) || document).querySelector('[id="' + id + '"] .dg svg'); return sv ? '<div class="dgm">' + sv.outerHTML.replace(/id="a/g, 'id="sa').replace(/url\(#a/g, 'url(#sa') + '</div>' : ''; }
+function dgOf(id) { const x = TERMS[id]; return x && x[11] ? '<div class="dgm">' + dgSvg(x[11], 's' + id, x[0]) + '</div>' : ''; }
 let sheetId = null;
 function openSheet(id) {
   sheetId = id;
@@ -424,9 +281,17 @@ function openSheet(id) {
 }
 // 次へ：いまの一覧（絞り込み・検索の結果）で、次に並んでいる語を開く
 function nextId(id) {
-  const vis = [...document.querySelectorAll('#m .tm[data-id]')].filter(el => el.offsetParent !== null).map(el => el.dataset.id);
-  const list = vis.length && vis.includes(id) ? vis : IDS;
-  const i = list.indexOf(id); return i >= 0 && i + 1 < list.length ? list[i + 1] : null;
+  // 一覧の並び順で、今の語より後ろにある「いま表示されている語」を選ぶ。
+  // 絞り込み中（例：1回目）に読み終えた語は回数が増えて一覧から消えるが、その位置から続きを探すので、ほかの回数の語に飛ばない
+  const all = [...document.querySelectorAll('#m .tm[data-id]')];
+  const anyVis = all.some(el => el.offsetParent !== null);
+  const narrowed = (typeof filter !== 'undefined' && filter !== 'all') || ((document.getElementById('q') || {}).value || '').trim() !== '';
+  if (!anyVis && narrowed) return null;   // 絞り込んだ語を読み終えたら止まる（ほかの語に進まない）
+  if (!anyVis) { const i = IDS.indexOf(id); return i >= 0 && i + 1 < IDS.length ? IDS[i + 1] : null; }
+  const i = all.findIndex(el => el.dataset.id === id);
+  if (i < 0) return null;
+  for (let k = i + 1; k < all.length; k++) if (all[k].offsetParent !== null) return all[k].dataset.id;
+  return null;
 }
 
 // ===== 連続再生：読み上げ → 読んだにする → 自動で次の語へ。一時停止・再開できる =====
@@ -594,7 +459,7 @@ function importText(txt) {
   const before = READ.size;
   if (mode === 'replace') { for (const t in LV) delete LV[t]; }
   known.forEach(t => { const v = Math.min(MAXLV, Math.max(1, +lvIn[t] || 1)); if (v > lv(t)) LV[t] = v; });
-  saveRead(); applyRead(document); updateProgress(); if (!B.classList.contains('mobile')) render();
+  saveRead(); applyRead(document); updateProgress();
   bkMsg.textContent = (partial ? '文字列が途中で切れていたため、読み取れた語だけを読み込みました。' : '') +
     `${known.length}語を読み込みました（${mode === 'replace' ? '置き換え' : '足し合わせ'}）。記録のある語は ${before}語 → ${READ.size}語 になりました。` +
     (unknown ? `本にない語 ${unknown}件は読み飛ばしました。` : '') +
@@ -634,7 +499,7 @@ async function initSync() {
       replaceInPlace(LV, remote.level); replaceInPlace(RC, remote.recall); replaceInPlace(PK, remote.pairs);
       try { localStorage.setItem(KEYL, JSON.stringify(LV)); localStorage.setItem(KEY, JSON.stringify(Object.keys(LV)));
             localStorage.setItem(KR, JSON.stringify(RC)); localStorage.setItem(KP, JSON.stringify(PK)); localStorage.setItem('sdg-updated', String(remote.updated)); } catch (e) {}
-      applyRead(document); updateProgress(); apply(); if (!B.classList.contains('mobile')) render();
+      applyRead(document); updateProgress(); apply();
     } else if (Object.keys(LV).length || Object.keys(RC).length || Object.keys(PK).length) {   // 端末のほうが新しい：サーバーへ送る
       pushNow();
     }
@@ -643,5 +508,5 @@ async function initSync() {
 initSync();
 
 applyRead(document); updateProgress(); apply();
-setView(pref ? pref === 'm' : narrow(), false);
+fixH();
 })();

@@ -202,7 +202,7 @@ for gi, g in enumerate(groups):
 mix = "".join(f'<a href="#m{gi}" style="--ch:{g["color"][0]}">{e(g["tab"])}</a>' for gi, g in enumerate(groups))
 mfl = '<button class="on" data-f="all">すべて</button><button class="uf" data-f="lv0">まだ</button><button class="uf" data-f="lv1">1回目</button><button class="uf" data-f="lv2">2回目</button><button class="uf" data-f="lv3">3回目</button><button class="uf" data-f="lv4">4回目</button><button class="uf uf2" data-f="lv5">5回目</button>' + "".join(f'<button data-f="{i}">{e(f)}</button>' for i, f in enumerate(FIELDS))
 MOBILE = f'''<div id="m">
-<header id="mh"><div class="tl"><div><p class="en">CONTENTS</p><h1>目次</h1></div><div class="hb"><button id="autoPlay" type="button">▶ 連続再生</button><button id="toPaper" type="button">紙面で見る</button></div></div>
+<header id="mh"><div class="tl"><div><p class="en">CONTENTS</p><h1>目次</h1></div><div class="hb"><button id="autoPlay" type="button">▶ 連続再生</button></div></div>
 <p class="bk">{e(TITLE)}<span>　{N}語</span></p>
 <div class="pr"><div class="pb"><i id="pbar2"></i><i id="pbar"></i></div><span id="ptx"></span><button class="bkopen" type="button">バックアップ</button></div>
 <div class="sr"><input id="q" type="search" placeholder="語・読み・英語で探す" autocomplete="off"><span id="hit"></span></div>
@@ -215,7 +215,7 @@ MOBILE = f'''<div id="m">
 <nav id="mtabs"><div><button class="on" data-v="list"><b>☰</b>一覧</button><button data-v="card"><b>⟳</b>思い出す</button><button data-v="cmp"><b>⇄</b>違いを比べる</button></div></nav>
 <div id="sheet" aria-hidden="true"><div class="bd"></div><div class="pn"><div class="gr"></div><div id="sc"></div></div></div></div>'''
 
-DATA = {x["id"]: [x["t"], x["yomi"], x["en"], x["f"], x["ad"], x["one"], x["detail"], [by_name[r]["id"] for r in x["rels"]], x["note"], x["g"], x["use"]] for x in terms}
+DATA = {x["id"]: [x["t"], x["yomi"], x["en"], x["f"], x["ad"], x["one"], x["detail"], [by_name[r]["id"] for r in x["rels"]], x["note"], x["g"], x["use"], diagrams.spec(x["t"], x["rels"]) or ""] for x in terms}
 PAIRS = [
  ("認証", "認可", "認証は「誰か」を確かめる。認可は、その人が「何をしてよいか」を決める。認証のあとに認可が来る。"),
  ("請負契約", "準委任契約", "請負は「完成」に責任を負い、成果物にお金を払う。準委任は「作業をすること」に責任を負い、作業にお金を払う。"),
@@ -242,10 +242,6 @@ JS = (pathlib.Path(__file__).with_name("book.js")).read_text(encoding="utf-8")
 doc = f"""<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(TITLE)}</title><style>{CSS}</style></head><body>
-<div id="flow">{''.join(B)}</div>
-<div id="stage"></div>
-<div id="bar"><span id="jump"></span><button id="prev">← 前</button><span id="info"></span><button id="next">次 →</button><button id="mode">見開き／1ページ</button><button id="toMobile">スマホ表示</button><button class="bkopen">記録のバックアップ</button></div>
-<div id="print"></div>
 {MOBILE}
 <div id="bk" hidden><div class="bkd" role="dialog" aria-modal="true" aria-labelledby="bkt">
 <h3 id="bkt">記録のバックアップ</h3><p class="bks"></p>

@@ -1,143 +1,9 @@
-@page { size: 148mm 210mm; margin: 0 }
 :root { --sans: "Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif; --ink:#161616; --mute:#5a6475; --new:#b4232c; --mk:#ffe27a; }
 * { box-sizing: border-box; margin: 0; padding: 0 }
 html,body { background:#d9dbe0; font-family: var(--sans); color: var(--ink); }
 button { font-family: inherit }
 
-/* ===== 紙面 ===== */
-.page { width:148mm; height:210mm; background:#fff; position:relative; overflow:hidden; }
-.inner { position:absolute; left:16mm; right:16mm; top:18mm; bottom:17mm; }
-.page.odd .inner { left:15mm; right:17mm } .page.even .inner { left:17mm; right:15mm }
-.folio { position:absolute; bottom:8mm; font-size:7.4pt; color:var(--mute); letter-spacing:.04em }
-.page.odd .folio { right:12mm } .page.even .folio { left:12mm }
-.rh { position:absolute; top:9mm; font-size:7pt; color:var(--mute); letter-spacing:.02em; max-width:100mm; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-.page.odd .rh { right:17mm; text-align:right } .page.even .rh { left:17mm }
-.rh b { color:var(--ch); font-weight:700 }
-.tab { position:absolute; width:6.5mm; height:13.5mm; background:var(--ch); color:#fff; font-weight:700; font-size:7.6pt;
-       display:flex; align-items:center; justify-content:center; writing-mode:vertical-rl; letter-spacing:-.02em }
-.page.odd .tab { right:0; border-radius:1.6mm 0 0 1.6mm } .page.even .tab { left:0; border-radius:0 1.6mm 1.6mm 0 }
-.tab.az { font-size:6.4pt; writing-mode:horizontal-tb }
-#flow { position:absolute; left:-9999px; top:0; width:116mm }
-
-/* 扉 */
-.page.title .inner { top:0; bottom:0; left:0; right:0 }
-.ttl { position:absolute; inset:0; padding:46mm 18mm 0; }
-.ttl .ser { font-size:11pt; font-weight:700; letter-spacing:.2em; color:#3b6e8f }
-.ttl h1 { font-size:30pt; line-height:1.25; letter-spacing:.06em; margin-top:4mm }
-.ttl .sub { font-size:10pt; color:var(--mute); margin-top:6mm; letter-spacing:.08em }
-.ttl .bar3 { display:flex; gap:1.6mm; margin-top:12mm } .ttl .bar3 i { flex:1; height:2.2mm }
-.ttl .au { position:absolute; bottom:22mm; left:18mm; font-size:10pt; font-weight:700; letter-spacing:.14em }
-
-/* 見出し（目次・前付・後付） */
-.toc-head { margin-bottom:5mm; }
-.toc-head .en, .sec-h .en { font-size:8pt; letter-spacing:.32em; color:#3b6e8f; font-weight:700 }
-.toc-head h1 { font-size:20pt; font-weight:700; letter-spacing:.18em; margin-top:1.2mm }
-.toc-head .bk { font-size:8pt; color:var(--mute); margin-top:1.6mm }
-.toc-head hr, .sec-h::after { border:0; border-top:.6mm solid #161616; margin-top:3mm; display:block }
-.sec-h { margin-bottom:5mm } .sec-h h2 { font-size:18pt; letter-spacing:.14em; margin-top:1mm }
-.sec-h::after { content:""; }
-.cont { font-size:7.4pt; color:var(--mute); text-align:right; margin-bottom:2mm; letter-spacing:.1em }
-.para { font-size:8.6pt; line-height:1.85; margin-bottom:2.6mm; text-align:justify }
-.para h3 { font-size:9.6pt; margin:2mm 0 1.4mm; padding-left:2mm; border-left:1mm solid #3b6e8f }
-.para ul, .para ol { padding-left:4.5mm } .para li { margin-bottom:.8mm }
-.para .note { font-size:7.4pt; color:var(--mute); margin-top:2mm; line-height:1.6 }
-.para.sig { text-align:right; margin-top:4mm; font-weight:700 }
-.anat { display:flex; gap:3mm; align-items:flex-start; margin:1mm 0 }
-.anat .ent { flex:0 0 58mm; border:.3mm solid #c9cdd5; border-radius:1.4mm; padding:2mm 2.4mm; margin:0; font-size:7.4pt }
-.anat .ent .et { font-size:10pt } .anat .ent .ed { font-size:7pt }
-.anat .callout { flex:1; font-size:7.2pt; line-height:1.55; padding-left:4mm }
-.newmk { font-weight:700; color:var(--new); background:linear-gradient(transparent 58%, var(--mk) 58%) }
-
-/* 目次の行 */
-.it { display:flex; align-items:baseline; }
-.pg { flex:none; text-align:right; font-size:7pt; font-variant-numeric:tabular-nums; color:var(--mute) }
-.it .pg, .w .pg { width:6mm }
-.ld { flex:1 1 2mm; min-width:2mm; border-bottom:.25mm dotted #b4b9c3; margin:0 1mm; transform:translateY(-.6mm) }
-.fx { font-size:8.1pt; line-height:1.5; padding:.55mm 0; margin:.6mm 0; font-weight:700; cursor:pointer }
-.ch, .gh { margin:3.2mm 0 1.2mm; align-items:center; display:flex; cursor:pointer }
-.ch .cn, .gh .cn { flex:none; width:12.5mm; height:9mm; background:var(--ch); color:#fff; font-weight:700; font-size:12pt;
-          display:flex; align-items:center; justify-content:center; letter-spacing:.02em }
-.ch .ct, .gh .ct { flex:1; display:flex; flex-direction:column; padding:0 2.4mm; min-height:9mm; justify-content:center; background:var(--tint); }
-.ch .ct b, .gh .ct b { font-size:9.8pt; line-height:1.35; letter-spacing:.04em }
-.ch .ct i, .gh .ct i { font-style:normal; font-size:6.6pt; color:var(--ch); letter-spacing:.06em; font-weight:700; margin-top:.3mm }
-.ch .pg { align-self:center; font-weight:700; color:var(--ch); width:7mm }
-.gh { margin:0 0 3mm; cursor:default } .gh .cn { width:16mm; height:12mm; font-size:15pt } .gh .ct { min-height:12mm } .gh .ct b { font-size:12pt }
-.rw { gap:4mm; font-size:7.6pt; line-height:1.45; padding:.35mm 0 .35mm .4mm; display:flex; align-items:baseline }
-.rw .w { flex:0 0 calc(50% - 2mm); display:flex; align-items:baseline; min-width:0; cursor:pointer }
-.rw .tt { flex:0 1 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.rw .w:hover .tt { color:var(--ch); text-decoration:underline }
-.ih { display:flex; align-items:baseline; gap:2mm; font-size:8.6pt; margin:2.6mm 0 1mm; padding-bottom:.6mm; border-bottom:.3mm solid #c9cdd5 }
-.ih span { font-size:6.6pt; color:var(--mute); font-weight:700 }
-
-/* 既読チェック（画面だけ） */
-.ck { flex:none; width:3mm; height:3mm; border:.3mm solid #aab0bb; border-radius:.7mm; background:#fff; margin-right:1.2mm; cursor:pointer;
-      display:inline-flex; align-items:center; justify-content:center; padding:0; transform:translateY(.35mm) }
-.ck.on { background:#2e8b57; border-color:#2e8b57 }
-.ck.on::after { content:""; width:1.5mm; height:.8mm; border-left:.35mm solid #fff; border-bottom:.35mm solid #fff; transform:rotate(-45deg) translate(.1mm,-.15mm) }
-.w.read .tt, .tm.read .t { color:#7d8590 }
-.lg { font-size:7pt; color:#3d434e; margin:-2mm 0 3mm; line-height:1.6 }
-
-/* NEW（追加から1週間） */
-.nw { flex:none; font-size:4.8pt; font-weight:700; color:#fff; background:var(--new); border-radius:.8mm; padding:.1mm .9mm; margin-left:1mm; letter-spacing:.04em; line-height:1.5; transform:translateY(-.3mm) }
-.nwx { display:none } .ent.new .nwx { display:inline-block; align-self:center }
-.w.new .tt, .ent.new .et { font-weight:700; color:var(--new); background:linear-gradient(transparent 58%, var(--mk) 58%); overflow:visible }
-
-/* 本文の1語 */
-.ent { padding:2.4mm 0 2.6mm; border-bottom:.25mm solid #dfe2e7; font-size:8.2pt; }
-.ent:last-child { border-bottom:0 }
-.eh { display:flex; align-items:baseline; gap:1.6mm }
-.eh .ck { align-self:center; transform:none; width:3.4mm; height:3.4mm; margin-right:.2mm }
-.et { font-size:11pt; font-weight:700; letter-spacing:.02em; border-left:1.1mm solid var(--ch); padding-left:1.6mm; line-height:1.3 }
-.ey { font-size:7pt; color:var(--mute) }
-.ef { margin-left:auto; align-self:center; flex:none; font-size:6.2pt; color:var(--ch); border:.25mm solid var(--ch); border-radius:.8mm; padding:.1mm 1.2mm; font-weight:700 }
-.ee { font-size:7.4pt; color:var(--mute); font-style:italic; margin:.4mm 0 .8mm 2.7mm }
-.eo { font-size:8.6pt; font-weight:700; line-height:1.6; background:var(--tint); padding:1mm 2mm; border-radius:1mm; }
-.ed { line-height:1.72; margin-top:1.2mm; text-align:justify; font-size:var(--fz, 8.2pt) }
-.lb { display:inline-block; font-size:6pt; font-weight:700; color:#fff; background:var(--ch); border-radius:.7mm; padding:0 1.1mm; margin-right:1.6mm; transform:translateY(-.3mm); line-height:1.6 }
-.lb2 { background:#fff; color:var(--ch); border:.25mm solid var(--ch) }
-.er { font-size:7.2pt; color:var(--mute); margin-top:1.1mm; line-height:1.6 }
-.rl { color:var(--ink); cursor:pointer; margin-right:2.4mm; white-space:nowrap } .rl:hover { color:var(--ch); text-decoration:underline }
-.rl small .pg { font-size:6.4pt; margin-left:.4mm; color:var(--ch) } .rl small .pg:not(:empty)::before { content:"p." }
-.en2 { font-size:6.6pt; color:var(--mute); margin-top:.6mm; line-height:1.5 }
-
-/* 工程マップ */
-.map { margin-top:2mm; font-size:7pt }
-.mrow { display:flex; gap:1.6mm; align-items:stretch; margin-bottom:2mm }
-.mb { flex:1; border:.35mm solid #3b6e8f; border-radius:1.4mm; padding:1.6mm 1.6mm 1.2mm; display:flex; flex-direction:column; gap:.6mm; cursor:pointer; background:#fff; min-width:0 }
-.mb b { font-size:7.6pt; color:#3b6e8f; line-height:1.3 } .mc { font-size:6.4pt; font-weight:700; color:var(--mute) }
-.ms { font-size:6pt; color:#3d434e; line-height:1.45 } .mp { font-size:6pt; color:var(--mute); margin-top:auto } .mp .pg { width:auto }
-.mp .pg::before { content:"p." }
-.mrow.top .mb { background:#e8f0f5 } .flow .mb { background:#f6f9fb }
-.ar { flex:none; width:2.4mm; align-self:center; height:0; border-top:1.2mm solid transparent; border-bottom:1.2mm solid transparent; border-left:2.2mm solid #3b6e8f; }
-.mlabel { font-size:6.6pt; font-weight:700; color:var(--mute); letter-spacing:.1em; margin:1mm 0 1mm }
-.tech .mb { border-color:#6f9a5c } .tech .mb b { color:#6f9a5c } .side .mb { border-color:#c0664c } .side .mb b { color:#c0664c }
-
-/* メモのページ */
-.memo-lines { position:absolute; left:0; right:0; top:22mm; bottom:0; background:repeating-linear-gradient(to bottom, transparent 0, transparent 8.6mm, #d3d6dc 8.6mm, #d3d6dc 8.85mm) }
-/* 奥付 */
-.page.oku .inner { top:auto; bottom:22mm; }
-.oku .ot { font-size:12pt; font-weight:700 } .oku .os { font-size:8pt; color:var(--mute); margin:1mm 0 4mm }
-.oku table { border-collapse:collapse; font-size:8pt; border-top:.4mm solid #161616; border-bottom:.4mm solid #161616; width:100% }
-.oku th { text-align:left; width:20mm; padding:1.4mm 0; font-weight:700 } .oku td { padding:1.4mm 0 }
-.oku .oc { font-size:7.6pt; margin-top:4mm; line-height:1.7 } .oku .on { font-size:6.6pt; color:var(--mute); margin-top:4mm; line-height:1.6 }
-
-/* ===== ビューア ===== */
-#stage { position:fixed; inset:0 0 44px 0; display:flex; align-items:center; justify-content:center; }
-#stage .page { box-shadow:0 2px 14px rgba(0,0,0,.18); flex:none; }
-#bar { position:fixed; left:0; right:0; bottom:0; height:44px; background:#fff; border-top:1px solid #c9cdd5;
-       display:flex; align-items:center; justify-content:center; gap:12px; font-size:13px; color:var(--mute); }
-#bar button { border:1px solid #c9cdd5; background:#fff; padding:4px 10px; border-radius:4px; cursor:pointer; font:inherit; white-space:nowrap }
-#jump { display:flex; gap:2px } #jump button { padding:4px 7px; min-width:26px }
-#info b { color:#2e8b57 }
-#print, #m { display:none }
-@media screen { body.mobile #m { display:block } body.mobile #stage, body.mobile #bar { display:none } }
-@media print {
-  html,body { background:#fff } #stage, #bar, #m { display:none !important }
-  #print { display:block } #print .page { break-after:page; }
-  .ck, .nw { display:none !important }
-  .w.new .tt, .ent.new .et { color:inherit; background:none }
-}
-
+#m { display:block }
 /* ===== スマホ表示 ===== */
 body.mobile { background:#f4f5f7 }
 #m { font-size:16px; -webkit-text-size-adjust:100%; padding-bottom:env(safe-area-inset-bottom) }
@@ -223,7 +89,6 @@ body.mobile { background:#f4f5f7 }
 .bkm { display:flex; gap:16px; margin:8px 0; font-size:14px } .bkm input { margin-right:4px }
 #bkMsg { margin-top:10px; font-weight:700; color:#2e8b57; min-height:1em }
 .pr .bkopen { flex:none; font-size:12px; padding:4px 10px; border-radius:14px; border:1px solid #2e8b57; color:#2e8b57; background:#fff }
-@media print { #bk { display:none !important } }
 #toMobile { display:none } body.canMobile #toMobile { display:inline-block }
 @media (max-width:700px) {
   #bar { gap:8px; font-size:12px } #bar #info { display:none }
@@ -277,16 +142,12 @@ body.mobile.mt-other #mh { padding-bottom:12px }
 .pair .diff i { font-style:normal; font-weight:700; color:#1f6b42 }
 .pair .pk { margin-top:10px; display:flex } .pair .pk button { flex:1; padding:10px; border-radius:10px; border:1px solid #c9cdd5; background:#fff; font-size:14px }
 .pair .pk button.on { background:#2e8b57; color:#fff; border-color:#2e8b57; font-weight:700 }
-@media print { #mtabs { display:none !important } }
 
 /* 簡易図（大事な語だけ） */
-.ent .dg { display:block; width:100%; max-width:112mm; margin:1mm 0 1.6mm; }
-.ent .dg svg, .dgm svg { display:block; width:100%; height:auto; font-family:inherit }
+.dgm svg { display:block; width:100%; height:auto; font-family:inherit }
 .dgm { margin:10px 0 12px; padding:10px 12px; background:#fff; border:1px solid #e1e5ea; border-radius:10px; max-width:420px }
 
 /* 使う場面（どの開発で使う語か） */
-.eu { margin-top:1.2mm; font-size:7.6pt; line-height:1.6; color:#2b2f36; }
-.eu b { display:inline-block; font-size:6.2pt; color:#fff; background:#5a6475; border-radius:.7mm; padding:0 1.2mm; margin-right:1.6mm; transform:translateY(-.2mm) }
 #sc .us { margin-top:12px; font-size:15px; line-height:1.7; background:#f3f5f8; border-radius:8px; padding:8px 12px }
 #sc .us b { display:inline-block; font-size:12px; color:#fff; background:#5a6475; border-radius:4px; padding:0 6px; margin-right:8px }
 /* 読み上げボタンは左手で押しやすい左端に */
