@@ -696,7 +696,7 @@ function audioSrc(id) {
 const SPEAK_RATE = 1.2;
 let TTS = null;
 (async () => { try { if (window.claude && typeof window.claude.use === 'function') { TTS = await window.claude.use('tts'); if (TTS && sc.querySelector('.t') && !sc.querySelector('.sp')) sc.insertAdjacentHTML('afterbegin', '<button class="sp" type="button" aria-label="読み上げ"></button>'); } } catch (e) { TTS = null; } })();
-function speechText() { const { t, yomi, one, detail, use, rels } = curSpeak; const parts = [yomi || t, one, detail]; return parts.map(s => forSpeech(s).replace(/。\s*$/, '')).join('。 ') + '。'; }
+function speechText() { const { t, yomi, en, one, detail, use, rels } = curSpeak; const parts = [yomi || t, (en && en.toLowerCase() !== t.toLowerCase() ? en : '').replace(/\s*\/\s*/g, '、'), one, detail].filter(Boolean); return parts.map(s => forSpeech(s).replace(/。\s*$/, '')).join('。 ') + '。'; }
 let speakSeq = 0;   // 古い読み上げの終わりの合図で、次へ進まないようにする
 function startSpeak() {
   if (!curSpeak) return;
@@ -783,7 +783,7 @@ function openSheet(id) {
   pn.style.setProperty('--ch', c); pn.style.setProperty('--tint', tint);
   const rd = READ.has(t);
   stopSpeak();
-  curSpeak = { id, t, yomi, one, detail, use, rels: rels.map(r => TERMS[r][1] || TERMS[r][0]) };
+  curSpeak = { id, t, yomi, en, one, detail, use, rels: rels.map(r => TERMS[r][1] || TERMS[r][0]) };
   sc.innerHTML = `<button class="xc" type="button" aria-label="閉じる"></button>${(CAN_SPEAK || TTS) ? '<button class="sp" type="button" aria-label="読み上げ"></button>' : ''}<div class="t">${esc(t)}</div>${yomi ? `<div class="r">${esc(yomi)}</div>` : ''}<div class="en">${esc(en)}</div>
     <div class="tags"><span>${esc(f)}</span>${ad ? `<span class="ad">${esc(ad)} 追加</span>` : ''}</div>
     ${dgOf(id)}<div class="dt">${esc(one)}${esc(detail)}</div>${use ? `<div class="us"><b>使う場面</b>${esc(use)}</div>` : ''}
