@@ -683,8 +683,10 @@ document.getElementById('fl').addEventListener('click', ev => { const b = ev.tar
 
 // 読み上げ（ブラウザの音声合成。声は端末によって変わる）
 const CAN_SPEAK = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-let curSpeak = null, speaking = false, jaVoice = null;
-function pickVoice() { if (!CAN_SPEAK) return; const vs = speechSynthesis.getVoices(); jaVoice = vs.find(v => /^ja/i.test(v.lang)) || null; }
+let curSpeak = null, speaking = false, jaVoice = null, enVoice = null;
+function pickVoice() { if (!CAN_SPEAK) return; const vs = speechSynthesis.getVoices(); jaVoice = vs.find(v => /^ja/i.test(v.lang)) || null;
+  // 英語名だけはネイティブの英語の声で読む（アメリカ英語の自然な声を優先）
+  const en = vs.filter(v => /^en[-_]US/i.test(v.lang)); enVoice = en.find(v => /Samantha|Ava|Allison|Susan|Google US English|Premium|Enhanced/i.test(v.name)) || en[0] || vs.find(v => /^en/i.test(v.lang)) || null; }
 if (CAN_SPEAK) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 // ホーム画面に置いたアプリ（iPhone）では、最初の操作のときに一度声の機能を起こしておかないと音が出ないことがある
 let speechUnlocked = false;
@@ -709,6 +711,16 @@ const SPEAK_RATE = 1.2;
 let TTS = null;
 (async () => { try { if (window.claude && typeof window.claude.use === 'function') { TTS = await window.claude.use('tts'); if (TTS && sc.querySelector('.t') && !sc.querySelector('.sp')) sc.insertAdjacentHTML('afterbegin', '<button class="sp" type="button" aria-label="読み上げ"></button>'); } } catch (e) { TTS = null; } })();
 function speechText() { const { t, yomi, en, one, detail, use, rels } = curSpeak; const parts = [yomi || t, (en && en.toLowerCase() !== t.toLowerCase() ? en : '').replace(/\s*\/\s*/g, '、'), one, detail].filter(Boolean); return parts.map(s => forSpeech(s).replace(/。\s*$/, '')).join('。 ') + '。'; }
+// 読み上げを、日本語の部分と英語名の部分に分ける
+function speechSegments() {
+  const { t, yomi, en, one, detail } = curSpeak;
+  const clean = x => forSpeech(x).replace(/。\s*$/, '');
+  const enT = en && en.toLowerCase() !== t.toLowerCase() ? en.replace(/\s*\/\s*/g, ', ') : '';
+  const out = [{ text: clean(yomi || t) + '。' }];
+  if (enT) out.push({ text: forSpeech(enT) + '.', en: true });
+  out.push({ text: [one, detail].map(clean).join('。 ') + '。' });
+  return out;
+}
 let speakSeq = 0;   // 古い読み上げの終わりの合図で、次へ進まないようにする
 function startSpeak() {
   if (!curSpeak) return;
@@ -747,19 +759,21 @@ function speakWithVoice(my) {
   setSpeakBtn(true);
   const go = () => {
     if (my !== speakSeq) return;
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = SPEAK_RATE; u.volume = 1;
+    // 読み方 → 英語名（英語の声）→ 説明（日本語の声）と、声を切り替えて続けて読む
+    const mk = (tx, en) => { const x = new SpeechSynthesisUtterance(tx); if (en) { x.lang = 'en-US'; if (enVoice) x.voice = enVoice; x.rate = 1.0; } else { x.lang = 'ja-JP'; if (jaVoice) x.voice = jaVoice; x.rate = SPEAK_RATE; } x.volume = 1; return x; };
+    const us = speechSegments().map(g => mk(g.text, g.en));
+    const u = us[us.length - 1], u0 = us[0];
     let started = false, finished = false;
     const finish = () => { if (finished || my !== speakSeq) return; finished = true; clearInterval(iv); setSpeakBtn(false); speakDone(my); };
     const t0 = Date.now();
-    u.onstart = () => { started = true; hideSpeakHelp(); };
+    u0.onstart = () => { started = true; hideSpeakHelp(); };
     // 終わりの合図は、始めてすぐ届いたもの（iPhoneの偽の合図）だけ無視する
     u.onend = () => { if (Date.now() - t0 > 1500) finish(); };
     // 終わりの合図（onend）はiPhoneで早まることがあるので使わず、本当に声が止まったかを見て判断する
-    u.onerror = ev => { if (my !== speakSeq) return; if (ev.error !== 'interrupted' && ev.error !== 'canceled') { finished = true; clearInterval(iv); setSpeakBtn(false); showSpeakHelp(); } };
-    ss.speak(u);
+    us.forEach(x => x.onerror = ev => { if (my !== speakSeq) return; if (ev.error !== 'interrupted' && ev.error !== 'canceled') { finished = true; clearInterval(iv); setSpeakBtn(false); showSpeakHelp(); } });
+    us.forEach(x => ss.speak(x));
     // 話し始めないまま止まったら（ホーム画面のアプリで起きやすい）、一度だけ言い直す
-    setTimeout(() => { if (my !== speakSeq || started || finished || ss.speaking) return; try { ss.cancel(); if (ss.paused) ss.resume(); if (!jaVoice) pickVoice(); if (jaVoice) u.voice = jaVoice; ss.speak(u); } catch (e) {} }, 1200);
+    setTimeout(() => { if (my !== speakSeq || started || finished || ss.speaking) return; try { ss.cancel(); if (ss.paused) ss.resume(); if (!jaVoice) pickVoice(); us.forEach(x => ss.speak(x)); } catch (e) {} }, 1200);
     let seen = false, idle = 0;
     const iv = setInterval(() => {
       if (my !== speakSeq) { clearInterval(iv); return; }
