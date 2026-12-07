@@ -319,3 +319,13 @@ body.mobile.mt-other #mh { padding-bottom:12px }
 /* 次へ・読んだのボタンは、画面の下にいつも出す */
 #sc .acts { position:sticky; bottom:0; z-index:2; background:#fff; margin-left:-20px; margin-right:-20px; padding:10px 20px calc(10px + env(safe-area-inset-bottom)); box-shadow:0 -6px 12px -8px rgba(0,0,0,.18) }
 @supports (height:100dvh) { #sheet .pn { max-height:86dvh } #sheet { height:100dvh; bottom:auto } }
+
+/* 読んだ回数：回数が増えるほど濃い緑 */
+.tm .lvp.l2 { border-color:#5aa77c; background:#5aa77c; color:#fff }
+.tm .lvp.l3 { border-color:#3f9466; background:#3f9466; color:#fff }
+.tm .lvp.l4 { border-color:#2e8b57; background:#2e8b57; color:#fff }
+.tm .lvp.l5 { border-color:#1f6b42; background:#1f6b42; color:#fff }
+#sc .acts .rd.lvb.l2 { background:#5aa77c; border-color:#5aa77c; color:#fff }
+#sc .acts .rd.lvb.l3 { background:#3f9466; border-color:#3f9466; color:#fff }
+#sc .acts .rd.lvb.l4 { background:#2e8b57; border-color:#2e8b57; color:#fff }
+#sc .acts .rd.lvb.l5 { background:#1f6b42; border-color:#1f6b42; color:#fff }

@@ -6,7 +6,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const IDS = Object.keys(TERMS);
 const ID_OF = {}; IDS.forEach(id => ID_OF[TERMS[id][0]] = id);
 
-// 理解度：0=まだ 1=読んだ 2=確認した（実際の画面やソフトで試した）
+// 読んだ回数：0=まだ、1〜5=何回目まで読んだか（5回で止まる）
 const KEY = 'sdg-read-v1', KEYL = 'sdg-level-v1';
 let LV = null;
 try { LV = JSON.parse(localStorage.getItem(KEYL)); } catch (e) {}
@@ -16,9 +16,11 @@ const lv = t => LV[t] || 0;
 const READ = { has: t => lv(t) > 0, add: t => { if (!(lv(t) > 0)) LV[t] = 1; }, delete: t => { delete LV[t]; },
   get size() { return Object.keys(LV).length; }, [Symbol.iterator]: function* () { yield* Object.keys(LV); } };
 const saveRead = () => { try { localStorage.setItem(KEYL, JSON.stringify(LV)); localStorage.setItem(KEY, JSON.stringify(Object.keys(LV))); } catch (e) {} touchLocal(); };
-const LVL = ['まだ', '✓ 読んだ', '✓✓ 確認した'];
-// 読み上げたら1段上げる：まだ→読んだ、読んだ→確認した（2回目の読み上げで確認済みにする）
-function markSpoken(t) { const v = lv(t); if (v < 2) setLv(t, v + 1); }
+const MAXLV = 5;
+const LVL = ['まだ', '1回目', '2回目', '3回目', '4回目', '5回目'];
+const LVB = ['□ 読んだら押す', '✓ 1回目', '✓ 2回目', '✓ 3回目', '✓ 4回目', '✓ 5回目'];
+// 読み上げたら回数を1つ増やす（5回目で止まる）
+function markSpoken(t) { const v = lv(t); if (v < MAXLV) setLv(t, v + 1); }
 function setLv(t, v) { if (v > 0) LV[t] = v; else delete LV[t]; saveRead(); applyRead(document); updateProgress(); }
 function toggleRead(t) { READ.has(t) ? READ.delete(t) : READ.add(t); saveRead(); applyRead(document); updateProgress(); }
 function applyRead(root) {
@@ -27,7 +29,7 @@ function applyRead(root) {
     const host = b.closest('.w'); if (host) host.classList.toggle('read', on);
   });
   root.querySelectorAll('[data-lv]').forEach(b => { const l = lv(b.dataset.lv); b.className = 'lvp l' + l; b.textContent = LVL[l]; const tm = b.closest('.tm'); if (tm) tm.classList.toggle('read', l > 0); });
-  root.querySelectorAll('[data-lvb]').forEach(b => { const l = lv(b.dataset.lvb); b.className = 'rd lvb l' + l; b.textContent = ['□ 読んだら押す', '✓ 読んだ', '✓✓ 確認した'][l]; });
+  root.querySelectorAll('[data-lvb]').forEach(b => { const l = lv(b.dataset.lvb); b.className = 'rd lvb l' + l; b.textContent = LVB[l]; });
 }
 
 // ===== 紙面のページ割り =====
@@ -247,11 +249,11 @@ document.querySelectorAll('#ix a').forEach(a => a.onclick = ev => { ev.preventDe
 
 // 進み具合
 function updateProgress() {
-  let n1 = 0, n2 = 0; for (const t in LV) { if (!(t in ID_OF)) continue; if (LV[t] === 2) n2++; else if (LV[t] === 1) n1++; }   // 今の本にない語（削除した語）は数えない
+  let n1 = 0, n2 = 0; for (const t in LV) { if (!(t in ID_OF)) continue; if (LV[t] >= 2) n2++; else if (LV[t] === 1) n1++; }   // 今の本にない語（削除した語）は数えない
   const all = IDS.length;
   document.getElementById('pbar2').style.width = (n2 / all * 100) + '%';
   document.getElementById('pbar').style.width = (n1 / all * 100) + '%';
-  document.getElementById('ptx').innerHTML = `読んだ ${n1 + n2}／${all}・<b>うち確認 ${n2}</b>`;
+  document.getElementById('ptx').innerHTML = `読んだ ${n1 + n2}／${all}・<b>2回以上 ${n2}</b>`;
   if (typeof filter !== 'undefined' && String(filter).startsWith('lv')) apply();
 }
 // 検索と絞り込み
@@ -460,13 +462,13 @@ function closeSheet() { if (AUTO) pauseAuto(); stopSpeak(); sheet.classList.remo
 sc.addEventListener('click', ev => {
   if (ev.target.closest('.sp')) {
     if (speaking) { if (AUTO) pauseAuto(); else stopSpeak(); return; }
-    // 読み上げたら「読んだ」にする（まだのときだけ。確認したは下げない）
+    // 読み上げたら読んだ回数を1つ増やす（5回目で止まる）
     if (curSpeak) markSpoken(curSpeak.t);
     startSpeak(); return;
   }
   const o = ev.target.closest('[data-open]'); if (o) { openSheet(o.dataset.open); return; }
   // 札の左のボタン：理解度を切り替える
-  const lb = ev.target.closest('[data-lvb]'); if (lb) { const t = lb.dataset.lvb; setLv(t, (lv(t) + 1) % 3); return; }
+  const lb = ev.target.closest('[data-lvb]'); if (lb) { const t = lb.dataset.lvb; setLv(t, (lv(t) + 1) % (MAXLV + 1)); return; }
   if (ev.target.closest('.ast')) { if (AUTO) pauseAuto(); else resumeAuto(sheetId); return; }
   if (ev.target.closest('.xc') || ev.target.closest('.cl')) { closeSheet(); return; }
   if (ev.target.closest('.nx')) { const wasAuto = AUTO; if (AUTO) pauseAuto(); const n = nextId(sheetId); if (n) { openSheet(n); if (wasAuto) resumeAuto(n); else if (PAUSED) { lastAuto = n; addChip(); } } else closeSheet(); }
@@ -476,7 +478,7 @@ let y0 = null;
 pn.addEventListener('touchstart', ev => y0 = pn.scrollTop <= 0 ? ev.touches[0].clientY : null, { passive: true });
 pn.addEventListener('touchend', ev => { if (y0 !== null && ev.changedTouches[0].clientY - y0 > 70) closeSheet(); y0 = null; });
 document.querySelector('#m main').addEventListener('click', ev => {
-  const lp = ev.target.closest('.tm [data-lv]'); if (lp) { const t = lp.dataset.lv; setLv(t, (lv(t) + 1) % 3); return; }
+  const lp = ev.target.closest('.tm [data-lv]'); if (lp) { const t = lp.dataset.lv; setLv(t, (lv(t) + 1) % (MAXLV + 1)); return; }
   const op = ev.target.closest('.tm .op'); if (op) openSheet(op.closest('.tm').dataset.id);
 });
 
@@ -565,7 +567,7 @@ function importText(txt) {
   } else {
     // 途中で切れた文字列でも、読み取れた語は拾う（メモやメッセージに貼ると、長い文字列は切れることがある）
     if (/"book"\s*:\s*"/.test(txt) && !txt.includes('"' + BOOK_ID + '"')) { bkMsg.textContent = '別の本の記録のデータです。'; return; }
-    const re = /"((?:[^"\\]|\\.)*)"(\s*:\s*([12]))?/g; let mt;
+    const re = /"((?:[^"\\]|\\.)*)"(\s*:\s*([1-5]))?/g; let mt;
     while ((mt = re.exec(txt))) { let t; try { t = JSON.parse('"' + mt[1] + '"'); } catch (e) { continue; }
       if (ID_OF[t]) { list.push(t); if (mt[3]) lvIn[t] = Math.max(+mt[3], lvIn[t] || 0); } }
     partial = true;
@@ -577,12 +579,12 @@ function importText(txt) {
   const mode = (bk.querySelector('input[name=bkmode]:checked') || {}).value || 'merge';
   const before = READ.size;
   if (mode === 'replace') { for (const t in LV) delete LV[t]; }
-  known.forEach(t => { const v = Math.min(2, Math.max(1, +lvIn[t] || 1)); if (v > lv(t)) LV[t] = v; });
+  known.forEach(t => { const v = Math.min(MAXLV, Math.max(1, +lvIn[t] || 1)); if (v > lv(t)) LV[t] = v; });
   saveRead(); applyRead(document); updateProgress(); if (!B.classList.contains('mobile')) render();
   bkMsg.textContent = (partial ? '文字列が途中で切れていたため、読み取れた語だけを読み込みました。' : '') +
     `${known.length}語を読み込みました（${mode === 'replace' ? '置き換え' : '足し合わせ'}）。記録のある語は ${before}語 → ${READ.size}語 になりました。` +
     (unknown ? `本にない語 ${unknown}件は読み飛ばしました。` : '') +
-    (partial ? '切れた部分の語と「確認した」の記録は戻せていません。元のファイルか、切れていない文字列があれば、もう一度読み込んでください。' : '');
+    (partial ? '切れた部分の語と読んだ回数の記録は戻せていません。元のファイルか、切れていない文字列があれば、もう一度読み込んでください。' : '');
 }
 document.getElementById('bkLoad').onclick = () => { if (!bkText.value.trim()) { bkMsg.textContent = '枠に文字列を貼り付けてから押してください。'; return; } importText(bkText.value); };
 document.getElementById('bkFile').onchange = ev => { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => importText(String(r.result)); r.readAsText(f); ev.target.value = ''; };

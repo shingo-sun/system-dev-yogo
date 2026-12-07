@@ -117,7 +117,7 @@ blk(f'''<div class="b para" data-kind="front"><h3>1語の読み方</h3>
 <p class="note">※ 製品名・事業者名は、説明のための2026年11月時点の例です。順不同で、推奨するものではありません。</p></div>''')
 blk('''<div class="b para" data-kind="front"><h3>画面で読むとき（HTML版）</h3><ul>
 <li>目次や関連語の語をタップすると、そのページへ移ります。</li>
-<li>スマホでは、各語のボタンを押すたびに「まだ → 読んだ → 確認した」と理解度を記録できます。「読んだ」は説明を読み終えた印、「確認した」は実際の画面やソフトウェアで試して確かめた印です。紙面の □ は「読んだ」の印です。記録はお使いのブラウザに保存され、「バックアップ」で書き出せます（印刷とPDFには出ません）。</li><li>スマホの下のタブの「思い出す」では、語の名前だけを見て意味を思い出す練習ができます。「違いを比べる」では、取り違えやすい語の組を並べて読めます。</li>
+<li>スマホでは、各語を何回読んだかを「まだ → 1回目 → … → 5回目」と記録できます。読み上げるたびに1回ずつ増え、ボタンを押しても増やせます。紙面の □ は読んだ印です。記録はお使いのブラウザに保存され、「バックアップ」で書き出せます（印刷とPDFには出ません）。</li><li>スマホの下のタブの「思い出す」では、語の名前だけを見て意味を思い出す練習ができます。「違いを比べる」では、取り違えやすい語の組を並べて読めます。</li>
 <li>スマホでは、画面に合わせた一覧の表示になり、検索や分野での絞り込みができます。</li>
 <li>新しく追加した語は、追加から1週間、<span class="newmk">赤字</span><span class="nw">NEW</span> で示します。</li></ul></div>''')
 
@@ -200,7 +200,7 @@ for gi, g in enumerate(groups):
     mrows.append(f'<section id="m{gi}" style="--ch:{c};--tint:{tint}"><h2><span class="k">{e(g["tab"])}</span><span class="n">{e(g["name"])}</span>'
                  f'<span class="c">{len(g["ids"])}語</span></h2><ul>{"".join(li)}</ul></section>')
 mix = "".join(f'<a href="#m{gi}" style="--ch:{g["color"][0]}">{e(g["tab"])}</a>' for gi, g in enumerate(groups))
-mfl = '<button class="on" data-f="all">すべて</button><button class="uf" data-f="lv0">まだ</button><button class="uf" data-f="lv1">読んだだけ</button><button class="uf uf2" data-f="lv2">確認した</button>' + "".join(f'<button data-f="{i}">{e(f)}</button>' for i, f in enumerate(FIELDS))
+mfl = '<button class="on" data-f="all">すべて</button><button class="uf" data-f="lv0">まだ</button><button class="uf" data-f="lv1">1回目</button><button class="uf" data-f="lv2">2回目</button><button class="uf" data-f="lv3">3回目</button><button class="uf" data-f="lv4">4回目</button><button class="uf uf2" data-f="lv5">5回目</button>' + "".join(f'<button data-f="{i}">{e(f)}</button>' for i, f in enumerate(FIELDS))
 MOBILE = f'''<div id="m">
 <header id="mh"><div class="tl"><div><p class="en">CONTENTS</p><h1>目次</h1></div><div class="hb"><button id="autoPlay" type="button">▶ 連続再生</button><button id="toPaper" type="button">紙面で見る</button></div></div>
 <p class="bk">{e(TITLE)}<span>　{N}語</span></p>
