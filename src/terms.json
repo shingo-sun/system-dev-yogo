@@ -4812,18 +4812,6 @@
   "2026-12-08"
  ],
  [
-  "開発環境",
-  "Development environment",
-  "運用・保守",
-  "2026-12-08"
- ],
- [
-  "OCR",
-  "Optical Character Recognition",
-  "AI・データ",
-  "2026-12-08"
- ],
- [
   "PII",
   "Personally Identifiable Information",
   "セキュリティ",
@@ -4881,18 +4869,6 @@
   "指摘対応",
   "Addressing review comments",
   "テスト",
-  "2026-12-08"
- ],
- [
-  "バケット",
-  "Bucket",
-  "クラウド・インフラ",
-  "2026-12-08"
- ],
- [
-  "スコアリング",
-  "Scoring",
-  "AI・データ",
   "2026-12-08"
  ]
 ]
