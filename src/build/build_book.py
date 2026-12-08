@@ -32,6 +32,12 @@ for f in sorted(BODY_DIR.glob("body_*.txt")):
                        rels=[r.strip() for r in rels.split("、") if r.strip()])
 
 # ---- 使う場面（どの開発で使う語か、1文）：body/usage_*.txt に「語|文」 ----
+# ---- 本文の英訳：body/en/en_*.txt に「語|English」 ----
+ENB = {}
+for f in sorted((BODY_DIR / "en").glob("en_*.txt")):
+    for line in f.read_text(encoding="utf-8").splitlines():
+        if "|" in line and not line.startswith("#"):
+            k, v = line.split("|", 1); ENB[k] = v.strip()
 USE = {}
 for f in sorted(BODY_DIR.glob("usage_*.txt")):
     for line in f.read_text(encoding="utf-8").splitlines():
@@ -47,7 +53,7 @@ def add_group(tab, name, en, items):
         has_kanji = bool(re.search(r"[一-鿿]", t))
         yomi = b["yomi"] or (r if has_kanji else "")
         tid = f"t{len(terms)}"
-        terms.append(dict(id=tid, t=t, yomi=yomi, en=en_, f=f, ad=ad, g=gi, use=USE.get(t, ""), **{k: b[k] for k in ("one", "detail", "note", "rels")}))
+        terms.append(dict(id=tid, t=t, yomi=yomi, en=en_, f=f, ad=ad, g=gi, use=USE.get(t, ""), enb=ENB.get(t, ""), **{k: b[k] for k in ("one", "detail", "note", "rels")}))
         groups[gi]["ids"].append(tid)
 add_group("A–Z", "アルファベット", "English & Abbreviations",
           [(t, "", en, f, ad) for v in d["alpha"].values() for (t, en, f, ad) in v])
@@ -215,7 +221,7 @@ MOBILE = f'''<div id="m">
 <nav id="mtabs"><div><button class="on" data-v="list"><b>☰</b>一覧</button><button data-v="card"><b>⟳</b>思い出す</button><button data-v="cmp"><b>⇄</b>違いを比べる</button></div></nav>
 <div id="sheet" aria-hidden="true"><div class="bd"></div><div class="pn"><div class="gr"></div><div id="sc"></div></div></div></div>'''
 
-DATA = {x["id"]: [x["t"], x["yomi"], x["en"], x["f"], x["ad"], x["one"], x["detail"], [by_name[r]["id"] for r in x["rels"]], x["note"], x["g"], x["use"], diagrams.spec(x["t"], x["rels"]) or ""] for x in terms}
+DATA = {x["id"]: [x["t"], x["yomi"], x["en"], x["f"], x["ad"], x["one"], x["detail"], [by_name[r]["id"] for r in x["rels"]], x["note"], x["g"], x["use"], diagrams.spec(x["t"], x["rels"]) or "", x["enb"]] for x in terms}
 PAIRS = [
  ("認証", "認可", "認証は「誰か」を確かめる。認可は、その人が「何をしてよいか」を決める。認証のあとに認可が来る。"),
  ("請負契約", "準委任契約", "請負は「完成」に責任を負い、成果物にお金を払う。準委任は「作業をすること」に責任を負い、作業にお金を払う。"),

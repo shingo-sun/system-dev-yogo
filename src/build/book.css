@@ -190,3 +190,7 @@ body.mobile.mt-other #mh { padding-bottom:12px }
 #sc .acts .rd.lvb.l3 { background:#3f9466; border-color:#3f9466; color:#fff }
 #sc .acts .rd.lvb.l4 { background:#2e8b57; border-color:#2e8b57; color:#fff }
 #sc .acts .rd.lvb.l5 { background:#1f6b42; border-color:#1f6b42; color:#fff }
+
+/* 本文の英訳（使う場面の枠の代わり） */
+#sc .us.enb { line-height:1.6; color:#2b2f36 }
+#sc .us.enb b { background:#3b6e8f }

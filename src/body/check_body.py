@@ -1,4 +1,4 @@
-import json,glob,sys
+import json,glob,sys,os
 d=json.load(open('sorted.json'))
 terms=[x[0] for v in d['alpha'].values() for x in v]+[x[0] for v in d['kana'].values() for x in v]
 body={}
@@ -34,3 +34,12 @@ for f in sorted(glob.glob('body/usage_*.txt')):
 nouse=[t for t in body if t not in USE]
 print('no usage',nouse)
 if nouse: sys.exit(1)
+# 本文の英訳（body/en/en_*.txt）が全語にあるか
+ENB={}
+for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'en','en_*.txt'))):
+    for line in open(f,encoding='utf-8'):
+        if '|' in line and not line.startswith('#'):
+            k,v=line.rstrip('\n').split('|',1); ENB[k]=v
+noen=[t for t in body if t not in ENB]
+print('no english',noen)
+if noen: sys.exit(1)

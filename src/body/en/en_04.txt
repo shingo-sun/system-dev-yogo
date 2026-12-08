@@ -1,0 +1,109 @@
+監査ログ|An audit log: a record of who did what and when, kept so it can be checked later. Used to investigate fraud and incidents and as evidence for internal controls. Store it so it cannot be altered.
+KMS|Key Management Service: a system for safely creating, storing and managing encryption keys. It records key use and can replace keys regularly. Dedicated hardware for this is an HSM.
+鍵ローテーション|Key rotation: replacing encryption keys, passwords and API keys with new ones at set intervals, so a leaked key stays usable only briefly. Automating it saves effort and prevents missed replacements.
+チェックサム|A short value calculated from data to check that it has not been damaged or changed. Compare the values before and after sending; if they match, the data is the same. Use a hash function to detect tampering.
+CVSS|A worldwide standard that scores how serious a vulnerability is from 0.0 to 10.0, based on how easy it is to attack and how much damage it can do. It guides the order of fixes; 9.0 and above is critical.
+OWASP|An international organization that publishes free information to make web apps more secure. Its "OWASP Top 10" list of web app risks is well known, and it also publishes a version for LLMs.
+SAST・DAST|SAST finds vulnerabilities by reading the code, even while it is being written; DAST finds them by running the app and sending test attacks from outside.
+アタックサーフェス|The attack surface: every place an attacker might get in, such as public servers, unused ports and old components. Shrinking it by shutting down what is not used is basic defense.
+セキュアコーディング|Writing code with security in mind so vulnerabilities are not built in, following rules such as always validating input, building SQL in safe standard ways, and never writing secrets in code.
+フォレンジック|Investigating logs and records after an incident or attack to establish what happened as evidence, such as the intrusion route, stolen data and timing. Copies are taken first so evidence is not destroyed.
+トリアージ|Deciding the order to handle many problems by urgency and severity, a term from disaster medicine. Found vulnerabilities, outages and inquiries are sorted into fix now, fix in the next version, or watch.
+Azure|Microsoft's cloud service, officially Microsoft Azure. It ranks alongside AWS and Google Cloud and works especially well with Microsoft products and Entra ID.
+マネージドサービス|A service where the cloud provider handles tedious management such as setup, updates and backups, like a managed database. It saves effort and improves resilience, but some settings cannot be fine-tuned.
+責任共有モデル|The shared responsibility model: cloud security is split between provider and user. The provider protects buildings, hardware and infrastructure; the user protects data, accounts and access settings. Users handle more with IaaS and less with SaaS.
+VPC|Virtual Private Cloud: your own isolated network inside the cloud. It is divided into subnets to decide which servers are exposed and which are hidden. Azure calls it a VNet.
+サブネット|A smaller section of a network. It is basic to split public subnets reachable from outside from private subnets that are not, and to put things like databases in the private ones.
+セキュリティグループ|An invisible wall for each cloud server that decides which traffic may pass, such as "allow only traffic from here to this port". Like a firewall per server; opening too much invites incidents.
+ネットワークセグメンテーション|Dividing a network into zones by role and importance and limiting traffic between them, also called zoning. If one area is breached, the damage does not spread to others.
+VDI|Virtual Desktop Infrastructure: a computer desktop running on a server and shown on your local device. No data stays on the device, so it is less likely to leak even when working from home.
+オブジェクトストレージ|Cloud storage that keeps large amounts of files such as images, video and backups cheaply. Files are stored and retrieved by name (key), with practically no capacity limit, as in Amazon S3.
+スナップショット|A complete copy of a disk or database as it was at one moment. It is quick, like taking a photo, and lets you return to that state. Taking one before an update makes failures easy to undo.
+クォータ|A set limit on how much one account can use, such as the number of servers or API calls. Sudden growth can hit the quota and stop things, so request increases early.
+コンテナイメージ|A template that packages an app and everything it needs to run as a container, built on a base image. Scan images to check for vulnerabilities in old components.
+レジストリ|A place to store and distribute container images. Built images are pushed to a registry, and production environments pull them from there, as with Docker Hub or each cloud's registry.
+TTFT|Time To First Token: the time from asking generative AI until the first characters come back. Separate from the time to finish the whole answer, it decides whether users feel the response is fast.
+オプトアウト|Opting out: a person declining later, for example to messages or data use. For generative AI services it often means setting your inputs not to be used for training. Asking for consent first is called opt-in.
+HTTPステータスコード|Three-digit numbers a web server returns to report the result of a request: 2xx success, 3xx redirection, 4xx client errors such as 404, and 5xx server errors such as 503.
+アプリケーションサーバー|A server that runs the programs that handle business logic, also called an AP server. It sits between the web server that returns screens and the database that holds data, doing calculations and decisions. The middle layer of a three-tier architecture.
+SMTP|Simple Mail Transfer Protocol: the communication rule used to send email, including notification emails from apps. It is combined with SPF, DKIM and DMARC.
+エンドポイント|The address of the window that receives requests in an API, written as a URL like "https://example.com/api/orders". In security it also means end devices such as employees' computers.
+タイムアウト|Giving up and treating something as failed when no reply arrives within a set time, so you never wait forever for a stopped partner. Too short fails tasks that would have succeeded; too long clogs everything.
+PostgreSQL|A leading free, open source relational database with rich features and many extensions such as vector search. It is offered as a managed database on each cloud and is as widely used as MySQL.
+RCA|Root Cause Analysis: finding the underlying cause of an outage or defect by asking "why" repeatedly, leading to measures that stop it from happening again.
+SPOF|Single point of failure: a part whose failure alone stops the whole system, such as a single server or line. Removing them through redundancy is basic to availability.
+ダウンタイム|The time a system is stopped and cannot be used, whether from failures or planned maintenance. SLAs promise how much downtime is allowed in terms of uptime.
+フェイルオーバー|Automatically switching to a standby machine when the one in use fails. Service may stop during the switch. Switching back is called failback.
+ベストエフォート|Best effort: providing a service by trying as hard as possible without promising results, as with internet lines and support that do not guarantee speed or uptime. Promising numbers is an SLA.
+ヘルスチェック|Regularly checking that servers and apps are working properly. A load balancer queries a set URL and stops sending traffic to machines that do not answer.
+ローリングデプロイ|Deploying by replacing many servers with the new version a few at a time, so updates happen without stopping everything. Preparing old and new environments and switching at once is called blue-green deployment.
+縮退運転|Keeping a system running after a failure by stopping some features or lowering performance, instead of stopping everything. An application of the fail-soft idea.
+計画停止|Stopping a system for maintenance or updates after announcing it in advance, often at night or on holidays when use is low. Tell users ahead of time when it will stop and what is affected.
+パーセンタイル|The value at a given percent position when data is sorted from smallest. "P95 is 1 second" means 95% of requests return within one second. It reveals slow requests that averages hide.
+RPS・TPS|Requests Per Second and Transactions Per Second: how many requests or transactions are processed each second, showing how much load a system can handle.
+Sorryページ|A notice such as "service is currently unavailable" shown instead of the normal screen during maintenance or overload. During outages or planned stops, a load balancer switches to it instead of showing error screens.
+キャパシティプランニング|Planning how many servers and how much network capacity will be needed as use grows, predicting from current usage and growth when capacity will run short, and deciding how much margin above peak to keep.
+PITR|Point-In-Time Recovery: restoring a database to any past moment, down to the second, such as just before data was deleted by mistake, by combining backups with update records.
+RACI|A table that sets, for each task, who does it, who is accountable, who is consulted and who is informed. From Responsible, Accountable, Consulted and Informed, it makes clear who decides.
+オンコール|Being on standby to respond immediately to outages, even at night or on holidays. Monitoring alerts reach the person's phone and they start responding within a set time. The duty rotates.
+構成管理|Recording and managing the devices, software, settings and versions that make up a system. Knowing what runs at which version speeds up investigating outages and judging the impact of changes. Often done as code with IaC.
+外形監視|Monitoring a service by connecting from outside the way users do, also called synthetic monitoring. Fixed actions are repeated automatically to watch response times and failures. Collecting real users' experience is called RUM.
+世代管理|Managing how many generations of backups to keep, from newest back. Taking one daily and keeping seven lets you go back a week. Old generations are usually deleted automatically.
+責任分界点|The boundary of who handles what when several companies or departments are involved, set by the shared responsibility model in the cloud or at line connection points in networks. If unclear, responses to outages are delayed.
+データ保持期間|Rules on how long data and logs are kept. Keep them for periods required by law or contract and delete them when no longer needed. Keeping them too long increases the damage and cost if they leak.
+並行稼働|Running the old and new systems at the same time before switching, processing the same work in both and comparing the results. It is safe but takes effort and money.
+ロングラン試験|A test that runs a system continuously for a long time to find problems that appear only over time, such as memory slowly running out or logs filling the disk.
+MTBF・MTTR|MTBF is the average time between failures, and longer means more reliable; MTTR is the average time to repair, and shorter means faster recovery. The time to notice is MTTD.
+P1・P2・P3|Levels of urgency and impact for incidents. P1 is the most severe, such as the whole service stopping, and everyone responds immediately; larger numbers are lighter. Set response times and contacts for each level.
+ハイパーケア|A period right after a new system goes live when it is watched more closely so problems can be handled immediately. For a few weeks the development team helps respond, then hands over to normal operations.
+切り戻し|Returning to the old system when the switch to a new one goes wrong. Before migrating, decide the conditions, steps, decision-maker and deadline for going back. The same idea as rolling back a program update.
+移行リハーサル|Running through the same steps as the real migration in advance to check how long data transfer takes, find missing steps and confirm how to roll back. Often done several times so the actual day goes smoothly.
+アーカイブ|Moving data that is not needed now but must be kept to a cheaper place for long-term storage. It lightens everyday data and lowers costs, though some storage takes time to retrieve from.
+ストレージクラス|Types of storage priced and performing differently to match how data is used. Frequently used data goes in fast, more expensive classes; rarely used data goes in cheap classes that cost time or money to retrieve.
+不変ストレージ|Storage where written data cannot be changed or deleted by anyone for a set period, also called WORM (write once, read many). It keeps ransomware from deleting backups and is used to store audit logs.
+ジョブ管理|Running and watching processes (jobs) at set times or in set orders, such as nightly batch processing where the next job starts after the previous one ends. Failures are reported so jobs can be rerun.
+死活監視|Regularly checking whether servers and services are alive. They are pinged at set intervals and an alert is sent if there is no reply. It is the most basic monitoring, with process, usage and log monitoring layered on top.
+NTP|Network Time Protocol: a way to set devices' clocks to the correct time over the network. If clocks drift, log order no longer matches, causing trouble in investigations and authentication.
+CAB|Change Advisory Board: a meeting or group that decides whether changes to production may be made, approving them after checking purpose, impact and how to roll back. Part of ITIL change management.
+ベースライン|A reference value for comparison, such as the normal state or the original plan. For performance, measure normal response times and treat anything worse as abnormal. In planning, it means the original schedule and cost.
+同時接続数|The number of users or connections connected to a system at the same time. Too many cause waiting or outages, so load tests confirm the limit and servers are added as needed.
+参照系・更新系|Read processes only look at data; update processes change it. Reads are numerous and speed matters; updates must never be wrong and consistency matters. Performance targets and testing are planned separately.
+スパイク|A sudden jump in traffic or load over a short time, such as when a sale starts or a TV feature airs. Decide how many times normal load you can handle, and absorb it with autoscaling or queues.
+主ボタン|A prominent button for the most important action on a screen, the primary button, usually filled. Used for actions like "Save" or "Buy", typically one per screen.
+副ボタン|A slightly quieter button for the next most important action, the secondary button, often outlined. Used for actions like "Cancel" or "Back", placed next to the primary button.
+控えめボタン|The least prominent button, close to plain text with no border or fill, called a ghost button. Used for low-priority actions like "Learn more", while still looking clickable.
+破壊ボタン|A button that draws attention, often in red, for actions that cannot be undone such as deleting or canceling a contract, called a destructive button. Show a confirmation and keep it apart from other buttons to prevent mistakes.
+FAB|Floating Action Button: a round icon button floating at a spot such as the bottom right of the screen. It stays while scrolling and is used for frequent actions such as creating something new.
+セグメントコントロール|A control that joins a few options side by side for choosing just one, such as switching between day, week and month. It suits about two to five options; use tabs for more.
+入力欄・テキストフィールド|A box for typing text or numbers, called an input or text field, used for names, emails and addresses. Put a label above saying what to enter, and show an error message below if something is wrong.
+プレースホルダー|Faint example text shown in an empty input, such as "e.g. yamada@example.com". It disappears when you type, so it must not replace the label.
+日付ピッカー|A control for entering a date by choosing from a calendar. It saves typing and prevents impossible dates, and some let you pick a start and end date together.
+オートコンプリート|A feature that suggests completions as you start typing, used for addresses, product names and searches. It reduces typing and typos. Make suggestions selectable with the keyboard too.
+セレクトボックス|A control that opens a list of options when pressed so you can pick one, used for things like prefectures or sort order. It saves space with many options; with few options, radio buttons are clearer at a glance.
+コンボボックス|A control that combines typing with choosing from a list, letting you narrow candidates by typing and then pick one. It suits very long lists, combining a select box and autocomplete.
+チップ|A small rounded tag that shows a selected condition or label, used for filters, chosen keywords and email recipients. Many can be tapped to select or removed with an ×.
+ドロップダウンメニュー|A menu that opens a list of actions or items below a button, such as "Sort" or "More actions", keeping the screen tidy. It closes when you choose. Too many items make it hard to search.
+グローバルヘッダー|The top header shared by every screen of a site or app, holding things for the whole site such as the logo, main menu, search and account. It is separate from the page header for each page's title.
+ページヘッダー|The area for a page's title and actions used only on that page, placed just below the global header with the page name, breadcrumbs and buttons such as "Create new".
+タブバー|A row of buttons at the bottom of a mobile app screen for switching main screens, such as Home, Search, Notifications and My Page, usually three to five icons with labels, easy to reach with a thumb.
+パンくずリスト|A trail showing the path to the current page, like "Home > Products > Details", named after the fairy tale of dropping breadcrumbs. It lets you jump up levels quickly; used on deep sites and business systems.
+ハンバーガーメニュー|A list of menu items that opens from a three-line (≡) button, named for looking like a hamburger. It tucks menus away on small phone screens, but since contents are hidden, keep important items outside it.
+ケバブメニュー|A list of extra actions that opens from a button of three vertical dots (⋮), named after a kebab skewer. It groups actions like edit and delete for each row or card. Horizontal dots (…) are called a meatball menu.
+ステップナビ|A display showing how many steps a procedure has and where you are, like "1 Enter → 2 Confirm → 3 Done". Knowing how much is left reduces people quitting halfway.
+ウィザード|A design that splits a complex setup or application into several screens to go through in order, with one question or task per screen and a "Next" button. Easy for first-time users and often combined with step navigation.
+アウトラインパネル|A part that lists the headings of a long document so you can jump to them, also called a table of contents panel. Placed beside the content, it highlights the heading you are reading. Common in writing and design-document tools.
+アプリバー|A band at the top or bottom of an app screen holding the screen name and main actions, the Material Design term. There are top app bars and bottom app bars.
+ツールチップ|A small explanatory bubble that appears when you hover or long-press, telling what an icon button means or adding a note. Do not hide important explanations in tooltips; write them on the screen.
+スナックバー|A short notice at the bottom of the screen about the result of an action, which can include an action such as "Undo", the Material Design term. It disappears after a few seconds. Like a toast, but it can hold an action button.
+スピナー|A spinning indicator that shows you are waiting for processing to finish, used for short waits. For long waits, a progress bar that shows how far it has gone is better.
+スケルトン|A placeholder that shows only the shape of content as gray blocks while it loads. Showing where text and images will go makes waiting feel shorter and reduces layout shifts when content appears.
+エンプティステート|The screen shown when a list has nothing to display yet, explaining something like "No messages yet" and offering a button such as "Create the first one". Show the next step instead of leaving it blank.
+アバター|A round photo or initials icon representing a user, such as the author of a comment, the logged-in person or team members. People without photos are shown with initials or a color.
+ポップオーバー|A small window that floats near a button when pressed. Larger than a tooltip, it can hold explanations, settings or small actions, and closes when you tap outside. Unlike a dialog, it does not block the whole screen.
+ドロワー|An area that slides out from the edge of the screen like a drawer, such as a menu from the left or details and editing from the right, letting you work while still seeing the original screen.
+オーバーレイ|Something displayed over the screen, or the translucent dark layer behind it. When a dialog or drawer opens, the background is dimmed to focus attention, and tapping the layer often closes it.
+散布図|A scatter plot: a chart that puts two values on the vertical and horizontal axes and plots data as points, such as height and weight or ad spending and sales. Points rising to the right show that the two increase together (correlation).
+凡例|A legend: the explanation of what colors, lines and symbols in a chart mean, such as "blue = this year, gray = last year". Since some people cannot tell colors apart, line styles or direct labels are also used.
+ゴーストテキスト|Faint text that shows a suggested continuation ahead of what you type, common in AI coding assistants and email. Accept it with a key such as Tab, or ignore it and keep typing.
+引用元の表示|Showing which documents or web pages an AI's answer is based on, also called citations, with numbers or links so users can check. An important feature of chat that uses RAG.
+定型文の呼び出し|A feature for saving frequently used instructions or text and inserting them with a quick action, such as typing "/" to open a list (slash commands). Also used to call up common requests to AI.

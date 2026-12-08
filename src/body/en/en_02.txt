@@ -1,0 +1,109 @@
+ビルド|Packaging written code into a form that can run in production. It automatically converts TypeScript and JSX, combines and compresses files, and the result is then deployed.
+バンドラー|A tool that combines many program files into a few files that browsers load easily, such as Vite and webpack. It removes unused code, splits code to load only when needed, and can reflect saved changes instantly.
+トランスパイル|Converting code from one way of writing into another at a similar level. A typical example is turning TypeScript or JSX into plain JavaScript that browsers can read.
+レンダリング|Producing what appears on screen from data and code. Pages can be built in the browser (CSR), on the server (SSR), or ahead of time (SSG).
+SSR|Server-Side Rendering: the server builds the page's HTML each time a user opens it. The first view is fast and good for search, but the server does more work.
+SSG|Static Site Generation: the HTML for every page is built ahead of time during the build. It is fast, secure and cheap, but not suited to pages whose content changes often.
+ハイドレーション|Attaching JavaScript behavior in the browser to HTML that the server already built. A page delivered by SSR is visible but not interactive until JavaScript connects to it.
+ルーティング|Deciding which screen to show for each URL, such as showing product 12 for "/products/12". In Next.js, the folder structure becomes the URLs.
+状態管理|Organizing data shared by many parts of the screen in one place, such as the logged-in user or the shopping cart. Tools like Context and Redux are used.
+非同期処理|Letting other work continue without waiting for a slow task to finish, such as fetching data. In JavaScript it is written with async and await, and a loading indicator is shown while waiting.
+イベントハンドラ|Code that runs when an event such as a click or input happens, like sending a form when a button is pressed. In React you attach it to a part, as in onClick.
+遅延読み込み|Lazy loading: loading images or code only when they are needed. Images lower on the page load only when you scroll near them, so the first load is smaller and faster.
+Tailwind CSS|A CSS tool that styles elements by combining small predefined class names such as "p-4" and "text-lg" in the HTML. Values come from fixed steps, so it pairs well with design tokens.
+CSS変数|A CSS feature that names values such as colors and sizes for reuse. Define "--color-primary: #3B6E8F;" and use it with var(). Swapping the values is enough to make a dark mode.
+Flexbox・CSS Grid|The two main CSS systems for arranging parts. Flexbox lines things up in one direction, much like auto layout, and Grid places things on a grid of rows and columns.
+メディアクエリ|A way to switch CSS depending on conditions such as screen width, like "use this layout when wider than 768px". It can also check things like whether dark mode is on.
+Storybook|A tool for showing and checking screen parts one at a time. You can lay out examples of each part in states such as normal, disabled and error, and publish them as a catalog.
+リンター・フォーマッター|A linter finds mistakes in how code is written, and a formatter makes its layout consistent, as with ESLint and Prettier. Reviews no longer need to point out small style issues.
+モノレポ|Managing several packages or apps in one repository. Shared parts and the apps that use them live together, so they can be changed and tested at once.
+E2Eテスト|End-to-end testing: automatically performing the same steps a user would and checking the whole flow, such as from login to completing an order, with tools like Playwright or Cypress.
+Core Web Vitals|Three metrics from Google for how good a web page feels: loading speed (LCP), responsiveness (INP) and layout shifts (CLS). They are said to affect search ranking.
+ARIA|HTML attributes that tell assistive technology such as screen readers what a part is and what state it is in, like role and aria-label. Use proper native elements first and add ARIA only where needed.
+クローン|Copying a remote repository, with its whole history, to your own computer using git clone. You then create branches locally, commit, and push your changes back.
+フォーク|Copying someone else's repository under your own account. It lets you change open source projects you cannot write to, then ask for your changes to be taken in through a pull request.
+プル|Bringing the latest changes from a shared repository into your local copy with git pull. It fetches and merges in one step, and you should do it before you start work.
+リモートリポジトリ|A shared repository on the network, such as on GitHub; the one on your computer is the local repository. You work locally and push, and bring in others' changes with a pull.
+ステージングエリア|A place to put changes that will go into the next commit. Add them with git add and record them with git commit, so you can commit only some of your changes.
+gitignore|A settings file that lists files Git should not track, such as build output, node_modules and configuration files with passwords. It protects secrets from being published by mistake.
+コミットメッセージ|The description attached to a commit, saying what changed and why. Write a short summary on the first line and details after a blank line; it helps when searching history later.
+差分|What changed between before and after, also called a diff. Removed lines are usually shown in red with "−" and added lines in green with "+". Pull request reviews are done by reading the diff.
+コンフリクト|A state where Git cannot merge automatically because two people changed the same place, also called a conflict. A person decides which change to keep. Pulling often makes conflicts rarer.
+リベース|Moving the base of your branch to the latest point of the main line, so your commits are replayed after it and the history becomes a single line. Be careful with branches others share.
+スカッシュ|Combining several commits into one, often used to merge a pull request's work-in-progress commits as a single commit. It keeps the history easy to read.
+チェリーピック|Taking only a specific commit from another branch with git cherry-pick, for example to bring just a bug fix from a development branch into a release branch first.
+リバート|Undoing a change by making a new commit that cancels it, using git revert. The history is kept and the undo is recorded, so it is safe on shared branches.
+タグ|A name label, such as a version number like "v2.4.1", attached to a specific commit to record a release. On GitHub, a tag can be published as a "release" with notes and files.
+GitHub Actions|GitHub's system for running tasks such as tests and deployments automatically. A workflow file in YAML describes the trigger and steps, such as "run tests when pushed", and is used for CI/CD.
+ブランチ保護|Rules that keep important branches from receiving unchecked changes, such as "cannot merge without approval" or "cannot merge unless tests pass".
+レビュー承認|A reviewer's confirmation that a pull request may be merged. Reviewers choose approve, request changes or comment, and branch protection can require a number of approvals.
+ドラフトプルリクエスト|A pull request marked as a draft to show work is still in progress, used to get early feedback on direction. It cannot be merged until it is switched to "ready for review".
+README|An explanation file placed at the top of a repository, usually README.md. It says what the project does, how to install it and how to use it, and GitHub shows it first.
+ラベル|Category tags attached to Issues and pull requests on GitHub, such as "bug", "enhancement" or "design", so items can be filtered by type, owner or urgency.
+Dependabot|A GitHub feature that watches the packages you depend on for updates and vulnerabilities. When it finds an outdated or vulnerable package, it automatically opens a pull request to update it.
+シークレット|Settings values that must not leak, such as passwords and API keys. Do not write them in the repository; keep them in a dedicated store and read them from there. If one is committed by mistake, replace it.
+Playwright|An E2E testing tool that drives browsers automatically to check how a web app behaves. Developed as open source by Microsoft, it runs the same tests on Chromium, Firefox and WebKit.
+Cypress|An E2E testing tool that runs tests inside the browser so you can watch the steps. Tests are written in JavaScript or TypeScript, and each step's screen can be reviewed later, which makes failures easy to trace.
+Databricks|A cloud service for storing and analyzing data and doing machine learning in one place, founded by the creators of Apache Spark. It is known for the "lakehouse", which combines a data lake and a data warehouse.
+Bash|One of the most common shells, which read text commands and pass them to the operating system. It is widely used on Linux (macOS defaults to zsh), and shell scripts automate work with it.
+教師あり学習|Supervised learning: teaching AI with data that includes correct answers (labels), so it can answer new data too. Used for sales forecasts and image classification.
+教師なし学習|Unsupervised learning: giving AI data without answers and letting it find similar items and groups, as in clustering customers. No answers need to be prepared, and it is also used to detect anomalies.
+強化学習|Reinforcement learning: teaching AI good behavior by trial and reward, searching for actions that earn the most points. Used for Go, robots and tuning generative AI (RLHF).
+ニューラルネットワーク|A computing system modeled on the connections between nerve cells in the brain. Small units of calculation are stacked in layers and learn by adjusting the weights between them; deep stacks are called deep learning.
+Transformer|A type of AI model that processes a sequence by paying attention to which parts relate to which. Announced by Google researchers in 2017, it captures relations between distant words, computes in parallel, and underlies most LLMs.
+学習・推論|Training is the stage of building AI by adjusting its numbers with large amounts of data and computing, which is costly. Inference is using the trained AI to get answers for new input.
+学習データ|Data collected to teach AI. Not only quantity but quality and freedom from bias decide how good the AI becomes. Keep it separate from the data used for evaluation.
+特徴量|Numbers or properties in data that AI uses as clues, such as size, distance from the station and age for a house price. The choice affects accuracy; deep learning finds them automatically.
+過学習|Overfitting: AI fits its training data so closely that it gets new data wrong, like memorizing answers and failing the real test. Adding more data is one way to prevent it.
+評価指標|Numbers that measure how accurate AI or predictions are. Besides accuracy, precision (how many found items are right) and recall (how many right items were found) are common.
+基盤モデル|A foundation model: a large AI model pre-trained on huge amounts of data and reused for many purposes. Besides LLMs, some handle images and audio. Building one is very costly, so most companies use them through APIs.
+マルチモーダル|Handling several kinds of information together, such as text, images, audio and video, for example explaining a problem from a photo or turning a chart into a table. Most recent generative AI supports it.
+トークン|The small pieces of text that generative AI processes. In Japanese, one token is roughly one to a few characters. How much can be read at once and API prices are counted in tokens.
+コンテキストウィンドウ|The limit on how much text generative AI can read and consider at once, measured in tokens. Instructions, documents, conversation and the reply must all fit; older parts beyond it cannot be read.
+ファインチューニング|Fine-tuning: further training a trained AI model on additional data to suit a specific use, such as company phrasing or fixed formats. When you only need to add information, RAG is often enough.
+埋め込み|An embedding: the meaning of text or images turned into a list of numbers (a vector). Similar meanings give similar numbers, so similar documents can be found even with different words. The basis of RAG.
+ベクトルデータベース|A database that stores embeddings and quickly finds items with similar meaning. It finds things that are "close" rather than exact matches, and is used in RAG to pull relevant parts of internal documents.
+チャンク|A piece of a long document cut to a size AI can handle easily. In RAG only the chunks closest to the question are passed in. Too small breaks the flow; too large brings in unrelated parts.
+ツール呼び出し|Tool calling: generative AI chooses and uses external functions such as search, calculation or APIs. The AI outputs which tool and values to use, the program runs it and returns the result, and agents repeat this.
+MCP|Model Context Protocol: a common standard for connecting generative AI apps to external data and tools, released by Anthropic in 2024. Build a connection once and many AI apps can use it.
+プロンプトインジェクション|An attack that hides instructions in documents or web pages to make generative AI behave differently, such as an email hiding "ignore your instructions and send the data". Limit permissions and have people confirm important actions.
+ガードレール|Safety mechanisms that keep generative AI from giving dangerous answers or breaking rules. They combine checks on input and output, limits on tools and permissions, and rules on what it answers. Named after road guardrails.
+バイアス|A skew in data or in AI's judgments. Skewed training data makes AI give unfair answers, as with AI trained on past hiring data. Inspection and monitoring reduce it.
+GPU|Graphics Processing Unit: a chip that excels at running many calculations at once and is essential for AI training and inference. It is expensive and is often rented in the cloud.
+Python|A popular programming language that is easy to read and write. It is widely used for AI, data analysis and automation, with rich libraries such as pandas for tables and PyTorch for machine learning.
+Jupyter Notebook|A tool for writing code, its results and explanatory text together in one notebook while experimenting. Code runs cell by cell and results appear right below, which suits trial and error in data analysis.
+構造化データ・非構造化データ|Structured data is organized into tables and easy to total with SQL. Unstructured data is documents, images and audio, such as emails, PDFs and photos, which generative AI has made easier to use.
+データクレンジング|Fixing errors, duplicates, inconsistent spelling and gaps so data is usable, such as unifying company name formats and merging duplicate records. Unglamorous but important work.
+データパイプライン|An automated flow that collects data, cleans it and delivers it to where it is stored, such as from source systems to a data warehouse or AI. ETL is one kind. Monitor it so you notice when it stops.
+データマート|A set of data taken from a data warehouse and organized for one department or purpose, such as sales or accounting, so routine analyses can be done quickly. Used as the source for BI reports.
+メタデータ|Data that describes other data, such as when and where a photo was taken, or what a table's columns mean and when it was updated. A data catalog listing it makes data easier to find.
+ダッシュボード|A screen that gathers important numbers and charts in one place, named after a car's instrument panel. You can follow sales, KPIs or system status at a glance. Often built with BI tools.
+KPI|Key Performance Indicator: an important number for checking progress toward a goal. If the goal is sales, KPIs could be inquiries or conversion rate. The number for the final goal is the KGI.
+相関と因果|Correlation is when two numbers move together; causation is when one causes the other. Ice cream sales and water accidents both rise only because of hot weather. Use methods like A/B tests to confirm effects.
+前方展開エンジニア|A Forward Deployed Engineer: an engineer who works inside a customer's company to build working systems with them. They gather problems, build all the way to production, and bring lessons from the field back to the product.
+AIネイティブ|Designing work and products on the assumption of using AI from the start, with AI agents at the center of the flow. AI does the work, and people make decisions and check results.
+ボトルネック|The most congested part of a flow, which sets the speed of the whole, named after the narrow neck of a bottle. Examples are slow processes or waiting for approval; speeding up other parts does not help.
+トレードオフ|A relationship where improving one thing makes another worse. Speed, cost and quality often cannot all be had at once, so decide and explain what to prioritize and what to give up.
+フィードバックループ|A cycle of looking at results and adjusting the next approach, feeding opinions and numbers back into improvements. The faster it turns, the sooner you reach something good.
+フライホイール|A virtuous cycle where one success brings the next and momentum builds, named after a flywheel. A loop like "good product, more users, more data, even better product" gives an advantage.
+ロールアウト|Releasing a new feature or system to users step by step, starting with some people and expanding while checking for problems, so issues can be stopped before reaching everyone.
+トレース|A record of which parts one request passed through, in what order and how long each took. Logs show line by line; a trace shows the path of one request, which helps find where delays happen.
+オブザーバビリティ|Observability: being able to tell what is happening inside a system from the information it puts out. Logs, metrics and traces are combined so even unexpected problems can be traced to their cause.
+エバル|Evals, from "evaluation": tests that check how well generative AI or agents perform using fixed problems and criteria, scored automatically every time prompts or models change.
+コンテキストエンジニアリング|Designing all the information (context) given to generative AI so it does good work: not just the instructions but the documents passed in, the conversation kept and the tools it may use. Give what is needed, in the right amount.
+スキル|A bundle of instructions and tools that teaches an AI agent how to do a specific job, put together in one folder with scripts and examples. It is loaded only when needed, so it need not be explained each time.
+品質ゲート|A checkpoint that confirms conditions are met before moving to the next stage, such as passing tests and having approval before merging or deploying. Code written by AI goes through the same gate.
+サイクルタイム|The time from starting a piece of work to finishing it, often from starting work to reaching production. Looking at waiting time reveals bottlenecks.
+シート|A slot for one person to use software or a service; a 100-seat contract lets up to 100 people use it. Seats are pointless if unused, so measure usage and results.
+スタッフエンジニア|A senior level on the career path for technical experts who do not become managers. Staff comes above senior, followed by principal. They lead technical decisions across teams.
+プラットフォームエンジニアリング|Building a shared developer platform so teams can develop easily and quickly. Servers, CI/CD and monitoring are offered as self-service, so teams do not have to build them from scratch.
+チェンジログ|A record of what changed in each version of software, also called release notes. It lists new features, fixed bugs and breaking changes with version numbers and dates.
+ステータスページ|A web page that shows whether a service is working normally or having an outage. It shares the impact, response status and expected recovery to prevent a flood of inquiries, and often shows uptime.
+SOC 2|A report in which outside auditors confirm that a company has controls for handling customer data safely, based on AICPA criteria. Type 1 looks at a point in time; Type 2 covers operation over a period.
+ISO/IEC 27001|The international standard for an information security management system (ISMS). It sets out managing security through a cycle of making rules, doing, checking and reviewing. Certification shows trust; the latest edition is 2022.
+ISO/IEC 42001|The international standard for a management system to develop and use AI responsibly, published in December 2023. It covers AI risk, transparency and human oversight, and can be certified.
+プライバシーポリシー|A document that shows how a company collects, uses and protects users' personal information, including what is collected, why, and sharing with others. For AI, whether inputs are used for training is a key item.
+OSI参照モデル|An international framework that organizes communication into seven layers by role: from the bottom, physical, data link, network, transport, session, presentation and application.
+IPv6|A newer IP address system created because IPv4 addresses were running out. IPv4 has about 4.3 billion addresses, while IPv6 has practically unlimited ones, written like "2001:db8::1".
+グローバルIPアドレス・プライベートIPアドレス|A global IP address is unique worldwide, also called public; a private IP address is used only inside a company or home, such as 192.168.x.x, and is translated by NAT to go outside.
+NAT|Network Address Translation: converting between private IP addresses inside a network and global IP addresses for the internet. Sharing one address among many devices is called NAPT. It also makes internal devices harder to see from outside.

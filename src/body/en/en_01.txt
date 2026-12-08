@@ -1,0 +1,109 @@
+React|A JavaScript library for building user interfaces from reusable components. Released as open source by Meta. When data changes, it redraws only the parts of the screen that need updating.
+SPA|Single Page Application: a web app that rewrites one page instead of loading new pages. It loads the program once and then fetches only data through APIs, so it feels fast after a slower first load.
+Next.js|A popular framework for building web apps with React. It bundles routing, server-side rendering and API routes, which helps with speed and search visibility. Developed by Vercel.
+JSX|A syntax for writing HTML-like screen parts inside JavaScript, used with React. You write things like <button>Save</button> and put values inside curly braces. It is converted before it runs.
+Props|Values passed from a parent component to a child component, such as a button's label or what happens on click. They change how a part looks or behaves, and the child must not modify them.
+コンポーネント|A reusable building block for screens, such as a button or an input field. Screens are built by combining them, and a fix in one place applies everywhere. In React, components are written as functions.
+ステート|Data that a component keeps itself; when it changes, the screen is redrawn. Examples are text being typed or data that was loaded. In React it is created with useState, and it pairs with props passed from outside.
+フック|Functions that add features such as state to React components, also called Hooks. Their names start with "use", like useState and useEffect, and you can write your own.
+仮想DOM|A lightweight copy of the screen kept in memory. Changes are calculated on the copy first, and only the differences are applied to the real page, because changing the DOM directly is slow.
+リポジトリ|A place that stores files such as source code together with their history of changes. In Git, each project has one, kept both locally and remotely on a service like GitHub.
+シングルテナント|A setup where one company gets its own dedicated environment. Because nothing is shared with other companies, security and custom settings are easier, but it costs more. The shared form is multi-tenant.
+GCP|Google Cloud Platform, the cloud service provided by Google, now officially called Google Cloud. It is known for BigQuery and GKE, and ranks alongside AWS and Azure.
+アドミン|An administrator who can perform special operations such as changing settings, adding users and changing permissions. Because the power is strong, limit who has it and protect it with multi-factor authentication.
+プッシュ|Sending changes you committed locally to a shared remote repository such as GitHub, using git push. Bringing in the latest changes from others is called a pull.
+Snowflake|A leading cloud data warehouse service for analysis. Storage and computing power are separate and can be scaled as needed, and you pay for what you use. It runs on the major clouds and is queried with SQL.
+CLI|Command Line Interface: operating a computer by typing text commands such as git push. It takes more to learn than a GUI, but it is easy to automate.
+Cloud Run|A Google Cloud service that runs containerized apps without managing servers. Deploy a container and it gets a public URL. It scales with traffic, down to zero, and you pay only while it runs.
+デザインシステム|A set of components and rules that keeps a product's look and behavior consistent. It gathers values (tokens), components and usage guidelines so designers and developers use the same things.
+デザイントークン|Named values for colors, font sizes, spacing, corner radius and so on, such as "primary color = #3B6E8F". They are shared by design and code, so changing one updates every screen.
+Figma|A leading screen design tool that runs in the browser, made by Figma, Inc. You can go from wireframes to prototypes, several people can edit at once, and it is also used for handoff.
+モックアップ|A static screen sample finished to look like the real thing, with colors, text and images in place. A clickable version is called a prototype.
+情報アーキテクチャ|Information architecture (IA): organizing and arranging information so users can find it without getting lost. It decides categories, hierarchy and labels, is the basis of a sitemap, and can be tested with card sorting.
+ユーザーフロー|A diagram of which screens a user passes through and what they choose to reach a goal, such as "search, add to cart, pay", drawn from the user's point of view with its branches.
+カスタマージャーニーマップ|A diagram of a customer's experience over time, from learning about a service to continuing to use it. Each stage lists actions, feelings and touchpoints, and the low points show where to improve.
+ユーザーリサーチ|Studying users' behavior and problems through interviews, observation, surveys and data analysis. It grounds design decisions in reality instead of assumptions.
+カードソーティング|A study where users sort cards with words on them to decide how to group information, such as menu items. It reveals gaps between how makers and users think.
+ヒューリスティック評価|A method where experts check screens against rules of thumb for usability, such as Nielsen's ten principles. It is quick, but it does not replace testing with real users.
+A/Bテスト|A method that shows two versions to different users and compares which works better. Versions A and B, with different wording or layout, are shown at random and compared by numbers such as sign-up rate, with enough users to rule out chance.
+アクセシビリティ|Making information and services usable by everyone, regardless of age or disability. It is improved through color contrast, alt text, keyboard operation and screen-reader support. The global standard is WCAG; Japan uses JIS X 8341-3.
+レスポンシブデザイン|Building pages whose layout changes automatically to fit the screen width of phones, tablets and computers. CSS rearranges columns and menus, so you do not need a separate page for each device.
+マイクロインタラクション|Small responses to a single action, such as a heart that bounces when tapped or a spinner while sending. They show that the action was received and make the experience feel good.
+UXライティング|Designing the words that help people use a screen, such as buttons, guidance and error messages. Write short, specific text that tells people what to do next.
+ダークパターン|Screen designs that trick users into choices they did not intend, such as making only cancellation hard to find or pre-checking unwanted options. They destroy trust and are regulated in some regions.
+デザイン思考|An approach that starts from empathy with users and solves problems by repeating prototypes and tests: empathize, define, ideate, prototype, test. It is also used for building businesses and improving work.
+ハンドオフ|Handing a finished design from designers to developers, including sizes, colors, motion and how each state looks. Developers often check the values directly in Figma.
+デザインガイドライン|Guidelines on how to build screens, covering both use and appearance, such as Apple's Human Interface Guidelines and Google's Material Design. Following them keeps familiar interactions.
+メインコンポーネント|In Figma, the original that components are made from, formerly called a master component. Its copies are called instances, and changes to the original apply to all of them.
+メインブランチ|The trunk branch of a repository that holds the official latest state, usually named main (formerly master). Each person works on a branch and merges into main after review.
+テーマ|A set of visual values, such as colors and sizes, that can be switched together, like light and dark or brand colors. Components stay the same and only the set of values changes, using design tokens.
+バリアブル|A Figma feature that saves values such as colors and numbers under names for reuse. It is how design tokens work in Figma, with values per mode such as light and dark.
+エイリアス|Referring to another named value instead of writing the value directly, like "button color" pointing to "primary color" pointing to "#3B6E8F". Change the base value once and everything follows.
+プリミティブトークン|Design tokens that name raw values directly, such as "gray-900 = #1A1C20". They carry no meaning about usage, and screens use them through semantic tokens.
+セマンティックトークン|Design tokens named for their role, such as "text-primary", whose values point to primitive tokens. For dark mode, only what they point to is switched.
+カラースケール|A list of one color arranged in steps from light to dark, such as "gray-50 to 900", where larger numbers are darker. Picking surface, line and text colors from the same scale keeps brightness consistent.
+サーフェス|The surfaces that parts sit on, such as the background, cards, dialogs and menus. Brightness follows the stacking order; in dark mode, surfaces that float higher are slightly lighter.
+ダークモード|A color setting that shows light text on a dark background, reducing glare and making screens easier to see in the dark. It is not a simple inversion; layers and contrast are redesigned for dark.
+CODEOWNERS|A GitHub settings file that assigns reviewers to files or folders, such as "changes here need this person's review". When a pull request is opened, a review request is sent automatically.
+Issue|A record of one task, bug or request on services such as GitHub. It has a number and keeps the description, assignee, labels, discussion and related pull requests.
+GitHub|The leading service for hosting Git repositories and developing as a team, run by GitHub, a Microsoft subsidiary. Pull requests, Issues and Actions are all in one place, and it is home to much open source.
+チェックボックス|A part where you tick a box to select an item; any number can be selected. Use it for a single agreement or multiple choices. Use radio buttons for one choice and a toggle switch for instant on/off.
+ラジオボタン|A round part for choosing exactly one option from a few; choosing one clears the others. Use it when there are few options and users should compare them all. For many options, use a dropdown.
+トグルスイッチ|A part that switches something on or off with one tap, also called a switch. A round knob slides inside a track. Use it when the setting takes effect immediately.
+バッジ|A small label-like part that shows a count or status, such as "3 unread", "New" or "Done". Do not rely on color alone; adding text improves accessibility.
+ダイアログ|A small window shown over the screen to ask for confirmation or input, also called a modal. Often the screen behind cannot be used until it closes. Serious decisions such as deleting use an alert dialog.
+タブ|A row of headings that switches what is shown within one screen. The selected tab is clearly marked with color or an underline, and stands out from the background in segmented styles.
+フレーム|In Figma, a container for screens and parts. The outermost frame is one screen, frames inside group parts, and auto layout is set on frames.
+オートレイアウト|A Figma feature that automatically arranges parts and spacing inside a frame. Set the direction, gap and padding, and the frame grows or shrinks as text changes, much like CSS Flexbox.
+バリアント|A Figma feature that manages different versions of one component together, such as size, type and state, switched through properties. It also makes swapping easy.
+コンポーネントプロパティ|A Figma feature that exposes what may be changed in each instance as settings, such as text, whether an icon shows, or which part is swapped in. It is similar to props in code.
+スタイル|A Figma feature that names color, text, effect and grid settings for reuse; changing one updates everywhere it is used. For values that switch by mode, variables are increasingly used instead.
+レイヤー|Each part or shape in a design, stacked in order. In Figma they are listed on the left, with higher ones in front. Clear names make them easier for developers to read.
+制約|A Figma setting, also called constraints, that decides how parts move when their frame is resized, such as "keep the distance from the right edge" or "stretch to full width".
+レイアウトグリッド|Guide lines for columns and rows drawn over a screen, such as "12 columns with 24px gaps". Aligning parts to them keeps layouts tidy and easy to match in CSS.
+Dev Mode|Figma's view for developers. It shows sizes, spacing, colors, the variables and components used, and sample CSS. Designs can also be marked as ready for development.
+Code Connect|A Figma feature that links design components to real code components, so Dev Mode shows the correct way to write your own code, such as a React component.
+プラグイン|A small program added to software to extend its features. In Figma, plugins can insert dummy text or check color contrast. Check what data a plugin can access before installing it.
+FigJam|Figma's online whiteboard tool. Teams use sticky notes, shapes and arrows to brainstorm or hold retrospectives together, and it works easily with Figma files.
+セマンティックバージョニング|A way of numbering versions with three numbers like "2.4.1" to show how big a change is, called SemVer. Raise major for incompatible changes, minor for new features and patch for bug fixes.
+破壊的変更|A change that breaks existing usage or changes how things look, caused by renaming parts, changing arguments, default behavior or DOM structure. State it in the release notes and raise the major version.
+DOM|Document Object Model: how a browser manages the parts of a web page as a tree, such as headings and buttons in parent-child relationships, so JavaScript can read and change them.
+トースト|A short notice that appears at the edge of the screen and disappears after a few seconds, such as "Saved", without interrupting work. The name comes from bread popping out of a toaster.
+ボトムシート|A drawer-like panel that slides up from the bottom of the screen, common on phones, for options or details. Many can be closed by pulling down.
+ローディング表示|What the screen shows while waiting for data or processing, such as a spinner, a progress bar or a skeleton that shows the layout first. It tells users that nothing is stuck.
+デフォルト値|The value used when nothing is specified, also called the initial value. Changing it alters every place that did not specify one, so it can be a breaking change.
+タイポグラフィ|Designing typefaces, sizes, weights and line spacing so text is readable and attractive. Roles such as "heading-1 to 6" and "body-sm to xl" each combine size, weight, line height and letter spacing into one style.
+字間|The space between letters, also called letter-spacing. Large headings read better slightly tighter and small text slightly looser. Values are set with tokens.
+バインド|In Figma, connecting a part's color or size to a variable. Link to "space/16" instead of writing "16px", and changing the variable updates everything. A wrong link makes it follow the wrong value.
+シャドウ|A shadow under a part that shows how high it floats. Cards, menus and dialogs get larger shadows in that order. If every level uses the same value, the difference in height is lost.
+アイコン|A small picture that represents a meaning. Use the same icon for the same meaning and manage them in a library. Give icon-only buttons a name for screen readers.
+アスペクト比|The ratio of width to height of an image or frame, such as 16:9 for wide video, 9:16 for phone screens, 1:1 for squares and 3:2 for photos. Fixing it keeps shapes intact when the screen width changes.
+ページネーション|A part that splits a long list into numbered pages, like "< 1 2 3 … 10 >", showing the current page and where you can go. Arrows that cannot be used on the first or last page are shown as disabled.
+インタラクションステート|The states a part shows depending on use or situation, such as default, hover, pressed, focus, checked, disabled and error. Colors and lines are decided for each combination.
+不透明度|How opaque a color or part is, also called opacity, from 1 to 0. Applying it to both parent and child multiplies it (0.4 × 0.5 = 0.2), making things too faint.
+アコーディオン|A part where tapping a heading opens or closes the content below it. Used for FAQs and detailed settings to fit a lot without a long screen. An arrow shows whether it is open.
+パディング・マージン|Padding is the space inside a part and margin is the space outside it. For a button, padding is between the text and the border, and margin is between it and other parts. Choose spacing from fixed steps.
+ボタンスタイル|The visual types of buttons, used so people can tell how important an action is: filled for the most important action, outlined for the second, and text-only (ghost) for quiet actions.
+フォーカスリング|The outline that shows which part is selected with the keyboard, so people using the Tab key never lose their place. Draw it in a color that stands out and never remove it.
+角丸|How rounded a part's corners are, called radius. Small parts get small radii and cards and dialogs larger ones, managed in steps with tokens. It strongly affects the overall impression.
+表記揺れ|Writing the same thing in different ways, such as "server" spelled two ways in Japanese. It confuses readers and hurts search. Use a glossary and writing rules to keep it consistent.
+アノテーション|Notes written on a design to explain sizes, motion and differences between states to developers. Check that they match the actual settings.
+TODO|A marker for something to do later, written as "TODO: undecided" in code or designs so unfinished work is easy to find. Review them regularly and turn them into Issues so they are not released as is.
+キャンバス|In Figma, the endless workspace where designs are placed. A file is divided into pages, each with one canvas, and screens are made by placing frames on it.
+セクション|In Figma, an area that groups frames on the canvas to keep them organized, such as "login flow". Sections can also be marked as ready for development.
+グループ|In Figma, a unit that treats several layers as one. It can be moved together but has no background, auto layout or clipping. Use frames for components.
+ブーリアン演算|Combining two or more shapes into one by adding, subtracting, keeping the overlap or removing the overlap: Union, Subtract, Intersect and Exclude.
+マスク|A feature that uses one shape to cut out the image or shapes above it, such as using a circle to show a photo as a circle. The original image remains, so its position can be adjusted later.
+ペンツール|A tool for drawing free vector shapes by connecting points and lines. Place points and drag handles to make curves. In Figma, three or more lines can come from one point. Used for drawing icons.
+SVG|Scalable Vector Graphics: an image format that records shapes as points and lines. It stays sharp when enlarged and its colors can be changed with CSS. Used for icons and logos.
+書き出し|Taking part of a design out as a file such as an image, also called export. Choose the format (PNG, SVG, PDF and so on) and the scale (1x to 3x).
+インスタンススワップ|A feature that replaces a part nested inside a component with another part, such as changing a button's icon from a magnifying glass to a gear. Exposed as a component property, it can be chosen from settings.
+オーバーライド|A part of an instance changed to differ from the original, such as changing a button's text from "Save" to "Send". The change stays even when the original is updated.
+デタッチ|Cutting the link between an instance and its original component. It becomes a plain group of shapes that can be edited freely, but no longer receives updates, so do not detach casually.
+ネスト|Placing parts or frames inside other parts or frames, such as an instance inside a component, or a process inside a process. Nesting too deeply makes things hard to follow.
+ハグ・フィル|Ways to size a frame in auto layout: hug fits its content, fill stretches to its parent, and fixed keeps a set size. Buttons usually hug and input fields fill.
+スマートアニメート|A Figma prototyping feature that animates the change between two screens automatically, linking differences in the position or size of layers with the same name. Motion can be tested without code.
+バージョン履歴|A record of a file's past states that can be reviewed or restored at any time. Figma saves automatically; naming versions at milestones makes them easier to find.
+TypeScript|A programming language that adds types to JavaScript, developed by Microsoft. Writing types catches mistakes before the code runs. It is converted to JavaScript to run.
+Node.js|A runtime for running JavaScript outside the browser. It is used for server processing and for running development tools for building and testing, set up with npm.
+npm|A tool and registry for installing and managing JavaScript packages. Install with npm install and record versions in package.json. Yarn and pnpm play the same role.

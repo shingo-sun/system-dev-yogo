@@ -171,10 +171,10 @@ function audioSrc(id) {
 const SPEAK_RATE = 1.2;
 let TTS = null;
 (async () => { try { if (window.claude && typeof window.claude.use === 'function') { TTS = await window.claude.use('tts'); if (TTS && sc.querySelector('.t') && !sc.querySelector('.sp')) sc.insertAdjacentHTML('afterbegin', '<button class="sp" type="button" aria-label="読み上げ"></button>'); } } catch (e) { TTS = null; } })();
-function speechText() { const { t, yomi, en, one, detail, use, rels } = curSpeak; const parts = [yomi || t, (en && en.toLowerCase() !== t.toLowerCase() ? en : '').replace(/\s*\/\s*/g, '、'), one, detail].filter(Boolean); return parts.map(s => forSpeech(s).replace(/。\s*$/, '')).join('。 ') + '。'; }
+function speechText() { return speechSegments().map(g => g.text).join(' '); }   // 読み上げる文の全体（長さの見積もりに使う）
 // 読み上げを、日本語の部分と英語名の部分に分ける
 function speechSegments() {
-  const { t, yomi, en, one, detail } = curSpeak;
+  const { t, yomi, en, one, detail, enb } = curSpeak;
   const clean = x => forSpeech(x).replace(/。\s*$/, '');
   const enT = en && en.toLowerCase() !== t.toLowerCase() ? en.replace(/\s+\/\s+/g, ', ').replace(/\//g, ' ') : '';
   // 見出しが英字だけ（SEO、React など）なら英語の発音で読み、カタカナの読み方は読まない。
@@ -183,6 +183,7 @@ function speechSegments() {
   const out = [latin ? { text: t.replace(/\s*・\s*/g, ', ').replace(/\//g, ' ') + '.', en: true } : { text: clean(yomi || t) + '。' }];
   if (enT) out.push({ text: forSpeech(enT) + '.', en: true });
   out.push({ text: [one, detail].map(clean).join('。 ') + '。' });
+  if (enb) out.push({ text: enb, en: true });   // 最後に本文の英訳を英語の声で読む
   // 英語どうしが続くときは1つにまとめて、続けて自然に読む
   return out.reduce((acc, g) => { const last = acc[acc.length - 1]; if (last && last.en && g.en) last.text += ' ' + g.text; else acc.push({ ...g }); return acc; }, []);
 }
@@ -272,15 +273,15 @@ function dgOf(id) { const x = TERMS[id]; return x && x[11] ? '<div class="dgm">'
 let sheetId = null;
 function openSheet(id) {
   sheetId = id;
-  const [t, yomi, en, f, ad, one, detail, rels, note, g, use] = TERMS[id];
+  const [t, yomi, en, f, ad, one, detail, rels, note, g, use, , enb] = TERMS[id];
   const [, , c, tint] = GROUPS[g];
   pn.style.setProperty('--ch', c); pn.style.setProperty('--tint', tint);
   const rd = READ.has(t);
   stopSpeak();
-  curSpeak = { id, t, yomi, en, one, detail, use, rels: rels.map(r => TERMS[r][1] || TERMS[r][0]) };
+  curSpeak = { id, t, yomi, en, one, detail, use, enb, rels: rels.map(r => TERMS[r][1] || TERMS[r][0]) };
   sc.innerHTML = `<button class="xc" type="button" aria-label="閉じる"></button>${(CAN_SPEAK || TTS) ? '<button class="sp" type="button" aria-label="読み上げ"></button>' : ''}<div class="t">${esc(t)}</div>${yomi ? `<div class="r">${esc(yomi)}</div>` : ''}<div class="en">${esc(en)}</div>
     <div class="tags"><span>${esc(f)}</span>${ad ? `<span class="ad">${esc(ad)} 追加</span>` : ''}</div>
-    ${dgOf(id)}<div class="dt">${esc(one)}${esc(detail)}</div>${use ? `<div class="us"><b>使う場面</b>${esc(use)}</div>` : ''}
+    ${dgOf(id)}<div class="dt">${esc(one)}${esc(detail)}</div>${enb ? `<div class="us enb" lang="en"><b>English</b>${esc(enb)}</div>` : ''}
     <h4>関連語</h4><div class="rels">${rels.map(r => `<button data-open="${r}">${esc(TERMS[r][0])}</button>`).join('')}</div>
     ${note ? `<div class="nt">※ ${esc(note)}</div>` : ''}
     <div class="acts"><button class="nx">次へ</button><button class="rd lvb" data-lvb="${esc(t)}"></button></div>`;
