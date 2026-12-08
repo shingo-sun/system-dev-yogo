@@ -398,11 +398,15 @@ function speechText() { const { t, yomi, en, one, detail, use, rels } = curSpeak
 function speechSegments() {
   const { t, yomi, en, one, detail } = curSpeak;
   const clean = x => forSpeech(x).replace(/。\s*$/, '');
-  const enT = en && en.toLowerCase() !== t.toLowerCase() ? en.replace(/\s*\/\s*/g, ', ') : '';
-  const out = [{ text: clean(yomi || t) + '。' }];
+  const enT = en && en.toLowerCase() !== t.toLowerCase() ? en.replace(/\s+\/\s+/g, ', ').replace(/\//g, ' ') : '';
+  // 見出しが英字だけ（SEO、React など）なら英語の発音で読み、カタカナの読み方は読まない。
+  // 漢字やカナを含む見出し（請負契約、A/Bテスト など）は、読み方で正しく読む
+  const latin = /^[\x20-\x7E・]+$/.test(t);
+  const out = [latin ? { text: t.replace(/\s*・\s*/g, ', ').replace(/\//g, ' ') + '.', en: true } : { text: clean(yomi || t) + '。' }];
   if (enT) out.push({ text: forSpeech(enT) + '.', en: true });
   out.push({ text: [one, detail].map(clean).join('。 ') + '。' });
-  return out;
+  // 英語どうしが続くときは1つにまとめて、続けて自然に読む
+  return out.reduce((acc, g) => { const last = acc[acc.length - 1]; if (last && last.en && g.en) last.text += ' ' + g.text; else acc.push({ ...g }); return acc; }, []);
 }
 let speakSeq = 0;   // 古い読み上げの終わりの合図で、次へ進まないようにする
 function startSpeak() {
