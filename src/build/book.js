@@ -188,7 +188,9 @@ function startSpeak() {
   const my = ++speakSeq;
   if (TTS) {
     setSpeakBtn(true); hideSpeakHelp();
-    TTS.speak(speechText(), { rate: SPEAK_RATE }).then(() => { setSpeakBtn(false); speakDone(my); }).catch(err => {
+    // 英語名の行だけ英語（language: 'en'）として読ませ、ほかは日本語として読ませる
+    const lines = speechSegments().map(g => g.en ? { text: g.text, language: 'en', rate: 1 } : { text: g.text, language: 'ja', rate: SPEAK_RATE });
+    TTS.speak(lines, { rate: SPEAK_RATE }).then(() => { setSpeakBtn(false); speakDone(my); }).catch(err => {
       setSpeakBtn(false);
       const c = err && err.code;
       if (c === 'not_granted') { TTS = null; }
@@ -222,6 +224,7 @@ function speakWithVoice(my) {
     if (my !== speakSeq) return;
     // 読み方 → 英語名（英語の声）→ 説明（日本語の声）と、声を切り替えて続けて読む
     const mk = (tx, en) => { const x = new SpeechSynthesisUtterance(tx); if (en) { x.lang = 'en-US'; if (enVoice) x.voice = enVoice; x.rate = 1.0; } else { x.lang = 'ja-JP'; if (jaVoice) x.voice = jaVoice; x.rate = SPEAK_RATE; } x.volume = 1; return x; };
+    if (!enVoice || !jaVoice) pickVoice();   // 声の一覧があとから届く端末のために、読む直前にもう一度選ぶ
     const us = speechSegments().map(g => mk(g.text, g.en));
     const u = us[us.length - 1], u0 = us[0];
     let started = false, finished = false;
