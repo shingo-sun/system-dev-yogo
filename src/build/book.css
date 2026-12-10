@@ -194,3 +194,7 @@ body.mobile.mt-other #mh { padding-bottom:12px }
 /* 本文の英訳（使う場面の枠の代わり） */
 #sc .us.enb { line-height:1.6; color:#2b2f36 }
 #sc .us.enb b { background:#3b6e8f }
+
+/* 読み上げ中の部分を黄色で示す */
+#sc .hl-now { background:#fff3a3; box-shadow:0 0 0 4px #fff3a3; border-radius:4px; transition:background .2s }
+#sc .us.enb.hl-now { background:#fff3a3 }

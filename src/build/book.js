@@ -170,7 +170,7 @@ function audioSrc(id) {
 // 読み上げの速さ：標準で1.2倍
 const SPEAK_RATE = 1.2;
 let TTS = null;
-(async () => { try { if (window.claude && typeof window.claude.use === 'function') { TTS = await window.claude.use('tts'); if (TTS && sc.querySelector('.t') && !sc.querySelector('.sp')) sc.insertAdjacentHTML('afterbegin', '<button class="sp" type="button" aria-label="読み上げ"></button>'); } } catch (e) { TTS = null; } })();
+(async () => { try { if (window.claude && typeof window.claude.use === 'function') { TTS = await window.claude.use('tts'); if (TTS && TTS.onLine) TTS.onLine(({ id }) => { const i = id ? +String(id).replace('seg', '') : -1; if (curSegs[i]) markReading(curSegs[i].hl); }); if (TTS && sc.querySelector('.t') && !sc.querySelector('.sp')) sc.insertAdjacentHTML('afterbegin', '<button class="sp" type="button" aria-label="読み上げ"></button>'); } } catch (e) { TTS = null; } })();
 function speechText() { return speechSegments().map(g => g.text).join(' '); }   // 読み上げる文の全体（長さの見積もりに使う）
 // 読み上げを、日本語の部分と英語名の部分に分ける
 function speechSegments() {
@@ -180,13 +180,16 @@ function speechSegments() {
   // 見出しが英字だけ（SEO、React など）なら英語の発音で読み、カタカナの読み方は読まない。
   // 漢字やカナを含む見出し（請負契約、A/Bテスト など）は、読み方で正しく読む
   const latin = /^[\x20-\x7E・]+$/.test(t);
-  const out = [latin ? { text: t.replace(/\s*・\s*/g, ', ').replace(/\//g, ' ') + '.', en: true } : { text: clean(yomi || t) + '。' }];
-  if (enT) out.push({ text: forSpeech(enT) + '.', en: true });
-  out.push({ text: [one, detail].map(clean).join('。 ') + '。' });
-  if (enb) out.push({ text: enb, en: true });   // 最後に本文の英訳を英語の声で読む
+  const out = [latin ? { text: t.replace(/\s*・\s*/g, ', ').replace(/\//g, ' ') + '.', en: true, hl: '.t' } : { text: clean(yomi || t) + '。', hl: '.t, .r' }];
+  if (enT) out.push({ text: forSpeech(enT) + '.', en: true, hl: '.en' });
+  out.push({ text: [one, detail].map(clean).join('。 ') + '。', hl: '.dt' });
+  if (enb) out.push({ text: enb, en: true, hl: '.us.enb' });   // 最後に本文の英訳を英語の声で読む
   // 英語どうしが続くときは1つにまとめて、続けて自然に読む
-  return out.reduce((acc, g) => { const last = acc[acc.length - 1]; if (last && last.en && g.en) last.text += ' ' + g.text; else acc.push({ ...g }); return acc; }, []);
+  return out.reduce((acc, g) => { const last = acc[acc.length - 1]; if (last && last.en && g.en) { last.text += ' ' + g.text; last.hl += ', ' + g.hl; } else acc.push({ ...g }); return acc; }, []);
 }
+// いま読んでいる部分を黄色で示す（sel は CSS の選び方。null で消す）
+function markReading(sel) { if (!sc) return; sc.querySelectorAll('.hl-now').forEach(e => e.classList.remove('hl-now')); if (sel) sc.querySelectorAll(sel).forEach(e => e.classList.add('hl-now')); }
+let curSegs = [];
 let speakSeq = 0;   // 古い読み上げの終わりの合図で、次へ進まないようにする
 function startSpeak() {
   if (!curSpeak) return;
@@ -194,8 +197,10 @@ function startSpeak() {
   if (TTS) {
     setSpeakBtn(true); hideSpeakHelp();
     // 英語名の行だけ英語（language: 'en'）として読ませ、ほかは日本語として読ませる
-    const lines = speechSegments().map(g => g.en ? { text: g.text, language: 'en', rate: 1 } : { text: g.text, language: 'ja', rate: SPEAK_RATE });
-    TTS.speak(lines, { rate: SPEAK_RATE }).then(() => { setSpeakBtn(false); speakDone(my); }).catch(err => {
+    curSegs = speechSegments();
+    const lines = curSegs.map((g, i) => g.en ? { text: g.text, language: 'en', rate: 1, id: 'seg' + i } : { text: g.text, language: 'ja', rate: SPEAK_RATE, id: 'seg' + i });
+    markReading(curSegs[0] && curSegs[0].hl);
+    TTS.speak(lines, { rate: SPEAK_RATE }).then(() => { setSpeakBtn(false); markReading(null); speakDone(my); }).catch(err => {
       setSpeakBtn(false);
       const c = err && err.code;
       if (c === 'not_granted') { TTS = null; }
@@ -230,12 +235,13 @@ function speakWithVoice(my) {
     // 読み方 → 英語名（英語の声）→ 説明（日本語の声）と、声を切り替えて続けて読む
     const mk = (tx, en) => { const x = new SpeechSynthesisUtterance(tx); if (en) { x.lang = 'en-US'; if (enVoice) x.voice = enVoice; x.rate = 1.0; } else { x.lang = 'ja-JP'; if (jaVoice) x.voice = jaVoice; x.rate = SPEAK_RATE; } x.volume = 1; return x; };
     if (!enVoice || !jaVoice) pickVoice();   // 声の一覧があとから届く端末のために、読む直前にもう一度選ぶ
-    const us = speechSegments().map(g => mk(g.text, g.en));
+    curSegs = speechSegments();
+    const us = curSegs.map((g, i) => { const x = mk(g.text, g.en); x.onstart = () => { if (my === speakSeq) markReading(g.hl); }; return x; });
     const u = us[us.length - 1], u0 = us[0];
     let started = false, finished = false;
-    const finish = () => { if (finished || my !== speakSeq) return; finished = true; clearInterval(iv); setSpeakBtn(false); speakDone(my); };
+    const finish = () => { if (finished || my !== speakSeq) return; finished = true; clearInterval(iv); setSpeakBtn(false); markReading(null); speakDone(my); };
     const t0 = Date.now();
-    u0.onstart = () => { started = true; hideSpeakHelp(); };
+    const s0 = u0.onstart; u0.onstart = () => { started = true; hideSpeakHelp(); if (s0) s0(); };
     // 終わりの合図は、始めてすぐ届いたもの（iPhoneの偽の合図）だけ無視する
     u.onend = () => { if (Date.now() - t0 > 1500) finish(); };
     // 終わりの合図（onend）はiPhoneで早まることがあるので使わず、本当に声が止まったかを見て判断する
@@ -265,7 +271,7 @@ function showSpeakHelp() { return;   // 案内の枠は出さない（iPhoneで�
   sc.querySelector('.tags').insertAdjacentHTML('afterend', '<div class="sph">音が出ませんでした。<br>・iPhoneの消音モード（横のスイッチ）を解除し、音量を上げてください。<br>・iPhoneのClaudeアプリの中では音が出ないことがあります。この本をSafariで開くと読み上げられます。<br><small>' + diag + '</small></div>');
 }
 function hideSpeakHelp() { const h = sc.querySelector('.sph'); if (h) h.remove(); }
-function stopSpeak() { speakSeq++; if (TTS && speaking) { try { TTS.stop(); } catch (e) {} } if (audioEl) { audioEl.pause(); } if (CAN_SPEAK && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); setSpeakBtn(false); }
+function stopSpeak() { speakSeq++; markReading(null); if (TTS && speaking) { try { TTS.stop(); } catch (e) {} } if (audioEl) { audioEl.pause(); } if (CAN_SPEAK && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); setSpeakBtn(false); }
 
 // 語の札（下から出るシート）
 const sheet = document.getElementById('sheet'), sc = document.getElementById('sc'), pn = sheet.querySelector('.pn');
