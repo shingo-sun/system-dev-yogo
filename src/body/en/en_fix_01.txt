@@ -1,0 +1,67 @@
+JSX|A syntax extension used with React that lets you write HTML-like markup inside JavaScript, such as <button>Save</button>, with values inserted in curly braces. It is compiled into plain JavaScript before running.
+Props|Values a parent component passes down to a child, such as a button's label or its click handler. They control how the component looks and behaves, and the child should treat them as read-only.
+コンポーネント|A reusable piece of UI, such as a button or an input field. Screens are assembled from components, so a fix in one place carries over everywhere. In React, components are written as functions.
+ステート|Data a component holds internally, such as text being typed or data that has been fetched; when it changes, the UI re-renders. In React it is created with useState, and it complements props, which come from outside.
+仮想DOM|An in-memory copy of the UI. Changes are worked out on this copy first, and only the differences are applied to the real page, since updating the DOM directly is slow.
+シングルテナント|An architecture where each customer gets its own dedicated environment. With nothing shared, security and customization are easier, but it costs more. The shared alternative is multi-tenant.
+アドミン|An administrator: a user with elevated rights, such as changing settings, adding users and granting permissions. Because these rights are powerful, keep admins to a minimum and protect their accounts with multi-factor authentication.
+デザインシステム|A shared set of design values (tokens), components and usage guidelines that keeps a product consistent in look and behavior, so designers and developers work from the same source.
+モックアップ|A static, high-fidelity mock of a screen, with real colors, text and images. A clickable version is called a prototype.
+ユーザーフロー|A diagram of the path a user takes through screens and decisions to reach a goal, such as search, add to cart, then pay, including the branches along the way.
+カードソーティング|A research method where participants group cards labeled with items, such as menu entries, to show how they expect information to be organized. It exposes mismatches between how a team and its users think.
+アクセシビリティ|Designing products so everyone can use them, regardless of age or disability, through sufficient color contrast, alt text, keyboard support and screen-reader compatibility. The global standard is WCAG; Japan's is JIS X 8341-3.
+マイクロインタラクション|Small, focused responses to a single action, like a heart that pops when tapped or a spinner while a message sends. They confirm the action registered and make the product feel delightful.
+UXライティング|Writing the words in an interface, such as button labels, guidance and error messages. Good UX writing is short and specific and tells people what to do next.
+ダークパターン|Interface designs that trick people into choices they did not mean to make, such as burying the cancel option or pre-ticking add-ons. They erode trust, and some regions regulate them.
+デザインガイドライン|Platform rules on how interfaces should look and behave, such as Apple's Human Interface Guidelines and Google's Material Design. Following them gives users the interactions they already know.
+メインブランチ|The primary branch of a repository that holds the official latest code, usually named main (formerly master). Developers work on separate branches and merge into main after review.
+テーマ|A set of visual values, such as colors and sizes, that can be swapped as a whole, for example light versus dark or per brand. Components stay the same; only the values change, driven by design tokens.
+サーフェス|The layers that UI elements sit on, such as the page background, cards, dialogs and menus. Each layer has its own brightness; in dark mode, higher layers are slightly lighter.
+ダークモード|A color scheme with light text on a dark background that reduces glare and is easier on the eyes in low light. It is not just inverted colors; layering and contrast are designed specifically for dark.
+チェックボックス|A control that lets users select any number of options by ticking boxes, used for single consents or multiple choices. Use radio buttons for a single choice, and a toggle switch for settings that apply instantly.
+ラジオボタン|A round control for picking exactly one option from a small set; selecting one deselects the others. Use it when there are few options worth comparing side by side. For long lists, use a dropdown.
+トグルスイッチ|A control that turns a setting on or off with a single tap, also called a switch, with a knob that slides along a track. Use it when the change takes effect immediately.
+バッジ|A small label showing a count or status, such as "3 unread", "New" or "Done". Pair color with text rather than relying on color alone, for accessibility.
+ダイアログ|A small window that appears over the page to ask for confirmation or input, also called a modal. Usually the page behind is blocked until it closes. High-stakes actions such as deleting use an alert dialog.
+タブ|A row of labels for switching between views on the same screen. The active tab is clearly indicated with color or an underline, or stands out from the background in segmented styles.
+フレーム|In Figma, the container for screens and components. A top-level frame represents a screen, nested frames group elements, and auto layout is applied to frames.
+バリアント|A Figma feature that groups versions of a component, such as sizes, types and states, into one set you switch between with properties, which also makes swapping easy.
+コンポーネントプロパティ|A Figma feature that exposes what can be customized on each instance, such as text, icon visibility or a swappable nested component. It works much like props in code.
+レイヤー|Each element or shape in a design, stacked in order. In Figma, layers are listed on the left, with higher layers drawn on top. Clear layer names make designs easier for developers to read.
+制約|Constraints: a Figma setting that controls how an element behaves when its parent frame is resized, such as staying pinned to the right edge or stretching to full width.
+Code Connect|A Figma feature that links design components to the components in your codebase, so Dev Mode shows the correct code for your own components, such as React components.
+プラグイン|An add-on that extends software. In Figma, plugins can fill in placeholder text or check color contrast. Check what data a plugin can access before installing it.
+破壊的変更|A breaking change: a change that breaks existing usage or alters appearance, such as renaming components, changing arguments, defaults or DOM structure. Call it out in release notes and bump the major version.
+DOM|Document Object Model: how the browser represents a web page as a tree of elements, such as headings and buttons, so JavaScript can read and modify it.
+ボトムシート|A panel that slides up from the bottom of the screen, common on mobile, for options or details. Many can be dismissed by dragging down.
+デフォルト値|The value used when none is specified, also called the initial value. Changing a default affects everything that relied on it, so it can be a breaking change.
+タイポグラフィ|The design of type, including typefaces, sizes, weights and line spacing, for readable, attractive text. Each role, such as heading-1 to 6 and body-sm to xl, bundles size, weight, line height and letter spacing into one style.
+字間|Letter spacing, or tracking: the space between characters. Large headings usually look better slightly tighter and small text slightly looser. Values are set with tokens.
+バインド|In Figma, linking a property such as a color or size to a variable. Bind to "space/16" instead of typing "16px", and updating the variable updates every use. A wrong binding will follow the wrong value.
+シャドウ|A drop shadow that shows how far an element is raised. Cards, menus and dialogs get progressively larger shadows; if every level uses the same shadow, the sense of depth is lost.
+アイコン|A small symbol that conveys meaning. Use the same icon for the same meaning and manage them in a library. Give icon-only buttons an accessible name for screen readers.
+ページネーション|A control that splits a long list into numbered pages, like "< 1 2 3 … 10 >", showing the current page and where you can go. Arrows that do nothing on the first or last page are shown as disabled.
+インタラクションステート|The states a component can be in, such as default, hover, pressed, focused, checked, disabled and error. Colors and borders are defined for each combination.
+不透明度|Opacity: how transparent an element is, from 1 (solid) to 0 (invisible). Applying it to both a parent and its child multiplies the values (0.4 × 0.5 = 0.2), which can make things too faint.
+アコーディオン|A component where tapping a header expands or collapses the content beneath it, used for FAQs and advanced settings to fit a lot without a long page. A chevron shows whether it is open.
+パディング・マージン|Padding is space inside an element; margin is space outside it. On a button, padding sits between the label and the border, and margin separates it from other elements. Spacing values come from a fixed scale.
+ボタンスタイル|The visual hierarchy of buttons, showing how important each action is: filled for the primary action, outlined for secondary, and text-only (ghost) for low-emphasis actions.
+フォーカスリング|The outline that shows which element has keyboard focus, so people navigating with Tab never lose their place. Use a high-contrast color and never remove it.
+角丸|Corner radius: how rounded an element's corners are. Small elements get small radii and cards and dialogs larger ones, defined as steps in tokens. It has a big effect on the overall feel.
+表記揺れ|Inconsistent spelling or wording of the same term, common in Japanese where a word can be written several ways. It confuses readers and hurts search, so keep a glossary and style rules.
+アノテーション|Notes added to a design to explain sizes, motion and state differences for developers. Make sure they match the actual settings.
+TODO|A marker for work left to do, written as "TODO:" in code or designs so unfinished items are easy to find. Review them regularly and turn them into issues so they do not ship as is.
+グループ|In Figma, a way to treat several layers as one. Groups move together but have no fill, auto layout or clipping, so use frames for components instead.
+ブーリアン演算|Boolean operations: combining shapes into one by union, subtract, intersect or exclude.
+マスク|A feature that uses one shape to clip the image or shapes above it, for example cropping a photo into a circle. The original image is kept, so you can reposition it later.
+インスタンススワップ|A feature that swaps a nested component inside an instance for another, such as changing a button's icon from a magnifying glass to a gear. When exposed as a component property, it can be picked from a menu.
+オーバーライド|A change made to an instance so it differs from the main component, such as changing a button label from "Save" to "Send". Overrides are kept even when the main component is updated.
+デタッチ|Breaking the link between an instance and its main component. It becomes a plain group of layers you can edit freely, but it no longer receives updates, so detach sparingly.
+ネスト|Nesting: placing elements inside other elements, such as an instance inside a component, or a function call inside another. Nesting too deeply makes things hard to follow.
+Node.js|A runtime that runs JavaScript outside the browser. It powers server code and development tooling for builds and tests, which are installed with npm.
+ビルド|Turning source code into something that can run in production: compiling TypeScript and JSX, bundling and minifying files. The output is then deployed.
+バンドラー|A tool such as Vite or webpack that combines many source files into a few files browsers can load efficiently. It strips unused code, splits code to load on demand, and can apply saved changes instantly during development.
+トランスパイル|Converting code from one language or syntax into another at a similar level, most commonly turning TypeScript or JSX into plain JavaScript that browsers understand.
+レンダリング|Producing what appears on screen from data and code. Pages can be rendered in the browser (CSR), on the server per request (SSR), or ahead of time at build (SSG).
+ハイドレーション|Attaching JavaScript behavior in the browser to HTML the server already rendered. A server-rendered page is visible right away but not interactive until hydration finishes.
+イベントハンドラ|A function that runs when an event such as a click or input occurs, like submitting a form when a button is pressed. In React, you attach it to an element with props such as onClick.

@@ -1,0 +1,30 @@
+工数・人月|Effort measured as people × time. Five person-months could be one person for five months or five people for one month. Adding people does not always shorten the schedule, because coordination takes time too.
+コンテナ|A container: a lightweight package holding an app and everything it needs, so it runs the same way anywhere. Containers share the host OS kernel while staying isolated from each other, which makes them start faster and use less than virtual machines.
+コンパイル|Compiling: translating human-written source code into a form the computer can run, all at once before execution. The translator is a compiler. Compiled programs usually run faster.
+ACID|Four properties that keep database transactions safe: atomicity, consistency, isolation and durability. They are why money never vanishes halfway through a bank transfer.
+AI|Artificial intelligence: technology that lets computers perform tasks that normally require human intelligence, such as recognizing images, understanding language and making predictions.
+AIエージェント|An AI agent: AI that, given a goal, plans the steps itself and carries them out using tools. An LLM drafts a plan and combines search and APIs to get the work done. Decide upfront which actions need human approval.
+AIガバナンス|AI governance: an organization's rules and structures for using AI safely and fairly, covering where AI may be used, how its output is checked and how personal data is handled.
+AIコーディング支援|AI coding assistance: AI that helps write code through completion, explanations, test generation and bug detection. Code gets written faster, but people must still review it.
+API|Application Programming Interface: a defined way for software to exchange data and functions. By agreeing on inputs and outputs, you can use another system's features without knowing how they work inside.
+Cookie・セッション|How a website remembers who you are between pages. The server asks the browser to store a small piece of data (a cookie) and send it back with later requests; the session is the state kept on the server side, such as being logged in.
+CI/CD|Practices that automatically test and ship code changes. CI (continuous integration) builds and tests every change; CD (continuous delivery or deployment) keeps passing changes ready to release, or releases them automatically.
+DevOps|A culture and set of practices where development (Dev) and operations (Ops) work together to ship quickly and safely, breaking down silos and releasing small changes often with heavy automation.
+Docker|The leading tool for packaging and running apps in containers. Libraries and settings are bundled into images that run identically anywhere, ending "it works on my machine" problems.
+ETL|Extract, Transform, Load: pulling data from sources, reshaping it and loading it into a destination such as a data warehouse. Loading first and transforming afterward is called ELT.
+Git|The most widely used version control system for tracking changes to source code. It records who changed what and when, lets you roll back and merge work, and underpins GitHub.
+HTML|HyperText Markup Language: the language that defines the content and structure of web pages, marking up headings, paragraphs, links, images and tables with tags that browsers render.
+HTTP・HTTPS|HTTP is the protocol browsers and web servers use to communicate; HTTPS is its encrypted version. The browser sends a request and the server returns a response. HTTPS is now the standard.
+JSON|JavaScript Object Notation: a lightweight, human-readable text format for data, written as name-value pairs like {"name": "Yamada"}. The standard format for exchanging data through APIs.
+Kubernetes|A platform that automatically deploys and manages large numbers of containers, handling placement, scaling and replacing failed ones. Also written K8s. The foundation of many cloud-native systems.
+Linux|A free, open-source operating system widely used on servers. It runs most cloud servers and comes in many distributions, such as Ubuntu.
+QCD|Quality, Cost and Delivery: three factors that trade off against each other, so agree with stakeholders on which to prioritize.
+REST|An architectural style for designing intuitive web APIs that follow how the web works. Resources are identified by URLs and manipulated with HTTP methods such as GET, POST, PUT and DELETE.
+RTO・RPO|Recovery targets for when a system goes down: RTO is how quickly it must be back up, and RPO is how much data loss, measured in time, is acceptable. Shorter targets cost more.
+ヒアリング|Stakeholder interviews: talking with users and departments to understand their work and needs. At the start of requirements gathering, ask about current workflows, pain points and what they want.
+URL|The address of a resource on the internet, such as https://www.example.com/books/, made up of the protocol (https), the server's domain name and the path within the site.
+プロジェクト|A project: a temporary effort with a defined start and end, undertaken to achieve a specific goal with limited people, budget and time.
+開発工程|The phases of building a system, such as planning, requirements, basic design, detailed design, implementation, testing, migration and operation. Each phase has its own deliverables and checks.
+業務フロー|A business process flow: a diagram showing who does what and in what order, with a swimlane per role and tasks linked by arrows. Comparing the current (As-Is) and target (To-Be) flows reveals what needs to change.
+クライアント・サーバー|Client-server: a model that splits roles between the side that requests a service (the client) and the side that responds (the server). An app sends a request and the server sends back the result.
+クラウド|The cloud: using servers and software over the internet and renting only what you need. You pay for usage instead of buying hardware, can be up and running in minutes, and choose from IaaS, PaaS and SaaS.
