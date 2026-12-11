@@ -168,7 +168,8 @@ function audioSrc(id) {
   return location.protocol.startsWith('http') ? 'audio/' + h + '.mp3' : null;   // Vercelなどでは audio フォルダから読む
 }
 // 読み上げの速さ：標準で1.2倍
-const SPEAK_RATE = 1.2;
+const SPEAK_RATE = 1.2;   // 日本語は1.2倍速
+const EN_RATE = 1.0;      // 英語は普通の速さ（1倍）
 let TTS = null;
 (async () => { try { if (window.claude && typeof window.claude.use === 'function') { TTS = await window.claude.use('tts'); if (TTS && TTS.onLine) TTS.onLine(({ id }) => { const i = id ? +String(id).replace('seg', '') : -1; if (curSegs[i]) markReading(curSegs[i].hl); }); if (TTS && sc.querySelector('.t') && !sc.querySelector('.sp')) sc.insertAdjacentHTML('afterbegin', '<button class="sp" type="button" aria-label="読み上げ"></button>'); } } catch (e) { TTS = null; } })();
 function speechText() { return speechSegments().map(g => g.text).join(' '); }   // 読み上げる文の全体（長さの見積もりに使う）
@@ -198,9 +199,10 @@ function startSpeak() {
     setSpeakBtn(true); hideSpeakHelp();
     // 英語名の行だけ英語（language: 'en'）として読ませ、ほかは日本語として読ませる
     curSegs = speechSegments();
-    const lines = curSegs.map((g, i) => g.en ? { text: g.text, language: 'en', rate: 1, id: 'seg' + i } : { text: g.text, language: 'ja', rate: SPEAK_RATE, id: 'seg' + i });
+    const lines = curSegs.map((g, i) => g.en ? { text: g.text, language: 'en', rate: EN_RATE, id: 'seg' + i } : { text: g.text, language: 'ja', rate: SPEAK_RATE, id: 'seg' + i });
     markReading(curSegs[0] && curSegs[0].hl);
-    TTS.speak(lines, { rate: SPEAK_RATE }).then(() => { setSpeakBtn(false); markReading(null); speakDone(my); }).catch(err => {
+    TTS.speak(lines)   // 速さは行ごとに指定（日本語1.2倍・英語1倍）
+    .then(() => { setSpeakBtn(false); markReading(null); speakDone(my); }).catch(err => {
       setSpeakBtn(false);
       const c = err && err.code;
       if (c === 'not_granted') { TTS = null; }
@@ -233,7 +235,7 @@ function speakWithVoice(my) {
   const go = () => {
     if (my !== speakSeq) return;
     // 読み方 → 英語名（英語の声）→ 説明（日本語の声）と、声を切り替えて続けて読む
-    const mk = (tx, en) => { const x = new SpeechSynthesisUtterance(tx); if (en) { x.lang = 'en-US'; if (enVoice) x.voice = enVoice; x.rate = 1.0; } else { x.lang = 'ja-JP'; if (jaVoice) x.voice = jaVoice; x.rate = SPEAK_RATE; } x.volume = 1; return x; };
+    const mk = (tx, en) => { const x = new SpeechSynthesisUtterance(tx); if (en) { x.lang = 'en-US'; if (enVoice) x.voice = enVoice; x.rate = EN_RATE; } else { x.lang = 'ja-JP'; if (jaVoice) x.voice = jaVoice; x.rate = SPEAK_RATE; } x.volume = 1; return x; };
     if (!enVoice || !jaVoice) pickVoice();   // 声の一覧があとから届く端末のために、読む直前にもう一度選ぶ
     curSegs = speechSegments();
     const us = curSegs.map((g, i) => { const x = mk(g.text, g.en); x.onstart = () => { if (my === speakSeq) markReading(g.hl); }; return x; });
